@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel sambungan NusaCloud: jalur WhatsApp ke penjaga NOC, jam jaga, alamat ruang data, dan pertanyaan yang sering muncul. Isi formulir disusun menjadi pesan WhatsApp.">
+  <title>Panel Sambungan — NusaCloud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗄️</text></svg>">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo">
+        <span class="logo-icon" aria-hidden="true">🗄️</span>
+        <span class="logo-text">NusaCloud</span>
+        <span class="logo-code">Kontak</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka daftar halaman">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="./" class="nav-link">Beranda</a></li>
+        <li><a href="products.html" class="nav-link">Paket</a></li>
+        <li><a href="about.html" class="nav-link">Tentang</a></li>
+        <li><a href="testimonials.html" class="nav-link">Ulasan</a></li>
+        <li><a href="contact.html" class="nav-link active">Kontak</a></li>
+        <li><a href="https://wa.me/6283832375981?text=Halo%20NusaCloud%2C%20saya%20mau%20lapor%20kondisi%20server..." target="_blank" rel="noopener" class="btn btn-sm btn-primary">Chat WA</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <p class="page-code">Bagian 06 / Panel Sambungan</p>
+      <h1>Hubungi Kami</h1>
+      <p class="page-lede">Ceritakan beban kerja Anda lewat WhatsApp atau formulir di bawah. Yang menjawab adalah engineer yang ikut menjaga servernya, bukan naskah penjualan.</p>
+    </div>
+  </header>
+
+  <section class="section switchboard">
+    <div class="container switchboard-inner">
+      <div class="board-side">
+        <p class="board-mark">Saluran resmi</p>
+        <div class="board-channels">
+          <a class="channel" href="https://wa.me/6283832375981?text=Halo%20NusaCloud%2C%20saya%20mau%20tanya%20kebutuhan%20server..." target="_blank" rel="noopener">
+            <span class="channel-label">WhatsApp</span>
+            <span class="channel-value">0838-3237-5981 — jalur tercepat untuk kondisi genting</span>
+          </a>
+          <a class="channel" href="tel:+6283832375981">
+            <span class="channel-label">Telepon</span>
+            <span class="channel-value">0838-3237-5981 (jam kerja)</span>
+          </a>
+          <a class="channel" href="mailto:tech@nusacloud.id">
+            <span class="channel-label">Surat teknis</span>
+            <span class="channel-value">tech@nusacloud.id — untuk dokumen dan konfigurasi panjang</span>
+          </a>
+          <a class="channel" href="mailto:billing@nusacloud.id">
+            <span class="channel-label">Surat tagihan</span>
+            <span class="channel-value">billing@nusacloud.id — faktur, data penagihan, penutupan layanan</span>
+          </a>
+          <div class="channel">
+            <span class="channel-label">Ruang jaga</span>
+            <span class="channel-value">Menara Nusa Lt. 6, Jl. HR Rasuna Said Kav. 6, Jakarta Selatan 12950 &middot; <a href="https://maps.google.com/?q=Menara+Nusa+Rasuna+Said+Jakarta" target="_blank" rel="noopener">Buka di peta</a></span>
+          </div>
+        </div>
+
+        <div class="board-hours">
+          <p class="channel-label">Jam pelayanan</p>
+          <table>
+            <tbody>
+              <tr>
+                <th scope="row">Jaga jaringan &amp; insiden</th>
+                <td>24 jam, setiap hari <span class="status-pill" id="openStatus">Memeriksa jam…</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Konsultasi &amp; penagihan</th>
+                <td>Senin&ndash;Jumat, 08.00&ndash;18.00 WIB</td>
+              </tr>
+              <tr>
+                <th scope="row">Pekerjaan terencana</th>
+                <td>Diumumkan minimal tiga hari sebelumnya</td>
+              </tr>
+              <tr>
+                <th scope="row">Balasan rata-rata</th>
+                <td>Kurang dari satu hari kerja</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="board-sheet">
+        <p class="sheet-title">Formulir pengantar</p>
+        <h3>Kirim kondisinya, bukan hanya "halo"</h3>
+        <p>Isian ini tidak dikirim ke server kami. Setelah Anda tekan tombol, isinya dirangkai menjadi satu pesan WhatsApp dan jendela WhatsApp terbuka — jadi percakapannya nyata dan ada orang yang membacanya.</p>
+        <form class="contact-form" id="contactForm" action="#" method="post">
+          <div class="form-group">
+            <label for="nama">Nama Anda</label>
+            <input type="text" id="nama" name="nama" placeholder="Nama atau nama tim" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="telepon">Nomor yang bisa dihubungi</label>
+            <input type="tel" id="telepon" name="telepon" placeholder="08xx xxxx xxxx" autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label for="email">Surel</label>
+            <input type="email" id="email" name="email" placeholder="nama@perusahaan.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="subjek">Perlu soal apa</label>
+            <select id="subjek" name="subjek">
+              <option value="konsultasi">Menghitung kebutuhan paket</option>
+              <option value="pindah">Pindah dari penyedia lain</option>
+              <option value="gangguan">Lapor gangguan atau perlambatan</option>
+              <option value="keamanan">Penguatan &amp; audit keamanan</option>
+              <option value="tagihan">Tagihan &amp; faktur</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pesan">Kondisi saat ini</label>
+            <textarea id="pesan" name="pesan" placeholder="Aplikasi yang berjalan, jumlah pengunjung, ukuran data, dan tenggat yang Anda pegang."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Rangkai jadi pesan WhatsApp</button>
+          <p class="sheet-note">Nomor WhatsApp layanan: 0838-3237-5981. Kalau jendela WhatsApp tidak terbuka sendiri, tautan cadang muncul di bawah tombol.</p>
+          <p class="form-message" id="formMessage" role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <div class="section-head fade-in">
+        <span class="section-label">Sering Ditanya</span>
+        <h2 class="section-title">Pertanyaan yang Sering Muncul</h2>
+        <p>Kalimatnya kami tulis ulang dari percakapan yang benar-benar pernah terjadi.</p>
+      </div>
+      <div class="faq-board">
+        <article class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Berapa lama pemindahan server dari penyedia lama?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer"><p>Untuk web dan aplikasi umum, satu malam sudah termasuk uji baca dan pemindahan catatan DNS. Yang membuat lama biasanya bukan kami: kalau ada lisensi khusus, basis data berukuran ratusan gigabita, atau akses ke sistem lama yang perlu izin, waktunya kami perkirakan di awal sebelum mulai.</p></div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Bisa naik atau turun paket kapan saja?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer"><p>Bisa, naik maupun turun. Selisihnya dihitung proporsional pada siklus tagihan berjalan, tanpa perlu menunggu akhir bulan. Turun paket kami bantu sampai Anda yakin ruang yang tersisa masih cukup.</p></div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Apakah ada biaya aktivasi?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer"><p>Tidak ada. Paket bulanan dimulai dari harga yang tertulis di rak. Pekerjaan yang memang butuh tenaga khusus — pemindahan besar, audit keamanan, atau penataan ulang arsitektur — kami hitung terpisah dan disepakati sebelum dikerjakan.</p></div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Siapa yang menjawab kalau server saya bermasalah jam dua pagi?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer"><p>Penjaga giliran malam di ruang NOC — orang, bukan bot. Dua orang selalu bergiliran, dan panel pemantau kami memakai ambang batas per layanan. Jawaban pertama untuk kondisi darurat kami targetkan dalam 15 menit.</p></div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Bagaimana cara menarik data kalau saya ingin pindah?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer"><p>Unduh sendiri lewat jalur standar (impor/ekspor kompatibel S3 untuk penyimpanan, salinan basis data untuk server), atau minta kami siapkan berkasnya. Tidak ada biaya penalti dan tidak ada masa tunggu yang dibuat-buat.</p></div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Angka pada papan kondisi di beranda itu langsung?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer"><p>Bukan. Papan itu salinan laporan bulanan terakhir, supaya Anda tahu bentuk laporannya. Keadaan menit ini hanya bisa kami sampaikan langsung lewat WhatsApp setelah penjaga memeriksa panel.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="./" class="logo">
+            <span class="logo-icon" aria-hidden="true">🗄️</span>
+            <span class="logo-text">NusaCloud</span>
+          </a>
+          <p>Server lokal dengan papan operasi: kondisi ditulis apa adanya, harga bisa dihitung.</p>
+        </div>
+        <nav class="footer-links" aria-label="Daftar kategori layanan">
+          <h4>Kategori</h4>
+          <ul>
+            <li><a href="products.html?cat=kvm">VPS KVM</a></li>
+            <li><a href="products.html?cat=cloud">Cloud Elastis</a></li>
+            <li><a href="products.html?cat=dedicated">Dedicated Server</a></li>
+            <li><a href="products.html?cat=storage">Storage &amp; Backup</a></li>
+            <li><a href="products.html?cat=keamanan">Keamanan</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-links" aria-label="Daftar halaman">
+          <h4>Informasi</h4>
+          <ul>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="testimonials.html">Ulasan</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+            <li><a href="contact.html#faq">Pertanyaan Umum</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <h4>Kontak</h4>
+          <p>🏢 Menara Nusa Lt. 6, Jl. HR Rasuna Said Kav. 6, Jakarta Selatan</p>
+          <p>📞 0838-3237-5981</p>
+          <p>💬 WhatsApp: 0838-3237-5981</p>
+          <p>✉️ tech@nusacloud.id</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 NusaCloud. Disusun oleh <a href="./">Yuki Mizu</a>.</p>
+        <p>Papan kondisi diperbarui tiap tutup laporan bulanan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="dock-wa" href="https://wa.me/6283832375981?text=Halo%20NusaCloud%2C%20saya%20mau%20tanya%20lewat%20panel%20sambungan..." target="_blank" rel="noopener">
+    <span aria-hidden="true">💬</span> Chat NOC
+  </a>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

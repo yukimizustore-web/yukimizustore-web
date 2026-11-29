@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paket kado BookVerse: susun tema, anggaran, dan jumlah buku, lalu pesan dikirim lewat WhatsApp untuk dicarikan judulnya.">
+  <title>Paket Kado — BookVerse Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap"></noscript>  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+</head>
+<body>
+  <div class="top-bar"><div class="container"><span>🚚 Gratis ongkir untuk pembelian di atas Rp150.000</span></div></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo"><img src="assets/icons/favicon.png" alt="BookVerse" class="logo-img"></a>
+      <div class="nav-search">
+        <input type="text" id="navSearch" placeholder="Cari judul, penulis, ISBN..." autocomplete="off">
+        <button class="search-btn">🔍</button>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle">🔆</button>
+        <a href="cart.html" class="nav-action"><span class="action-icon">🛒</span><span class="action-badge" id="cartBadge">0</span></a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-categories"><div class="container"><ul class="cat-menu" id="navMenu"><li><a href="./">Beranda</a></li><li><a href="catalog.html?cat=all">Semua Buku</a></li><li><a href="catalog.html?cat=fiksi">Fiksi</a></li><li><a href="catalog.html?cat=nonfiksi">Non-Fiksi</a></li><li><a href="catalog.html?cat=anak">Anak-Anak</a></li><li><a href="catalog.html?cat=akademik">Akademik</a></li><li><a href="catalog.html?cat=komik">Komik</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Kontak</a></li><li><a href="kurasi.html">Kurasi</a></li><li><a href="klub.html">Klub Baca</a></li><li><a href="kado.html" class="active">Paket Kado</a></li></ul></div></div>
+  </nav>
+
+  <main class="page-header page-header-sm"><div class="container"><h1>Paket Kado</h1><p class="breadcrumb"><a href="./">Beranda</a> / Paket Kado</p></div></main>
+
+  <section class="section" id="kado-susun" data-builder-section>
+    <div class="container">
+      <div class="bv-stage">
+        <div class="bv-stage__head">
+          <div class="section-header">
+            <span class="section-label">Perakit Paket</span>
+            <h2 class="section-title">Susun Dulu, Kami Carikan Judulnya</h2>
+            <p>Paket kado tidak dijual sebagai barang jadi. Kamu menentukan tema dan anggarannya, tim kurasi yang memilihkan judulnya, lalu kami kirim susunannya lewat WhatsApp untuk disetujui.</p>
+          </div>
+        </div>
+        <div class="bv-stage__body">
+        <div class="kado-wadah">
+        <form class="kado-form bv-plate" id="kadoForm">
+          <fieldset class="kado-medan">
+            <legend>Tema penerima</legend>
+            <label class="kado-pilihan"><input type="radio" name="kadoTema" value="Pembaca yang ingin cerita hangat" checked><span>Pembaca yang ingin cerita hangat</span></label>
+            <label class="kado-pilihan"><input type="radio" name="kadoTema" value="Anak yang sedang gemar membaca"><span>Anak yang sedang gemar membaca</span></label>
+            <label class="kado-pilihan"><input type="radio" name="kadoTema" value="Suka non-fiksi dan ide-ide besar"><span>Suka non-fiksi dan ide-ide besar</span></label>
+            <label class="kado-pilihan"><input type="radio" name="kadoTema" value="Butuh teman saat belajar"><span>Butuh teman saat belajar</span></label>
+          </fieldset>
+          <div class="form-group">
+            <label for="kadoAnggaran">Anggaran</label>
+            <select id="kadoAnggaran">
+              <option>Sampai Rp150.000</option>
+              <option selected>Rp150.000 – Rp300.000</option>
+              <option>Rp300.000 – Rp500.000</option>
+              <option>Di atas Rp500.000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="kadoJumlah">Jumlah buku</label>
+            <select id="kadoJumlah">
+              <option>1 buku</option>
+              <option selected>2–3 buku</option>
+              <option>4–5 buku</option>
+              <option>Biarkan tim yang menentukan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="kadoPesan">Tulisan di kartu ucapan (opsional)</label>
+            <textarea id="kadoPesan" rows="3" placeholder="Contoh: Selamat lulus, Nak. Jangan berhenti penasaran."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="kadoPengirim">Nama pengirim di kartu</label>
+            <input type="text" id="kadoPengirim" placeholder="Dari siapa">
+          </div>
+        </form>
+        <aside class="kado-pratinjau" aria-live="polite">
+          <h3>Rancangan pesanan</h3>
+          <p class="kado-cat">Isian di samping disusun menjadi pesan WhatsApp. Belum ada yang dibayar di halaman ini.</p>
+          <pre class="kado-isi-pratinjau" id="kadoPratinjau"></pre>
+          <button type="button" class="btn btn-primary btn-full" id="kadoKirim">Susun Pesan WhatsApp</button>
+          <p class="kado-status" id="kadoStatus" role="status"></p>
+        </aside>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kado-isi" data-builder-section>
+    <div class="container">
+      <div class="bv-stage">
+        <div class="bv-stage__head">
+          <div class="section-header">
+            <span class="section-label">Isi Paket</span>
+            <h2 class="section-title">Yang Diterima Penerima Kado</h2>
+          </div>
+        </div>
+        <div class="bv-stage__body">
+          <div class="bentuk-grid">
+        <article class="bentuk-card">
+          <h3>Buku pilihan, bukan sisa stok</h3>
+          <p>Judul diambil dari stok yang juga kami jual di katalog. Judul cacat tidak pernah masuk paket.</p>
+        </article>
+        <article class="bentuk-card">
+          <h3>Kotak dan pelindung</h3>
+          <p>Setiap buku dibungkus pelindung lalu masuk kardus tebal, sama seperti pesanan biasa. Tambahannya hanya kotak kado dan pita.</p>
+        </article>
+        <article class="bentuk-card">
+          <h3>Kartu tulisan tangan</h3>
+          <p>Pesan dari kamu ditulis di kartu, bukan dicetak. Sebutkan juga kalau ingin kartu dikosongkan.</p>
+        </article>
+        <article class="bentuk-card">
+          <h3>Penanda buku</h3>
+          <p>Satu set penanda buku dari toko ikut dimasukkan, selama stoknya ada.</p>
+        </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kado-cara" data-builder-section>
+    <div class="container">
+      <div class="bv-stage">
+        <div class="bv-stage__head">
+          <span class="section-label">Alur</span>
+          <h2 class="section-title">Tiga Langkah Sampai Paket Berangkat</h2>
+        </div>
+        <div class="bv-stage__body">
+          <div class="bv-plate">
+            <ol class="alur-list">
+              <li><span class="alur-num">1</span><div><h3>Isi rancangan</h3><p>Gunakan perakit di atas. Tidak perlu akun dan tidak ada pembayaran di halaman ini.</p></div></li>
+              <li><span class="alur-num">2</span><div><h3>Setujui daftarnya</h3><p>Kami balas dengan usulan judul beserta harga totalnya. Ganti judul? Bilang saja, kami susun ulang.</p></div></li>
+              <li><span class="alur-num">3</span><div><h3>Kirim ke alamat tujuan</h3><p>Setelah daftar disetujui, pesanan dipacking dan dikirim. Ongkirnya mengikuti aturan yang sama: gratis untuk pembelian di atas Rp150.000.</p></div></li>
+            </ol>
+          </div>
+          <div class="section-footer">
+            <a href="kurasi.html" class="btn btn-outline">Lihat Cara Kami Memilih Judul</a>
+            <a href="contact.html" class="btn btn-outline">Tanya Dulu Lewat Kontak</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="container"><div class="footer-bottom"><p>© 2024 BookVerse Store. Dibuat oleh <a href="#">Yuki Mizu</a>.</p></div></div></footer>
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

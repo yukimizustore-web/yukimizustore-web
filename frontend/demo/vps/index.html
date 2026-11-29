@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TunnelByte — usaha server kecil yang lahir dari hobi ngoprek tunnel dan Linux. VPS, cloud, tunnel, dan managed server yang stabil dengan harga masuk akal.">
+  <title>TunnelByte — Server Stabil untuk Orang yang Suka Ngoprek.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐧</text></svg>">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo">
+        <img src="assets/icons/favicon.png" alt="TunnelByte logo" class="logo-img">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="./" class="nav-link active">Beranda</a></li>
+        <li><a href="products.html" class="nav-link">Paket</a></li>
+        <li><a href="about.html" class="nav-link">Tentang</a></li>
+        <li><a href="testimonials.html" class="nav-link">Pengguna</a></li>
+        <li><a href="contact.html" class="nav-link">Kontak</a></li>
+        <li><a href="https://wa.me/6283832375981?text=Halo%20TunnelByte%2C%20saya%20mau%20tanya%20paket..." target="_blank" class="btn btn-sm btn-primary">Chat WA</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero hero-home">
+    <div class="hero-bg">
+      <img src="assets/images/hero.jpg" alt="Rak server TunnelByte" loading="eager">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <h1 class="hero-title fade-in">Dari Iseng Ngoprek Tunnel,<br>Jadi Usaha Server yang Beneran Jalan.</h1>
+      <p class="hero-subtitle fade-in">TunnelByte berawal dari hobi main WireGuard dan Linux di kamar. Sekarang jadi penyedia VPS, cloud, dan managed server kecil-kecilan yang saya rawat sendiri — stabil, transparan, dan harga yang masuk akal buat teman-teman ngoprek.</p>
+      <div class="hero-cta fade-in">
+        <a href="products.html" class="btn btn-primary">Lihat Paket</a>
+        <a href="contact.html" class="btn btn-secondary">Tanya Dulu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section categories">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Layanan</span>
+        <h2 class="section-title">Mulai dari Sini</h2>
+      </div>
+      <div class="category-grid">
+        <a href="products.html?cat=vps" class="category-card fade-in">
+          <div class="cat-icon">🖥️</div>
+          <h3>VPS KVM</h3>
+          <span class="cat-count">NVMe &amp; Full Root</span>
+        </a>
+        <a href="products.html?cat=cloud" class="category-card fade-in">
+          <div class="cat-icon">☁️</div>
+          <h3>Cloud Elastic</h3>
+          <span class="cat-count">Scale Otomatis</span>
+        </a>
+        <a href="products.html?cat=tunnel" class="category-card fade-in">
+          <div class="cat-icon">🔀</div>
+          <h3>Tunnel &amp; Proxy</h3>
+          <span class="cat-count">WireGuard / SOCKS5</span>
+        </a>
+        <a href="products.html?cat=managed" class="category-card fade-in">
+          <div class="cat-icon">🛠️</div>
+          <h3>Managed Server</h3>
+          <span class="cat-count">Setup &amp; Monitoring</span>
+        </a>
+        <a href="products.html?cat=keamanan" class="category-card fade-in">
+          <div class="cat-icon">🔒</div>
+          <h3>Backup &amp; Keamanan</h3>
+          <span class="cat-count">Snapshot &amp; Firewall</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section featured">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Paket Favorit</span>
+        <h2 class="section-title">Yang Paling Banyak Dipakai</h2>
+      </div>
+      <div class="product-grid">
+        <article class="product-card fade-in">
+          <div class="product-img">
+            <img src="assets/images/p-1.jpg" alt="VPS Mikro" loading="lazy">
+            <span class="badge badge-ready">Aktif</span>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">VPS KVM</span>
+            <h3>VPS Mikro</h3>
+            <p class="product-price">Mulai Rp45.000/bln</p>
+            <a href="product-detail.html?id=vps-mikro" class="btn btn-outline btn-sm">Detail Paket</a>
+          </div>
+        </article>
+        <article class="product-card fade-in">
+          <div class="product-img">
+            <img src="assets/images/p-2.jpg" alt="VPS Starter" loading="lazy">
+            <span class="badge badge-ready">Aktif</span>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">VPS KVM</span>
+            <h3>VPS Starter</h3>
+            <p class="product-price">Mulai Rp89.000/bln</p>
+            <a href="product-detail.html?id=vps-starter" class="btn btn-outline btn-sm">Detail Paket</a>
+          </div>
+        </article>
+        <article class="product-card fade-in">
+          <div class="product-img">
+            <img src="assets/images/p-3.jpg" alt="VPS Pro" loading="lazy">
+            <span class="badge badge-ready">Aktif</span>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Cloud</span>
+            <h3>VPS Pro</h3>
+            <p class="product-price">Mulai Rp189.000/bln</p>
+            <a href="product-detail.html?id=vps-pro" class="btn btn-outline btn-sm">Detail Paket</a>
+          </div>
+        </article>
+        <article class="product-card fade-in">
+          <div class="product-img">
+            <img src="assets/images/p-4.jpg" alt="VPS Bisnis" loading="lazy">
+            <span class="badge badge-ready">Aktif</span>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Cloud</span>
+            <h3>VPS Bisnis</h3>
+            <p class="product-price">Mulai Rp399.000/bln</p>
+            <a href="product-detail.html?id=vps-bisnis" class="btn btn-outline btn-sm">Detail Paket</a>
+          </div>
+        </article>
+        <article class="product-card fade-in">
+          <div class="product-img">
+            <img src="assets/images/p-5.jpg" alt="Tunnel WireGuard" loading="lazy">
+            <span class="badge badge-preorder">Slot Terbatas</span>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Tunnel</span>
+            <h3>Tunnel WireGuard</h3>
+            <p class="product-price">Mulai Rp25.000/bln</p>
+            <a href="product-detail.html?id=tunnel-wg" class="btn btn-outline btn-sm">Detail Paket</a>
+          </div>
+        </article>
+        <article class="product-card fade-in">
+          <div class="product-img">
+            <img src="assets/images/p-6.jpg" alt="Managed Linux" loading="lazy">
+            <span class="badge badge-ready">Aktif</span>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Managed</span>
+            <h3>Managed Linux</h3>
+            <p class="product-price">Sesuai kebutuhan</p>
+            <a href="product-detail.html?id=managed-linux" class="btn btn-outline btn-sm">Detail Paket</a>
+          </div>
+        </article>
+      </div>
+      <div class="section-footer fade-in">
+        <a href="products.html" class="btn btn-primary">Lihat Semua Paket</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="section why">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Kenapa Saya</span>
+        <h2 class="section-title">Provider Kecil yang Merawat Sendiri</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card fade-in">
+          <div class="why-icon">⚡</div>
+          <h3>Uptime yang Dijaga</h3>
+          <p>Monitoring 24 jam dan notifikasi cepat. Bukan cuma janji di brosur, server-nya saya pantau sendiri.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">💾</div>
+          <h3>NVMe Asli</h3>
+          <p>Storage NVMe dan CPU yang tidak di-overbook. Read/write terasa bedanya pas deploy.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">🐧</div>
+          <h3>Dukungan Manusiawi</h3>
+          <p>Yang jawab kamu orang yang ngerti Linux, bukan bot. Boleh tanya soal config maupun tunnel.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">🔁</div>
+          <h3>Backup Harian</h3>
+          <p>Snapshot otomatis tiap hari. Salah oprek? Tinggal rollback, tidak panik.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section class="section brands">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Teknologi</span>
+        <h2 class="section-title">Stack yang Saya Pakai</h2>
+      </div>
+      <div class="brands-marquee fade-in">
+        <div class="brands-track">
+          <span class="brand-logo">DEBIAN</span>
+          <span class="brand-logo">Ubuntu</span>
+          <span class="brand-logo">DOCKER</span>
+          <span class="brand-logo">WIREGUARD</span>
+          <span class="brand-logo">CLOUDFLARE</span>
+          <span class="brand-logo">NGINX</span>
+          <span class="brand-logo">PROXMOX</span>
+          <span class="brand-logo">ALPINE</span>
+          <span class="brand-logo">TAILSCALE</span>
+          <span class="brand-logo">CADDY</span>
+          <span class="brand-logo">HETZNER</span>
+          <span class="brand-logo">VULTR</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="brand-logo">DEBIAN</span>
+          <span class="brand-logo">Ubuntu</span>
+          <span class="brand-logo">DOCKER</span>
+          <span class="brand-logo">WIREGUARD</span>
+          <span class="brand-logo">CLOUDFLARE</span>
+          <span class="brand-logo">NGINX</span>
+          <span class="brand-logo">PROXMOX</span>
+          <span class="brand-logo">ALPINE</span>
+          <span class="brand-logo">TAILSCALE</span>
+          <span class="brand-logo">CADDY</span>
+          <span class="brand-logo">HETZNER</span>
+          <span class="brand-logo">VULTR</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Preview -->
+  <section class="section testimonials-preview">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Pengguna</span>
+        <h2 class="section-title">Kata Mereka yang Sudah Langganan</h2>
+      </div>
+      <div class="testi-carousel" id="testiCarousel">
+        <div class="testi-track">
+          <div class="testi-card fade-in">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Baru sekali nanya soal config WireGuard, langsung dibales detail. Rasinya ngobrol sama temen sejawat, bukan tiket support."</p>
+            <div class="testi-author">
+              <img src="assets/images/av-1.jpg" alt="Rizky" loading="lazy">
+              <div>
+                <strong>Rizky A.</strong>
+                <span>Backend Dev, Remote Worker</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card fade-in">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"VPS Starter- buat staging saya kenceng, NVMe- kerasa. Sekali server ganggu, notif datang duluan sebelum saya sadar."</p>
+            <div class="testi-author">
+              <img src="assets/images/av-2.jpg" alt="Nadia" loading="lazy">
+              <div>
+                <strong>Nadia P.</strong>
+                <span>Freelance Web Dev</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card fade-in">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Snapshot harian nyelametin saya pas salah ngoprek. Tinggal rollback, lima menit kelar. Provider lain gak sekenceng ini balesnya."</p>
+            <div class="testi-author">
+              <img src="assets/images/av-3.jpg" alt="Fajar" loading="lazy">
+              <div>
+                <strong>Fajar S.</strong>
+                <span>Hobbyist &amp; Self-hoster</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer fade-in">
+        <a href="testimonials.html" class="btn btn-outline">Baca Semua Ulasan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="cta-bg">
+      <img src="assets/images/cta.jpg" alt="Ruang server TunnelByte" loading="lazy">
+      <div class="cta-overlay"></div>
+    </div>
+    <div class="container cta-content">
+      <h2 class="fade-in">Bingung Paket Mana yang Pas?</h2>
+      <p class="fade-in">Ceritakan kebutuhan kamu — mau deploy apa, traffic-nya kira-kira berapa. Saya bantu pilihkan paket yang paling pas, tanpa maksa naik tier. Ngobrol awal gratis lewat WhatsApp.</p>
+      <a href="contact.html" class="btn btn-primary fade-in">Tanya Lewat WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./" class="logo">
+            <span class="logo-icon">🐧</span>
+            <span class="logo-text">TunnelByte</span>
+          </a>
+          <p>Usaha server kecil yang tumbuh dari hobi ngoprek.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Kategori</h4>
+          <ul>
+            <li><a href="products.html?cat=vps">VPS KVM</a></li>
+            <li><a href="products.html?cat=cloud">Cloud Elastic</a></li>
+            <li><a href="products.html?cat=tunnel">Tunnel &amp; Proxy</a></li>
+            <li><a href="products.html?cat=managed">Managed Server</a></li>
+            <li><a href="products.html?cat=keamanan">Keamanan</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Informasi</h4>
+          <ul>
+            <li><a href="about.html">Tentang</a></li>
+            <li><a href="testimonials.html">Pengguna</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+            <li><a href="contact.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Kontak</h4>
+          <p>📍 Server &amp; workshop di Yogyakarta, Indonesia</p>
+          <p>📱 0838-3237-5981</p>
+          <p>💬 WA: 0838-3237-5981</p>
+          <p>📸 @tunnelbyte.id</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 TunnelByte. Dibuat oleh <a href="#">Yuki Mizu</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

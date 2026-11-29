@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id" data-app="kasir">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-site-title="{posName} — Tata Meja">Mizu POS — Tata Meja</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/kasir.css" />
+  <script>
+    // Konfigurasi halaman internal untuk auth-guard.js. Pemeriksaan ini
+    // hanya untuk UX; otorisasi sebenarnya ditegakkan di backend.
+    window.MIZU_PAGE = { roles: ['admin', 'cashier'], home: '/kasir/index.html' };
+  </script>
+  <script src="../assets/js/auth-guard.js"></script>
+  <script src="../assets/js/pos-theme.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <link rel="stylesheet" href="../assets/css/gaya.css" />
+  <script src="../assets/js/gaya-init.js"></script>
+</head>
+<body class="kasir-body">
+  <!-- Bentuk ambient yang bergeser mengikuti gulir; pengganti foto hero -->
+  <canvas id="posAmbient" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+            <line x1="6" y1="2" x2="6" y2="4"></line>
+            <line x1="10" y1="2" x2="10" y2="4"></line>
+            <line x1="14" y1="2" x2="14" y2="4"></line>
+          </svg>
+        </span>
+        <span class="brand-text" data-site="first">Mizu<small>POS SYSTEM</small></span>
+      </div>
+
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <div data-site-text="staff.nav.operasional" class="side-label">Operasional</div>
+        <a class="nav-item" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span data-site-text="staff.nav.dashboard" class="nav-text">Dashboard</span>
+        </a>
+        <a class="nav-item" href="index.html#pesanan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1Z"></path>
+            <path d="M8 8h8"></path><path d="M8 12h8"></path><path d="M8 16h5"></path>
+          </svg>
+          <span data-site-text="staff.nav.pesanan" class="nav-text">Pesanan</span>
+        </a>
+
+        <div data-site-text="staff.nav.manajemen" class="side-label">Manajemen</div>
+        <a class="nav-item" href="products.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+            <path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path>
+          </svg>
+          <span data-site-text="staff.nav.produk" class="nav-text">Produk</span>
+        </a>
+        <a class="nav-item active" href="tables.html" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="11" rx="1"></rect><path d="M7 19h10"></path><path d="M12 15v4"></path>
+          </svg>
+          <span data-site-text="staff.nav.meja" class="nav-text">Meja</span>
+        </a>
+        <a class="nav-item" href="../kitchen/index.html" data-nav-roles="admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11h18"></path><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"></path>
+            <path d="M4 11v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"></path><path d="M9 7V4"></path>
+          </svg>
+          <span data-site-text="staff.nav.dapur" class="nav-text">Dapur</span>
+        </a>
+        <a class="nav-item" href="history.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path>
+          </svg>
+          <span data-site-text="staff.nav.riwayat" class="nav-text">Riwayat</span>
+        </a>
+        <a class="nav-item" href="settings.html" data-nav-roles="admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="4" y1="21" y2="14"></line><line x1="4" x2="4" y1="10" y2="3"></line>
+            <line x1="12" x2="12" y1="21" y2="12"></line><line x1="12" x2="12" y1="8" y2="3"></line>
+            <line x1="20" x2="20" y1="21" y2="16"></line><line x1="20" x2="20" y1="12" y2="3"></line>
+            <line x1="2" x2="6" y1="14" y2="14"></line><line x1="10" x2="14" y1="8" y2="8"></line>
+            <line x1="18" x2="22" y1="16" y2="16"></line>
+          </svg>
+          <span data-site-text="staff.nav.pengaturan" class="nav-text">Pengaturan</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ===== Main ===== -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 data-site-text="staff.tataMeja.tataMeja2">Tata Meja</h1>
+          <p data-site-text="staff.tataMeja.pantauStatusMejaDan">Pantau status meja dan pesanan dine-in yang sedang berjalan.</p>
+        </div>
+        <div class="topbar-right">
+          <span class="conn" id="conn" role="status" aria-live="polite">
+            <span class="conn-dot" id="conn-dot"></span>
+            <span id="conn-text">Online</span>
+          </span>
+          <div class="clock">
+            <div class="clock-time" id="clock-time">--:--:--</div>
+            <div class="clock-date" id="clock-date">—</div>
+          </div>
+          <div class="role-chip">
+            <span class="role-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span class="role-meta">
+              <span class="r1" id="user-name">—</span>
+              <span class="r2" id="user-role">—</span>
+            </span>
+            <button type="button" class="btn-logout" id="btn-logout" title="Keluar" aria-label="Keluar dari sesi ini" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="stats-strip" aria-label="Ringkasan meja">
+          <div class="stat">
+            <span data-site-text="staff.tataMeja.totalMeja" class="stat-label">Total Meja</span>
+            <span class="stat-value" id="stat-total">–</span>
+            <span data-site-text="staff.tataMeja.terdaftar" class="stat-sub">terdaftar</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label"><span class="dot dot-available"></span> Tersedia</span>
+            <span class="stat-value" id="stat-available">–</span>
+            <span data-site-text="staff.tataMeja.siapDipakai" class="stat-sub">siap dipakai</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label"><span class="dot dot-occupied"></span> Terisi</span>
+            <span class="stat-value" id="stat-occupied">–</span>
+            <span data-site-text="staff.tataMeja.sedangDipakai" class="stat-sub">sedang dipakai</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label"><span class="dot dot-reserved"></span> Direservasi</span>
+            <span class="stat-value" id="stat-reserved">–</span>
+            <span data-site-text="staff.tataMeja.dipesan" class="stat-sub">dipesan</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label"><span class="dot dot-cleaning"></span> Dibersihkan</span>
+            <span class="stat-value" id="stat-cleaning">–</span>
+            <span data-site-text="staff.tataMeja.belumSiap" class="stat-sub">belum siap</span>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Daftar meja">
+          <div class="ws-head">
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="11" rx="1"></rect><path d="M7 19h10"></path><path d="M12 15v4"></path>
+              </svg>
+              Peta Meja
+              <span class="ws-count" id="ws-count">0</span>
+            </h2>
+            <div class="quick-actions">
+              <button class="qbtn qbtn-primary" id="btn-add" type="button" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path><path d="M12 5v14"></path>
+                </svg>
+                Tambah Meja
+              </button>
+              <button class="qbtn" id="btn-refresh" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                  <path d="M21 3v5h-5"></path>
+                  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                  <path d="M3 21v-5h5"></path>
+                </svg>
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="field"
+                placeholder="Cari nomor meja…"
+                autocomplete="off"
+                aria-label="Cari meja"
+              />
+            </div>
+            <select id="status-filter" class="field" aria-label="Filter status meja">
+              <option value="all">Semua Status</option>
+              <option value="available">Tersedia</option>
+              <option value="occupied">Terisi</option>
+              <option value="reserved">Direservasi</option>
+              <option value="cleaning">Dibersihkan</option>
+            </select>
+          </div>
+
+          <p class="readonly-note" id="readonly-note" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            Mode lihat saja — hanya admin yang dapat menambah, mengubah, atau menghapus meja serta statusnya.
+          </p>
+
+          <div id="table-grid" class="table-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== Modal detail meja (§4) ===== -->
+  <dialog class="modal" id="detail-modal" aria-labelledby="detail-title">
+    <div class="modal-body">
+      <h3 id="detail-title">Detail Meja</h3>
+      <div id="detail-body"></div>
+      <div class="modal-actions" id="detail-actions"></div>
+    </div>
+  </dialog>
+
+  <!-- ===== Modal tambah/edit meja ===== -->
+  <dialog class="modal modal-form" id="table-modal" aria-labelledby="table-modal-title">
+    <form class="modal-body" id="table-form" novalidate>
+      <h3 id="table-modal-title">Tambah Meja</h3>
+      <p id="table-modal-sub">Nomor meja dipakai untuk QR dan pesanan dine-in.</p>
+
+      <div class="form-grid">
+        <label class="form-field">
+          <span data-site-text="staff.tataMeja.nomorMeja" class="form-label">Nomor meja *</span>
+          <input type="text" id="f-number" class="field" name="table_number" required maxlength="12" autocomplete="off" placeholder="07" />
+          <span class="form-error" id="err-number" hidden></span>
+        </label>
+
+        <label class="form-field">
+          <span data-site-text="staff.tataMeja.status" class="form-label">Status</span>
+          <select id="f-status" class="field" name="status">
+            <option value="available">Tersedia</option>
+            <option value="occupied">Terisi</option>
+            <option value="reserved">Direservasi</option>
+            <option value="cleaning">Dibersihkan</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-pos" id="table-cancel">Batal</button>
+        <button type="submit" class="btn-pos btn-pos-primary" id="table-save">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Modal konfirmasi hapus ===== -->
+  <dialog class="modal" id="delete-modal" aria-labelledby="delete-title">
+    <div class="modal-body">
+      <div class="modal-ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+          <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+      </div>
+      <h3 data-site-text="staff.tataMeja.hapusMejaIni" id="delete-title">Hapus meja ini?</h3>
+      <p id="delete-text">Meja akan dihapus dari daftar. Riwayat pesanan tetap aman.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-pos" id="delete-close">Batal</button>
+        <button type="button" class="btn-pos btn-pos-danger" id="delete-confirm">Hapus</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Modal konfirmasi tindakan khusus (§4) ===== -->
+  <dialog class="modal" id="force-modal" aria-labelledby="force-title">
+    <div class="modal-body">
+      <div class="modal-ic modal-ic-warn" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+          <path d="M12 9v4"></path><path d="M12 17h.01"></path>
+        </svg>
+      </div>
+      <h3 data-site-text="staff.tataMeja.tandaiMejaTersedia" id="force-title">Tandai meja tersedia?</h3>
+      <p id="force-text">Meja ini masih memiliki pesanan aktif. Menandai tersedia tidak menyelesaikan pesanan tersebut. Lanjutkan hanya jika Anda tahu apa yang Anda lakukan.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-pos" id="force-close">Batal</button>
+        <button type="button" class="btn-pos btn-pos-danger" id="force-confirm">Tandai Tersedia</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Modal QR Code Meja (§5) ===== -->
+  <dialog class="modal" id="qr-modal" aria-labelledby="qr-modal-title">
+    <div class="modal-body" style="text-align: center;">
+      <h3 id="qr-modal-title">QR Code Meja</h3>
+      <p data-site-text="staff.tataMeja.scanUntukMemesanLangsung" id="qr-modal-sub" style="font-size: 0.85rem; color: var(--pos-muted); margin-bottom: 16px;">
+        Scan untuk memesan langsung dari meja.
+      </p>
+      <div id="qr-container" style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 18px;">
+        <img id="qr-image" src="" alt="QR Code Meja" width="220" height="220" style="border: 8px solid #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" />
+        <span id="qr-url-text" style="font-size: 0.76rem; color: var(--pos-muted); word-break: break-all;"></span>
+      </div>
+      <div class="modal-actions" style="justify-content: center;">
+        <button type="button" class="btn-pos" id="qr-modal-close">Tutup</button>
+        <a class="btn-pos btn-pos-primary" id="qr-download-btn" href="#" download="meja-qr.png" target="_blank">Download QR</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/pos-nav.js"></script>
+  <script src="../assets/js/pos-motion.js"></script>
+  <script src="../assets/js/kasir-tables.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Buku — BookVerse Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap"></noscript>  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+</head>
+<body>
+  <div class="top-bar"><div class="container"><span>🚚 Gratis ongkir untuk pembelian di atas Rp150.000</span></div></div>
+  
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo"><img src="assets/icons/favicon.png" alt="BookVerse" class="logo-img"></a>
+      <div class="nav-search">
+        <input type="text" id="navSearch" placeholder="Cari judul, penulis, ISBN..." autocomplete="off">
+        <button class="search-btn">🔍</button>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle">🔆</button>
+        <a href="cart.html" class="nav-action"><span class="action-icon">🛒</span><span class="action-badge" id="cartBadge">0</span></a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-categories"><div class="container"><ul class="cat-menu" id="navMenu"><li><a href="./">Beranda</a></li><li><a href="catalog.html?cat=all">Semua Buku</a></li><li><a href="catalog.html?cat=fiksi">Fiksi</a></li><li><a href="catalog.html?cat=nonfiksi">Non-Fiksi</a></li><li><a href="catalog.html?cat=anak">Anak-Anak</a></li><li><a href="catalog.html?cat=akademik">Akademik</a></li><li><a href="catalog.html?cat=komik">Komik</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Kontak</a></li><li><a href="kurasi.html">Kurasi</a></li><li><a href="klub.html">Klub Baca</a></li><li><a href="kado.html">Paket Kado</a></li></ul></div></div>
+  </nav>
+
+  <main class="page-header page-header-sm"><div class="container"><p class="breadcrumb"><a href="./">Beranda</a> / <a href="catalog.html">Katalog</a> / <span id="bcTitle">Detail</span></p></div></main>
+
+  <section class="section product-detail-page">
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__body">
+      <div class="detail-book-grid" id="detailContainer">
+        <!-- Injected via JS -->
+      </div>
+      
+      <div class="reviews-section">
+        <h3 class="section-title">Ulasan Pembaca</h3>
+        <div class="reviews-list" id="reviewsList"></div>
+      </div>
+      
+      <div class="related-section">
+        <h3 class="section-title">Orang yang Beli Ini Juga Suka</h3>
+        <div class="book-grid" id="relatedGrid"></div>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Add to Cart -->
+  <div class="sticky-cart" id="stickyCart">
+    <div class="container sticky-cart-inner">
+      <img id="stickyImg" src="" alt="">
+      <div class="sticky-info">
+        <span id="stickyTitle">Judul Buku</span>
+        <span id="stickyPrice">Rp0</span>
+      </div>
+      <div class="sticky-actions">
+        <button class="btn btn-primary" id="stickyAddBtn">Tambah ke Keranjang</button>
+        <a href="cart.html" class="btn btn-outline">Lihat Keranjang</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="container"><div class="footer-bottom"><p>© 2024 BookVerse Store. Dibuat oleh <a href="#">Yuki Mizu</a>.</p></div></div></footer>
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

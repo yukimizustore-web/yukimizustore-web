@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hubungi TunnelByte. Tanya paket, minta setup server, atau konsultasi kebutuhan cloud kamu lewat WhatsApp. Ngobrol awal gratis.">
+  <title>Kontak — TunnelByte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐧</text></svg>">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo">
+        <span class="logo-icon">🐧</span>
+        <span class="logo-text">TunnelByte</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="./" class="nav-link">Beranda</a></li>
+        <li><a href="products.html" class="nav-link">Paket</a></li>
+        <li><a href="about.html" class="nav-link">Tentang</a></li>
+        <li><a href="testimonials.html" class="nav-link">Pengguna</a></li>
+        <li><a href="contact.html" class="nav-link active">Kontak</a></li>
+        <li><a href="https://wa.me/6283832375981" target="_blank" class="btn btn-sm btn-primary">Chat WA</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-header page-header-sm">
+    <div class="container">
+      <h1>Hubungi Saya</h1>
+      <p class="breadcrumb"><a href="./">Beranda</a> / Kontak</p>
+    </div>
+  </main>
+
+  <section class="section contact-page">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info-block fade-in">
+          <h2>Ngobrol sama TunnelByte</h2>
+          <p class="contact-lead">Ceritakan kebutuhan server kamu. Tanya-tanya awal gratis, tanpa kewajiban ambil paket.</p>
+
+          <div class="contact-methods">
+            <div class="contact-method">
+              <div class="contact-icon">📍</div>
+              <div>
+                <span class="method-label">Basis</span>
+                <span class="method-value">Server di Singapore &amp; Jakarta, dikelola dari Yogyakarta</span>
+              </div>
+            </div>
+            <div class="contact-method">
+              <div class="contact-icon">📱</div>
+              <div>
+                <span class="method-label">Telepon</span>
+                <span class="method-value">0838-3237-5981</span>
+              </div>
+            </div>
+            <a href="https://wa.me/6283832375981" target="_blank" class="contact-method">
+              <div class="contact-icon">💬</div>
+              <div>
+                <span class="method-label">WhatsApp</span>
+                <span class="method-value">0838-3237-5981</span>
+              </div>
+            </a>
+            <div class="contact-method">
+              <div class="contact-icon">📧</div>
+              <div>
+                <span class="method-label">Email</span>
+                <span class="method-value">halo@tunnelbyte.id</span>
+              </div>
+            </div>
+            <div class="contact-method">
+              <div class="contact-icon">🕐</div>
+              <div>
+                <span class="method-label">Jam Balasan</span>
+                <span class="method-value">Setiap hari: 09.00–21.00<br>Insiden server: ditangani kapan pun</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.5!2d106.8!3d-6.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTInMDAuMCJTIDEwNsKwNDgnMDAuMCJF!5e0!3m2!1sid!2sid!4v1600000000000!5m2!1sid!2sid" width="100%" height="280" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper fade-in">
+          <h3>Kirim Pesan</h3>
+          <p>Isi form di bawah, lalu pesannya terbuka di WhatsApp saya supaya bisa langsung dijawab.</p>
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label for="nama">Nama</label>
+              <input type="text" id="nama" name="nama" placeholder="Nama kamu" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="email@kamu.com" required>
+            </div>
+            <div class="form-group">
+              <label for="telepon">Nomor Telepon</label>
+              <input type="tel" id="telepon" name="telepon" placeholder="0812-xxxx-xxxx">
+            </div>
+            <div class="form-group">
+              <label for="subjek">Subjek</label>
+              <select id="subjek" name="subjek">
+                <option value="umum">Pertanyaan Umum</option>
+                <option value="paket">Tanya Paket</option>
+                <option value="setup">Minta Setup Server</option>
+                <option value="migrasi">Migrasi dari Provider Lain</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pesan">Pesan</label>
+              <textarea id="pesan" name="pesan" rows="4" placeholder="Ceritakan mau deploy apa dan kira-kira kebutuhannya..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Lewatkan ke WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">FAQ</span>
+        <h2 class="section-title">Pertanyaan yang Sering Muncul</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Bisa upgrade atau downgrade paket kapan aja?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Bisa. Sumber daya (RAM/CPU/storage) dapat disesuaikan sesuai kebutuhan berjalan kamu. Perubahan biasanya saya kerjakan tanpa hilang data, tinggal atur waktu yang paling nyaman buat kamu.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Sistem operasinya apa saja?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Utamanya Debian dan Ubuntu karena paling stabil buat saya rawat, Alpine juga tersedia. Mau distro lain? Tanya dulu — kalau saya bisa jaga, saya bantu pasang.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Apakah dapat akses root penuh?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Ya, semua paket VPS dan cloud dapat akses root penuh. Kamu bebas ngoprek sebebasnya. Managed Linux opsi setup-nya saya bantu, tapi kendali tetap di tangan kamu.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Bagaimana skema pembayarannya?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Bulanan, bayar di muka lewat transfer atau e-wallet. Tidak ada kontrak panjang; mau berhenti cukup tidak perpanjang. Rinciannya kita sepakati di awal lewat WhatsApp.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Bisa bantu migrasi dari provider lain?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Bisa, gratis untuk kasus sederhana. Kita pindahkan data dan aplikasinya pelan-pelan sambil server lama tetap hidup, jadi tidak ada downtime panjang. Untuk yang rumit, kita diskusikan scope-nya duluan.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2024 TunnelByte. Dibuat oleh <a href="#">Yuki Mizu</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

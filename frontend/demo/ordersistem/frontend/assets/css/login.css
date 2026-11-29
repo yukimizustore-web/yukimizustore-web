@@ -1,0 +1,164 @@
+/* ============================================
+   Mizu POS — Login (Phase 1)
+   Hanya tata letak halaman masuk. Warna, tipografi,
+   radius, dan tombol memakai token dari tokens.css/kasir.css
+   agar tetap satu identitas dengan ruang kasir.
+   ============================================ */
+
+.login-body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(1100px 520px at 12% -10%, rgba(79, 115, 88, 0.14), transparent 60%),
+    var(--pos-bg);
+}
+
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--pos-surface);
+  border: 1px solid var(--pos-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-lg);
+  padding: 28px 26px 22px;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.login-brand .brand-text {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  color: var(--pos-text);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.login-brand .brand-text small {
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--pos-muted);
+}
+
+.login-card h1 {
+  margin: 0 0 6px;
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.login-sub {
+  margin: 0 0 18px;
+  font-size: 0.8rem;
+  color: var(--pos-muted);
+  line-height: 1.55;
+}
+
+.login-field { margin-bottom: 14px; }
+
+.login-field label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--pos-text);
+  margin-bottom: 6px;
+}
+
+.login-field .field { width: 100%; }
+
+.login-password { position: relative; display: flex; align-items: center; }
+
+.login-password .field { padding-right: 42px; }
+
+.login-toggle {
+  position: absolute;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--pos-muted);
+  cursor: pointer;
+}
+
+.login-toggle:hover { background: var(--pos-border-soft); color: var(--pos-text); }
+.login-toggle svg { width: 17px; height: 17px; }
+
+.login-submit {
+  width: 100%;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 11px 16px;
+}
+
+.login-spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: login-spin 0.7s linear infinite;
+}
+
+@keyframes login-spin { to { transform: rotate(360deg); } }
+
+.login-notice,
+.login-error {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  border-radius: var(--r-sm);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.login-notice {
+  background: var(--pos-border-soft);
+  border: 1px solid var(--pos-border);
+  color: var(--pos-text);
+}
+
+.login-error {
+  background: var(--pos-danger-soft);
+  border: 1px solid var(--pos-danger-bd);
+  color: var(--pos-danger);
+}
+
+.login-hint {
+  margin: 16px 0 0;
+  font-size: 0.72rem;
+  color: var(--pos-muted);
+  text-align: center;
+}
+
+.login-back {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--pos-primary);
+  text-decoration: none;
+}
+
+.login-back:hover { text-decoration: underline; }
+
+@media (max-width: 420px) {
+  .login-card { padding: 24px 18px 18px; border-radius: var(--r-md); }
+}

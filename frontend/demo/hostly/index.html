@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NusaCloud — provider server lokal dengan papan operasi: VPS KVM, cloud elastis, dedicated server, dan storage di Jakarta serta Singapura. Kondisi layanan ditulis apa adanya.">
+  <title>NusaCloud — Papan Operasi Server Lokal.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗄️</text></svg>">
+</head>
+<body>
+  <!-- PITA ATAS -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo">
+        <img src="assets/icons/favicon.png" alt="Lambang NusaCloud" class="logo-img">
+        <span class="logo-text">NusaCloud</span>
+        <span class="logo-code">Papan Operasi</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka daftar halaman">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="./" class="nav-link active">Beranda</a></li>
+        <li><a href="products.html" class="nav-link">Paket</a></li>
+        <li><a href="about.html" class="nav-link">Tentang</a></li>
+        <li><a href="testimonials.html" class="nav-link">Ulasan</a></li>
+        <li><a href="contact.html" class="nav-link">Kontak</a></li>
+        <li><a href="https://wa.me/6283832375981?text=Halo%20NusaCloud%2C%20saya%20mau%20tanya%20tentang%20paket..." target="_blank" rel="noopener" class="btn btn-sm btn-primary">Chat WA</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAPAN UTAMA + PAPAN STATUS -->
+  <header class="opsboard">
+    <div class="container opsboard-inner">
+      <div class="opsboard-intro">
+        <p class="opsboard-stamp">
+          <b>Putaran laporan bulanan</b>
+          <span>Jakarta &nbsp;&#8644;&nbsp; Singapura</span>
+          <span>Sejak 2017</span>
+        </p>
+        <h1 class="opsboard-title">Server lokal yang<br>kondisinya <em>dipampang</em>,<br>bukan ditutup-tutupi.</h1>
+        <p class="opsboard-lede">Kami menjalankan VPS KVM, cloud elastis, dedicated server, dan object storage di dua lokasi — Jakarta dan Singapura — dan setiap bulan kami tulis apa yang terjadi: kapasitas yang terpakai, pekerjaan yang terjadwal, serta gangguan yang sempat muncul. Yang menjaga servernya adalah orang yang sama yang menjawab chat Anda.</p>
+        <div class="opsboard-actions">
+          <a href="products.html" class="btn btn-primary btn-lg">Susun Kebutuhan</a>
+          <a href="contact.html" class="btn btn-line btn-lg">Ngobrol dengan NOC</a>
+        </div>
+        <div class="opsboard-keys">
+          <div class="key-cell"><strong>02 lokasi</strong><span>Jakarta &amp; Singapura</span></div>
+          <div class="key-cell"><strong>24/7</strong><span>Jaga jaringan &amp; insiden</span></div>
+          <div class="key-cell"><strong>99,95%</strong><span>Komitmen tertulis di kontrak</span></div>
+        </div>
+      </div>
+
+      <figure class="opsboard-feed">
+        <div class="feed-frame">
+          <img src="assets/images/h-herobg.jpg" alt="Lorong rak mesin di ruang data Jakarta" loading="eager">
+        </div>
+        <figcaption class="feed-caption"><span>Ruang data JKT-01</span><span>Plat 01</span></figcaption>
+      </figure>
+
+      <section class="statuswall" aria-label="Papan kondisi layanan">
+        <div class="wall-head">
+          <h2 class="wall-title">Papan Kondisi Layanan</h2>
+          <p class="wall-flag">Salinan laporan bulanan terakhir — bukan pemantauan langsung</p>
+        </div>
+        <div class="wall-rows">
+          <div class="wall-row">
+            <span class="wall-dot" aria-hidden="true"></span>
+            <span class="wall-code">JKT-01</span>
+            <span class="wall-name">Kelompok VPS KVM Jakarta</span>
+            <span class="wall-meter"><span class="meter-fill" style="width: 71%"></span></span>
+            <span class="wall-value">71%</span>
+          </div>
+          <div class="wall-row">
+            <span class="wall-dot warn" aria-hidden="true"></span>
+            <span class="wall-code">JKT-02</span>
+            <span class="wall-name">Cloud Elastis Jakarta (kapasitas hampir penuh)</span>
+            <span class="wall-meter"><span class="meter-fill warn" style="width: 88%"></span></span>
+            <span class="wall-value">88%</span>
+          </div>
+          <div class="wall-row">
+            <span class="wall-dot" aria-hidden="true"></span>
+            <span class="wall-code">SIN-01</span>
+            <span class="wall-name">Gerbang jaringan Singapura</span>
+            <span class="wall-meter"><span class="meter-fill" style="width: 46%"></span></span>
+            <span class="wall-value">46%</span>
+          </div>
+          <div class="wall-row">
+            <span class="wall-dot" aria-hidden="true"></span>
+            <span class="wall-code">STG</span>
+            <span class="wall-name">Bak penampung object storage</span>
+            <span class="wall-meter"><span class="meter-fill" style="width: 53%"></span></span>
+            <span class="wall-value">53%</span>
+          </div>
+          <div class="wall-row">
+            <span class="wall-dot plan" aria-hidden="true"></span>
+            <span class="wall-code">DED</span>
+            <span class="wall-name">Mesin dedicated — pekerjaan terjadwal tiap bulan</span>
+            <span class="wall-meter"><span class="meter-fill" style="width: 34%"></span></span>
+            <span class="wall-value">Antre</span>
+          </div>
+        </div>
+        <div class="wall-legend">
+          <span><i class="ok" aria-hidden="true"></i>Normal</span>
+          <span><i class="warn" aria-hidden="true"></i>Perlu perhatian</span>
+          <span><i class="plan" aria-hidden="true"></i>Terjadwal</span>
+          <span>Bar = porsi kapasitas terpakai</span>
+        </div>
+        <p class="wall-foot">Angka di atas adalah kutipan dari laporan bulanan terakhir yang kami kirim ke pelanggan, bukan pembacaan langsung. Kalau Anda butuh keadaan menit ini, tanyakan lewat WhatsApp — penjaga NOC sedang di depan panel dan bisa cek langsung.</p>
+      </section>
+    </div>
+  </header>
+
+  <!-- LAPISAN INFRASTRUKTUR -->
+  <section class="section layers">
+    <div class="container layers-inner">
+      <div class="layers-note">
+        <p class="board-mark">Lapisan</p>
+        <h2 class="section-title">Enam lapis yang kami pegang sendiri</h2>
+        <p>Banyak provider hanya menyentuh dua lapis paling atas. Kami memegang semuanya, jadi saat ada yang macet, kami tahu ke mana harus melihat duluan — dan siapa yang bertugas malam itu.</p>
+        <p class="layers-key">Tiap baris punya penanggung jawab bernama. Tidak ada lapis yang tanpa pemilik.</p>
+      </div>
+      <div class="layer-stack">
+        <article class="layer-row fade-in">
+          <span class="layer-tag">01</span>
+          <div class="layer-copy">
+            <h3>Bangunan &amp; daya</h3>
+            <p>Ruang data bersertifikat Tier III: dua jalur listrik, generator siaga, dan pendingin dengan redundansi N+1.</p>
+          </div>
+          <p class="layer-owner">Dipantau oleh<b>Penjaga gedung</b></p>
+        </article>
+        <article class="layer-row fade-in">
+          <span class="layer-tag">02</span>
+          <div class="layer-copy">
+            <h3>Mesin fisik</h3>
+            <p>Node Proxmox dengan NVMe lokal dan RAID untuk mesin dedicated; penggantian komponen tanpa antre panjang.</p>
+          </div>
+          <p class="layer-owner">Dipantau oleh<b>Tim benches</b></p>
+        </article>
+        <article class="layer-row fade-in">
+          <span class="layer-tag">03</span>
+          <div class="layer-copy">
+            <h3>Jaringan &amp; routing</h3>
+            <p>Beberapa jalur transit lokal plus peering, dengan pengalih rute otomatis kalau satu jalur menurun.</p>
+          </div>
+          <p class="layer-owner">Dipantau oleh<b>Tim jaringan</b></p>
+        </article>
+        <article class="layer-row fade-in">
+          <span class="layer-tag">04</span>
+          <div class="layer-copy">
+            <h3>Virtualisasi &amp; isolasi</h3>
+            <p>KVM dengan jatah sumber daya yang benar-benar tetap — bukan simpul bersama yang ditumpuk berlebihan sampai tetangga Anda kekurangan tenaga prosesor.</p>
+          </div>
+          <p class="layer-owner">Dipantau oleh<b>Tim platform</b></p>
+        </article>
+        <article class="layer-row fade-in">
+          <span class="layer-tag">05</span>
+          <div class="layer-copy">
+            <h3>Amatan &amp; giliran jaga</h3>
+            <p>Panel pemantau internal, ambang batas per layanan, dan dua orang bergiliran setiap malam.</p>
+          </div>
+          <p class="layer-owner">Dipantau oleh<b>Penjaga NOC</b></p>
+        </article>
+        <article class="layer-row fade-in">
+          <span class="layer-tag">06</span>
+          <div class="layer-copy">
+            <h3>Laporan &amp; catatan insiden</h3>
+            <p>Setiap gangguan ditulis: jam mulai, penyebab, perbaikan, dan apa yang berubah supaya tidak terulang.</p>
+          </div>
+          <p class="layer-owner">Dipantau oleh<b>Penulis laporan</b></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINSIP OPERASI (padanan "mengapa kami") -->
+  <section class="section creed">
+    <div class="container">
+      <div class="section-head fade-in">
+        <span class="section-label">Prinsip Operasi</span>
+        <h2 class="section-title">Empat hal yang tidak kami tawar</h2>
+        <p>Dari sini bunyi semua keputusan kami, termasuk saat sedang tidak menguntungkan.</p>
+      </div>
+      <div class="log-list">
+        <article class="log-entry fade-in">
+          <p class="log-mark"><b>Prinsip 01</b> Sebelum menjanjikan</p>
+          <h3 class="log-title">Kami hitung dulu, baru bicara ukuran</h3>
+          <p class="log-body">Kirim jumlah pengunjung, ukuran basis data, dan pola kunjungan — kami balas dengan taksiran sumber daya yang masuk akal. Kalau paket paling kecil sudah cukup, itu yang kami sebut. Godaan menaikkan paket ada, tapi tidak kami praktikkan.</p>
+        </article>
+        <article class="log-entry fade-in">
+          <p class="log-mark"><b>Prinsip 02</b> Saat ada masalah</p>
+          <h3 class="log-title">Kabar buruk kami bawa sendiri</h3>
+          <p class="log-body">Kalau suatu layanan terganggu, Anda dengar dari kami lebih dulu, lengkap dengan jam mulai dan dugaan penyebab. Bukan baru tahu setelah tiket Anda dibalas tiga hari kemudian dengan kalimat permintaan maaf tanpa isi.</p>
+        </article>
+        <article class="log-entry fade-in">
+          <p class="log-mark"><b>Prinsip 03</b> Soal akses</p>
+          <h3 class="log-title">Root penuh, tanpa pintu belakang</h3>
+          <p class="log-body">Server Anda bisa kami bantu atur, tapi kendali tetap di tangan Anda. Tidak ada lapisan panel yang membuat Anda harus membuka tiket untuk hal yang bisa Anda kerjakan sendiri dalam dua menit.</p>
+        </article>
+        <article class="log-entry fade-in">
+          <p class="log-mark"><b>Prinsip 04</b> Saat Anda pindah</p>
+          <h3 class="log-title">Pergi juga harus rapi</h3>
+          <p class="log-body">Data Anda bisa keluar kapan pun dalam format standar, tanpa biaya penalti dan tanpa diperlambat. Kontrak yang selesai dengan baik adalah iklan terbaik kami, dan itu berlaku termasuk ketika isinya perpisahan.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAK PAKET (senyap: maksimum tiga baris) -->
+  <section class="section shelf">
+    <div class="container shelf-inner">
+      <div class="shelf-head fade-in">
+        <div>
+          <span class="section-label">Rak Paket</span>
+          <h2 class="section-title">Tiga yang paling sering diambil</h2>
+        </div>
+        <a href="products.html" class="text-link">Buka rak lengkap</a>
+      </div>
+      <div class="shelf-list" id="shelfList"></div>
+      <div class="menu-list"></div>
+      <div class="shelf-more fade-in">
+        <p>Isi rak mengikuti mesin yang benar-benar tersedia bulan ini. Kalau sebuah paket tertulis slotnya terbatas, kami tidak menjual melebihi itu.</p>
+        <a href="products.html" class="btn btn-line">Lihat semua paket</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATRIKS PERBANDINGAN -->
+  <section class="section matrix">
+    <div class="container">
+      <div class="section-head fade-in">
+        <span class="section-label">Matriks</span>
+        <h2 class="section-title">Dibandingkan sejajar, baru memutuskan</h2>
+        <p>Tiga jalur yang paling sering dipilih. Titik kuning berarti termasuk bawaan; titik hijau berarti perlu permintaan khusus.</p>
+      </div>
+      <div class="matrix-scroll fade-in">
+        <table class="matrix-table">
+          <caption>Matriks layanan — VPS KVM, Cloud Elastis, Dedicated Server</caption>
+          <thead>
+            <tr>
+              <th scope="col">Yang ditanyakan</th>
+              <th scope="col">VPS KVM</th>
+              <th scope="col">Cloud Elastis</th>
+              <th scope="col">Dedicated Server</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Akses root penuh</th>
+              <td><span class="mark on">Termasuk</span></td>
+              <td><span class="mark on">Termasuk</span></td>
+              <td><span class="mark on">Termasuk</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Resource dijatah tetap</th>
+              <td><span class="mark on">Ya</span></td>
+              <td><span class="mark">Bisa naik bertahap</span></td>
+              <td><span class="mark on">Mesin utuh</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Snapshot harian</th>
+              <td><span class="mark">Atas permintaan</span></td>
+              <td><span class="mark on">Bawaan</span></td>
+              <td><span class="mark on">Bawaan</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Penyebaran otomatis</th>
+              <td><span class="mark">Tidak</span></td>
+              <td><span class="mark on">Sampai tiga simpul</span></td>
+              <td><span class="mark">Perlu perencanaan</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Isolasi fisik untuk audit</th>
+              <td><span class="mark">Tidak</span></td>
+              <td><span class="mark">Tidak</span></td>
+              <td><span class="mark on">Ya</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Pendampingan pindah server</th>
+              <td><span class="mark">Berbayar</span></td>
+              <td><span class="mark on">Termasuk</span></td>
+              <td><span class="mark on">Termasuk</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Harga masuk</th>
+              <td>Rp79.000/bulan</td>
+              <td>Rp199.000/bulan</td>
+              <td>Rp1.250.000/bulan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="matrix-note">Ukuran dan batas pada tabel mengikuti paket dasar. Konfigurasi di atasnya dihitung ulang bersama Anda sebelum penagihan.</p>
+    </div>
+  </section>
+
+  <!-- JADWAL PEMINDAHAN -->
+  <section class="section migrations">
+    <div class="container">
+      <div class="section-head fade-in">
+        <span class="section-label">Rel Pemindahan</span>
+        <h2 class="section-title">Empat tapak dari server lama ke sini</h2>
+        <p>Satu pemindahan biasanya selesai dalam satu malam, tapi jalurnya kami lewati bertahap supaya ada tempat mundur yang jelas.</p>
+      </div>
+      <div class="run-track">
+        <article class="run-step fade-in">
+          <p class="run-num">Tapak 01</p>
+          <span class="run-when">Hari pertama</span>
+          <div class="run-copy">
+            <h3>Sensus isi lama</h3>
+            <p>Kami daftarkan yang berjalan: layanan, port, ukuran basis data, cron, dan kunci akses. Hasilnya satu lembar yang bisa Anda periksa sendiri.</p>
+          </div>
+        </article>
+        <article class="run-step fade-in">
+          <p class="run-num">Tapak 02</p>
+          <span class="run-when">Hari kedua</span>
+          <div class="run-copy">
+            <h3>Cermin &amp; uji baca</h3>
+            <p>Data disalin ke simpul baru tanpa menghentikan yang lama. Anda uji aplikasinya di alamat coba, kami ukur selisih waktunya.</p>
+          </div>
+        </article>
+        <article class="run-step fade-in">
+          <p class="run-num">Tapak 03</p>
+          <span class="run-when">Malam eksekusi</span>
+          <div class="run-copy">
+            <h3>Pindah alamat</h3>
+            <p>Replikasi terakhir, pemindahan catatan DNS, dan pengecekan port. Kami temani lewat chat sampai Anda bilang aman.</p>
+          </div>
+        </article>
+        <article class="run-step fade-in">
+          <p class="run-num">Tapak 04</p>
+          <span class="run-when">Tujuh hari setelahnya</span>
+          <div class="run-copy">
+            <h3>Rumah sementara ditutup</h3>
+            <p>Simpul lama kami pertahankan sebagai jalan mundur selama seminggu. Setelah stabil, baru dimatikan — dengan catatan tertulis.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- JANJI LAYANAN -->
+  <section class="section sla">
+    <div class="container">
+      <div class="section-head fade-in">
+        <span class="section-label">Janji Layanan</span>
+        <h2 class="section-title">Yang tertulis, dan yang bisa ditagih</h2>
+        <p>Komitmen tanpa akibat hanyalah brosur. Ini isi yang masuk kontrak, beserta tabel kompensasi kalau meleset.</p>
+      </div>
+      <div class="sla-grid">
+        <dl class="sla-terms fade-in">
+          <div class="term">
+            <dt>Uptime bulanan 99,95%</dt>
+            <dd>Dihitung per layanan, bukan rata-rata seluruh isi akun. Di bawah angka itu, kredit layanan berjalan sendiri — <b>tanpa perlu diminta</b>.</dd>
+          </div>
+          <div class="term">
+            <dt>Jawaban pertama</dt>
+            <dd>Tiket darurat dijawab dalam <b>15 menit</b> pada jam jaga 24/7; permintaan biasa dalam satu hari kerja.</dd>
+          </div>
+          <div class="term">
+            <dt>Rencana jalan mundur</dt>
+            <dd>Setiap pekerjaan terencana punya langkah batal yang ditulis sebelum dimulai. Tidak ada kalimat "sudah coba, ternyata gagal".</dd>
+          </div>
+          <div class="term">
+            <dt>Data keluar kapan pun</dt>
+            <dd>Unduh sendiri atau minta dibantu. <b>Tanpa biaya penalti</b> dan tanpa menunggu percakapan penahanan.</dd>
+          </div>
+        </dl>
+        <div class="fade-in">
+          <table class="credit-table">
+            <caption>Tabel kredit layanan</caption>
+            <thead>
+              <tr>
+                <th scope="col">Uptime tercapai</th>
+                <th scope="col">Kredit tagihan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">99,90% &ndash; 99,95%</th><td>5%</td></tr>
+              <tr><th scope="row">99,50% &ndash; 99,89%</th><td>15%</td></tr>
+              <tr><th scope="row">99,00% &ndash; 99,49%</th><td>30%</td></tr>
+              <tr><th scope="row">Di bawah 99,00%</th><td>50%</td></tr>
+            </tbody>
+          </table>
+          <p class="sla-note">Kredit diberikan pada tagihan bulan berikutnya. Pekerjaan terencana yang diumumkan tiga hari sebelumnya tidak dihitung sebagai gangguan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ULASAN -->
+  <section class="section voices">
+    <div class="container">
+      <div class="shelf-head fade-in">
+        <div>
+          <span class="section-label">Ulasan</span>
+          <h2 class="section-title">Slip dari tim yang sudah pindah</h2>
+        </div>
+        <a href="testimonials.html" class="text-link">Semua ulasan</a>
+      </div>
+      <div class="voice-stream" id="voiceStream"></div>
+      <div class="section-foot fade-in">
+        <a href="contact.html" class="btn btn-outline">Ceritakan kondisi Anda</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- JALUR HUBUNG -->
+  <section class="section ask">
+    <div class="container ask-grid">
+      <div class="ask-copy">
+        <span class="section-label">Jalur Hubung</span>
+        <h2 class="section-title">Belum tahu paket mana yang pas? Kirim kondisinya saja</h2>
+        <p>Tulis apa yang berjalan, apa yang macet, dan kapan harus selesai. Yang menjawab adalah engineer yang ikut menjaga mesinnya — bukan naskah penjualan. Pembicaraan awal tanpa biaya dan tanpa kewajiban lanjut.</p>
+        <div class="ask-hours">
+          <div><span>Jaga jaringan &amp; insiden</span><span>24 jam, tiap hari</span></div>
+          <div><span>Konsultasi &amp; penagihan</span><span>Senin&ndash;Jumat, 08.00&ndash;18.00 WIB</span></div>
+          <div><span>Balasan rata-rata</span><span>Kurang dari satu hari kerja</span></div>
+        </div>
+        <div class="ask-foot">
+          <a href="https://wa.me/6283832375981?text=Halo%20NusaCloud%2C%20ini%20kondisi%20server%20saya..." target="_blank" rel="noopener" class="btn btn-charge">Kirim lewat WhatsApp</a>
+          <a href="contact.html" class="btn btn-line">Buka panel sambungan</a>
+        </div>
+      </div>
+      <div>
+        <figure class="ask-figure">
+          <div class="ask-plate">
+            <img src="assets/images/h-ctabg.jpg" alt="Penjaga NOC membaca panel pemantau server" loading="lazy">
+          </div>
+          <figcaption class="plate-caption"><span>Meja jaga NOC</span><span>Plat 02</span></figcaption>
+        </figure>
+        <div class="ask-routes">
+          <a class="route" href="https://wa.me/6283832375981?text=Halo%20NusaCloud%2C%20saya%20mau%20tanya%20paket..." target="_blank" rel="noopener">
+            <span class="route-mark">Saluran 1</span>
+            <span><span class="route-label">WhatsApp NOC</span><span class="route-value">0838-3237-5981 — tercepat untuk kondisi genting</span></span>
+          </a>
+          <a class="route" href="mailto:tech@nusacloud.id">
+            <span class="route-mark">Saluran 2</span>
+            <span><span class="route-label">Surat elektronik teknis</span><span class="route-value">tech@nusacloud.id — untuk dokumen &amp; konfigurasi panjang</span></span>
+          </a>
+          <a class="route" href="contact.html">
+            <span class="route-mark">Saluran 3</span>
+            <span><span class="route-label">Formulir halaman kontak</span><span class="route-value">Isian Anda disusun jadi pesan WhatsApp, tidak hilang di kotak masuk</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KAKI HALAMAN -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="./" class="logo">
+            <span class="logo-icon" aria-hidden="true">🗄️</span>
+            <span class="logo-text">NusaCloud</span>
+          </a>
+          <p>Server lokal dengan papan operasi: kondisi ditulis apa adanya, harga bisa dihitung.</p>
+        </div>
+        <nav class="footer-links" aria-label="Daftar kategori layanan">
+          <h4>Kategori</h4>
+          <ul>
+            <li><a href="products.html?cat=kvm">VPS KVM</a></li>
+            <li><a href="products.html?cat=cloud">Cloud Elastis</a></li>
+            <li><a href="products.html?cat=dedicated">Dedicated Server</a></li>
+            <li><a href="products.html?cat=storage">Storage &amp; Backup</a></li>
+            <li><a href="products.html?cat=keamanan">Keamanan</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-links" aria-label="Daftar halaman">
+          <h4>Informasi</h4>
+          <ul>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="testimonials.html">Ulasan</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+            <li><a href="contact.html#faq">Pertanyaan Umum</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <h4>Kontak</h4>
+          <p>🏢 Menara Nusa Lt. 6, Jl. HR Rasuna Said Kav. 6, Jakarta Selatan</p>
+          <p>📞 0838-3237-5981</p>
+          <p>💬 WhatsApp: 0838-3237-5981</p>
+          <p>✉️ tech@nusacloud.id</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 NusaCloud. Disusun oleh <a href="./">Yuki Mizu</a>.</p>
+        <p>Papan kondisi diperbarui tiap tutup laporan bulanan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="dock-wa" href="https://wa.me/6283832375981?text=Halo%20NusaCloud%2C%20saya%20mau%20tanya%20kondisi%20server%20saya..." target="_blank" rel="noopener">
+    <span aria-hidden="true">💬</span> Chat NOC
+  </a>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

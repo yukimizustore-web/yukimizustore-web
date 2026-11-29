@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id" data-app="admin">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title data-site-title="{posName} — Panel Admin">Mizu POS — Panel Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <script>
+    // Hanya admin. Pemeriksaan ini untuk UX; otorisasi sebenarnya di backend
+    // (requirePermission users.view/users.manage).
+    window.MIZU_PAGE = { roles: ['admin'], home: '/admin/index.html' };
+  </script>
+  <script src="../assets/js/auth-guard.js"></script>
+  <script src="../assets/js/pos-theme.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <link rel="stylesheet" href="../assets/css/gaya.css" />
+  <script src="../assets/js/gaya-init.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name" data-site="posName">Mizu POS</span>
+          <span data-site-text="staff.panelAdmin.areaAdmin" class="brand-role">Area Admin</span>
+        </span>
+      </div>
+
+      <nav class="quick-nav" aria-label="Pindah area kerja">
+        <a href="../kasir/index.html">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+          Kasir
+        </a>
+        <a href="../kitchen/index.html">
+          <svg viewBox="0 0 24 24"><path d="M3 11h18"></path><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"></path><path d="M4 11v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"></path></svg>
+          Dapur
+        </a>
+        <a href="../waiter/index.html">
+          <svg viewBox="0 0 24 24"><path d="M3 18h18"></path><path d="M5 18a7 7 0 0 1 14 0"></path><path d="M12 11V5"></path><path d="M9 5h6"></path></svg>
+          Pramusaji
+        </a>
+      </nav>
+
+      <div class="topbar-right">
+        <span class="user-chip">
+          <span class="u-name" id="user-name">—</span>
+          <span class="u-role" id="user-role">—</span>
+        </span>
+        <button class="icon-btn" id="btn-logout" type="button" aria-label="Keluar dari sesi" title="Keluar" hidden>
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="page-head">
+      <span data-site-text="staff.panelAdmin.manajemenInternal" class="eyebrow">Manajemen internal</span>
+      <h1 data-site-text="staff.panelAdmin.panelAdmin2">Panel Admin</h1>
+      <p data-site-text="staff.panelAdmin.kelolaAkunKaryawanDan">Kelola akun karyawan dan baca kinerja tiap akun dari data pesanan, shift, dan log aktivitas yang benar-benar tercatat di server.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Bagian panel admin">
+      <button class="tab active" type="button" id="tab-akun" data-tab="akun" role="tab" aria-selected="true" aria-controls="panel-akun">
+        <span data-site-text="staff.panelAdmin.akunKaryawan">Akun Karyawan</span> <span class="tab-count" id="tab-count-users">0</span>
+      </button>
+      <button data-site-text="staff.panelAdmin.kinerja" class="tab" type="button" id="tab-kinerja" data-tab="kinerja" role="tab" aria-selected="false" aria-controls="panel-kinerja">
+        Kinerja
+      </button>
+    </nav>
+
+    <main>
+      <!-- ===== Panel akun ===== -->
+      <section class="panel active" id="panel-akun" role="tabpanel" aria-labelledby="tab-akun">
+        <div class="notice">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+          <span data-site-text="staff.panelAdmin.passwordTidakPernahDitampilkan">Password tidak pernah ditampilkan karena disimpan sebagai hash. Admin hanya dapat menetapkan password baru; seluruh sesi akun tersebut langsung dicabut setelahnya.</span>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 data-site-text="staff.panelAdmin.daftarAkun" class="card-title">Daftar akun</h2>
+              <p data-site-text="staff.panelAdmin.akunNonaktifTetapTersimpan" class="card-sub">Akun nonaktif tetap tersimpan beserta riwayat kerjanya — dinonaktifkan bukan dihapus.</p>
+            </div>
+            <div class="toolbar">
+              <label class="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                <input id="user-search" type="search" autocomplete="off" placeholder="Cari nama, username, atau role…" aria-label="Cari akun" />
+              </label>
+              <button class="btn btn-ghost" type="button" id="btn-refresh-users" aria-label="Muat ulang daftar akun" title="Muat ulang">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.74-6.26L21 8"></path><path d="M21 3v5h-5M21 12A9 9 0 0 1 5.26 18.26L3 16"></path><path d="M8 16H3v5"></path></svg>
+                Muat ulang
+              </button>
+              <button class="btn" type="button" id="btn-add-user">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                Tambah Akun
+              </button>
+            </div>
+          </div>
+
+          <p class="form-error" id="users-error" role="alert" hidden></p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-site-text="staff.panelAdmin.karyawan" scope="col">Karyawan</th>
+                  <th data-site-text="staff.panelAdmin.username" scope="col">Username</th>
+                  <th data-site-text="staff.panelAdmin.role" scope="col">Role</th>
+                  <th data-site-text="staff.panelAdmin.status2" scope="col">Status</th>
+                  <th data-site-text="staff.panelAdmin.dibuat" scope="col">Dibuat</th>
+                  <th data-site-text="staff.panelAdmin.aksi" scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="users-body"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="users-empty" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+            <div id="users-empty-text">Tidak ada akun yang cocok dengan pencarian.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Panel kinerja ===== -->
+      <section class="panel" id="panel-kinerja" role="tabpanel" aria-labelledby="tab-kinerja">
+        <div class="card">
+          <div class="range-bar">
+            <div class="chips" role="group" aria-label="Pilih rentang cepat">
+              <button data-site-text="staff.panelAdmin.hariIni" class="chip" type="button" data-days="1">Hari ini</button>
+              <button data-site-text="staff.panelAdmin.7Hari" class="chip active" type="button" data-days="7">7 hari</button>
+              <button data-site-text="staff.panelAdmin.30Hari" class="chip" type="button" data-days="30">30 hari</button>
+            </div>
+            <div class="range-dates">
+              <label><span data-site-text="staff.panelAdmin.dari2">Dari</span> <input type="date" id="perf-from" aria-label="Tanggal awal" /></label>
+              <label><span data-site-text="staff.panelAdmin.sampai2">Sampai</span> <input type="date" id="perf-to" aria-label="Tanggal akhir" /></label>
+              <button class="btn btn-ghost btn-sm" type="button" id="btn-apply-range">Terapkan</button>
+            </div>
+          </div>
+
+          <div class="dialog-body">
+            <p class="form-error" id="perf-error" role="alert" hidden></p>
+
+            <div class="summary-grid" aria-live="polite">
+              <div class="stat">
+                <span data-site-text="staff.panelAdmin.pesananDicatat" class="stat-label">Pesanan dicatat</span>
+                <span class="stat-value" id="stat-handled">—</span>
+                <span data-site-text="staff.panelAdmin.olehStafDiRentang" class="stat-hint">oleh staf, di rentang ini</span>
+              </div>
+              <div class="stat">
+                <span data-site-text="staff.panelAdmin.pesananLunas" class="stat-label">Pesanan lunas</span>
+                <span class="stat-value" id="stat-closed">—</span>
+                <span data-site-text="staff.panelAdmin.ditutupKasir" class="stat-hint">ditutup kasir</span>
+              </div>
+              <div class="stat">
+                <span data-site-text="staff.panelAdmin.omzetLunas" class="stat-label">Omzet lunas</span>
+                <span class="stat-value" id="stat-revenue">—</span>
+                <span data-site-text="staff.panelAdmin.totalPesananYangDilunasi" class="stat-hint">total pesanan yang dilunasi</span>
+              </div>
+              <div class="stat">
+                <span data-site-text="staff.panelAdmin.jamKerjaShift" class="stat-label">Jam kerja shift</span>
+                <span class="stat-value" id="stat-hours">—</span>
+                <span data-site-text="staff.panelAdmin.shiftDibukaDiRentang" class="stat-hint">shift dibuka di rentang ini</span>
+              </div>
+            </div>
+
+            <div class="summary-grid summary-grid-waiter" aria-live="polite">
+              <div class="stat">
+                <span data-site-text="staff.panelAdmin.pramusajiAktif" class="stat-label">Pramusaji aktif</span>
+                <span class="stat-value" id="stat-waiter-active">—</span>
+                <span data-site-text="staff.panelAdmin.punyaAntaranAtauTagihan" class="stat-hint">punya antaran atau tagihan</span>
+              </div>
+              <div class="stat">
+                <span data-site-text="staff.panelAdmin.pesananDiantar" class="stat-label">Pesanan diantar</span>
+                <span class="stat-value" id="stat-served">—</span>
+                <span data-site-text="staff.panelAdmin.ditandaiSampaiKeMeja" class="stat-hint">ditandai sampai ke meja</span>
+              </div>
+              <div class="stat">
+                <span data-site-text="staff.panelAdmin.tagihanDikonfirmasi" class="stat-label">Tagihan dikonfirmasi</span>
+                <span class="stat-value" id="stat-bills">—</span>
+                <span data-site-text="staff.panelAdmin.siapDiantarPramusaji" class="stat-hint">siap diantar pramusaji</span>
+              </div>
+            </div>
+
+            <div class="notice danger" id="perf-dup-warning" hidden>
+              <svg viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+              <span id="perf-dup-text"></span>
+            </div>
+
+            <p class="form-note" id="perf-caption">Rentang: memuat…</p>
+
+            <div class="perf-section">
+              <div class="perf-section-head">
+                <h3 data-site-text="staff.panelAdmin.pramusaji">Pramusaji</h3>
+                <span data-site-text="staff.panelAdmin.hariAktifHariDengan">Hari aktif = hari dengan antaran atau konfirmasi tagihan</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-site-text="staff.panelAdmin.karyawan" scope="col">Karyawan</th>
+                      <th data-site-text="staff.panelAdmin.hariAktif" scope="col" class="num">Hari aktif</th>
+                      <th data-site-text="staff.panelAdmin.pesananDiantar" scope="col" class="num">Pesanan diantar</th>
+                      <th data-site-text="staff.panelAdmin.tagihanDikonfirmasi" scope="col" class="num">Tagihan dikonfirmasi</th>
+                      <th data-site-text="staff.panelAdmin.logAktivitas" scope="col" class="num">Log aktivitas</th>
+                    </tr>
+                  </thead>
+                  <tbody id="perf-waiter-body"></tbody>
+                </table>
+              </div>
+              <div class="empty" id="perf-waiter-empty" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 5-6"></path></svg>
+                <div data-site-text="staff.panelAdmin.tidakAdaAkunPramusaji">Tidak ada akun pramusaji pada rentang ini.</div>
+              </div>
+            </div>
+
+            <div class="perf-section">
+              <div class="perf-section-head">
+                <h3>Kasir, dapur &amp; admin</h3>
+                <span data-site-text="staff.panelAdmin.pesananOmzetShiftDan">Pesanan, omzet, shift, dan log aktivitas</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-site-text="staff.panelAdmin.karyawan" scope="col">Karyawan</th>
+                      <th data-site-text="staff.panelAdmin.pesananDicatat" scope="col" class="num">Pesanan dicatat</th>
+                      <th data-site-text="staff.panelAdmin.pesananLunas" scope="col" class="num">Pesanan lunas</th>
+                      <th data-site-text="staff.panelAdmin.omzetLunas" scope="col" class="num">Omzet lunas</th>
+                      <th data-site-text="staff.panelAdmin.shift" scope="col" class="num">Shift</th>
+                      <th data-site-text="staff.panelAdmin.jamKerja" scope="col" class="num">Jam kerja</th>
+                      <th data-site-text="staff.panelAdmin.logAktivitas" scope="col" class="num">Log aktivitas</th>
+                    </tr>
+                  </thead>
+                  <tbody id="perf-body"></tbody>
+                </table>
+              </div>
+              <div class="empty" id="perf-empty" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 5-6"></path></svg>
+                <div data-site-text="staff.panelAdmin.belumAdaDataKinerja">Belum ada data kinerja pada rentang ini.</div>
+              </div>
+            </div>
+
+            <p class="form-note" style="margin-top: 14px" id="perf-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blok rupa — hanya terisi pada rupa statis (harmoni/profesional),
+           dihitung dari daftar akun nyata oleh assets/js/gaya-blok.js. -->
+      <section class="gb-section">
+        <div id="gaya-blok"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== Dialog tambah / ubah akun ===== -->
+  <dialog class="adm-dialog" id="dialog-akun" aria-labelledby="akun-title">
+    <form method="dialog" id="form-akun" novalidate>
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="akun-title">Tambah Akun</h2>
+        <button class="icon-btn" type="button" id="btn-akun-cancel" aria-label="Tutup">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <input type="hidden" id="akun-id" value="" />
+        <p class="form-error" id="akun-error" role="alert" hidden></p>
+
+        <label class="field">
+          <span data-site-text="staff.panelAdmin.namaTampilan" class="field-label">Nama tampilan</span>
+          <input id="akun-name" type="text" maxlength="80" autocomplete="off" placeholder="Mis. Seika" />
+        </label>
+        <label class="field">
+          <span data-site-text="staff.panelAdmin.username" class="field-label">Username</span>
+          <input id="akun-username" type="text" maxlength="32" autocomplete="off" placeholder="3-32 karakter, tanpa spasi" />
+          <span data-site-text="staff.panelAdmin.hurufAngkaTitikStrip" class="field-hint">Huruf, angka, titik, strip, atau underscore. Unik antar akun.</span>
+        </label>
+        <label class="field">
+          <span data-site-text="staff.panelAdmin.role" class="field-label">Role</span>
+          <select id="akun-role">
+            <option value="cashier">Kasir</option>
+            <option value="kitchen">Dapur</option>
+            <option value="waiter">Pramusaji</option>
+            <option value="admin">Admin</option>
+          </select>
+          <span class="field-hint" id="akun-role-hint" hidden>Role akun sendiri tidak dapat diubah dari sini.</span>
+        </label>
+        <div id="akun-password-wrap">
+          <label class="field">
+            <span data-site-text="staff.panelAdmin.passwordAwal" class="field-label">Password awal</span>
+            <input id="akun-password" type="password" maxlength="200" autocomplete="new-password" placeholder="Minimal 8 karakter" />
+            <span data-site-text="staff.panelAdmin.passwordTidakDapatDilihat" class="field-hint">Password tidak dapat dilihat lagi setelah disimpan. Catat dan serahkan kepada karyawan.</span>
+          </label>
+        </div>
+        <p class="form-note" id="akun-edit-note" hidden>Untuk mengganti password, tutup dialog ini dan gunakan tombol <strong data-site-text="staff.panelAdmin.resetPassword">Reset Password</strong> pada baris akun.</p>
+      </div>
+      <div class="dialog-foot">
+        <button class="btn btn-ghost" type="button" id="btn-akun-batal">Batal</button>
+        <button class="btn" type="submit" id="btn-akun-save">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Dialog reset password ===== -->
+  <dialog class="adm-dialog" id="dialog-password" aria-labelledby="password-title">
+    <form method="dialog" id="form-password" novalidate>
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="password-title">Reset Password</h2>
+        <button class="icon-btn" type="button" id="btn-pw-cancel" aria-label="Tutup">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <input type="hidden" id="pw-target-id" value="" />
+        <p class="dialog-text" id="pw-target-note" style="margin-bottom: 14px"></p>
+        <p class="form-error" id="pw-error" role="alert" hidden></p>
+
+        <label class="field">
+          <span data-site-text="staff.panelAdmin.passwordBaru" class="field-label">Password baru</span>
+          <input id="pw-new" type="password" maxlength="200" autocomplete="new-password" placeholder="Minimal 8 karakter" />
+        </label>
+        <label class="field">
+          <span data-site-text="staff.panelAdmin.ulangiPasswordBaru" class="field-label">Ulangi password baru</span>
+          <input id="pw-confirm" type="password" maxlength="200" autocomplete="new-password" placeholder="Ketik ulang" />
+        </label>
+        <p data-site-text="staff.panelAdmin.setelahDisimpanSemuaSesi" class="form-note">Setelah disimpan, semua sesi akun ini dicabut dan karyawan harus masuk lagi dengan password baru.</p>
+      </div>
+      <div class="dialog-foot">
+        <button class="btn btn-ghost" type="button" id="btn-pw-batal">Batal</button>
+        <button class="btn" type="submit" id="btn-pw-save">Simpan Password</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Dialog aktif / nonaktif ===== -->
+  <dialog class="adm-dialog" id="dialog-status" aria-labelledby="status-title">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="status-title">Ubah Status Akun</h2>
+      <button class="icon-btn" type="button" id="btn-status-cancel" aria-label="Tutup">
+        <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p class="form-error" id="status-error" role="alert" hidden></p>
+      <p class="dialog-text" id="status-text"></p>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" id="btn-status-batal">Batal</button>
+      <button class="btn" type="button" id="btn-status-confirm">Lanjutkan</button>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toasts" aria-live="polite"></div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/gaya-blok.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

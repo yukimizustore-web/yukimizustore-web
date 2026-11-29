@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rak paket NusaCloud: VPS KVM, cloud elastis, dedicated server, object storage, dan jasa penguatan keamanan di Jakarta serta Singapura. Disaring per seksi dan per status slot.">
+  <title>Rak Paket — NusaCloud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗄️</text></svg>">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo">
+        <span class="logo-icon" aria-hidden="true">🗄️</span>
+        <span class="logo-text">NusaCloud</span>
+        <span class="logo-code">Rak Paket</span>
+      </a>
+      <div class="nav-search">
+        <input type="search" id="navSearch" placeholder="Cari paket atau spesifikasi..." aria-label="Cari paket">
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka daftar halaman">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="./" class="nav-link">Beranda</a></li>
+        <li><a href="products.html" class="nav-link active">Paket</a></li>
+        <li><a href="about.html" class="nav-link">Tentang</a></li>
+        <li><a href="testimonials.html" class="nav-link">Ulasan</a></li>
+        <li><a href="contact.html" class="nav-link">Kontak</a></li>
+        <li><a href="https://wa.me/6283832375981?text=Halo%20NusaCloud%2C%20saya%20mau%20tanya%20slot%20yang%20tersedia..." target="_blank" rel="noopener" class="btn btn-sm btn-primary">Chat WA</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header page-header-sm">
+    <div class="container">
+      <p class="page-code">Bagian 02 / Rak Paket</p>
+      <h1>Semua yang tersedia di rak</h1>
+      <p class="page-lede">Harga bulanan dalam rupiah, tanpa biaya aktivasi tersembunyi. Slot dihitung dari mesin yang benar-benar ada — kalau tertulis terbatas, kami tidak menjual melebihi itu.</p>
+    </div>
+  </header>
+
+  <section class="section depot">
+    <div class="container depot-inner">
+      <aside class="depot-rail">
+        <p class="board-mark">Seksi rak</p>
+        <div class="segment-rail" id="segmentRail"></div>
+        <p class="depot-note"><b>Catatan penjaga</b> Pindah paket tidak perlu menunggu siklus tagihan selesai; selisih dihitung prorata. Kalau ragu, kirim pola kunjungan Anda lewat WhatsApp — kami bantu ukur sebelum berlangganan.</p>
+        <p class="depot-note"><b>Belum menemukan yang pas</b> Konfigurasi di luar daftar bisa disusun: jumlah inti, RAM, penyimpanan, dan lokasi dipilih sendiri.</p>
+      </aside>
+
+      <div class="depot-main">
+        <div class="depot-toolbar">
+          <div class="search-box">
+            <input type="search" id="productSearch" placeholder="Cari paket, spesifikasi, atau lokasi..." aria-label="Cari di rak paket">
+            <button type="submit" class="search-btn" aria-label="Jalankan pencarian">🔍</button>
+          </div>
+          <div class="filter-group" id="filterGroup" role="group" aria-label="Saring menurut status slot"></div>
+        </div>
+        <p class="depot-count" id="depotCount">Menyiapkan daftar…</p>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container shelf-more">
+      <p>Semua paket memakai mesin yang sama dengan yang kami pakai sendiri. Bedanya cuma jatah sumber daya dan seberapa dalam kami ikut mengurus.</p>
+      <a href="contact.html" class="btn btn-primary">Minta hitungan kebutuhan</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="./" class="logo">
+            <span class="logo-icon" aria-hidden="true">🗄️</span>
+            <span class="logo-text">NusaCloud</span>
+          </a>
+          <p>Server lokal dengan papan operasi: kondisi ditulis apa adanya, harga bisa dihitung.</p>
+        </div>
+        <nav class="footer-links" aria-label="Daftar kategori layanan">
+          <h4>Kategori</h4>
+          <ul>
+            <li><a href="products.html?cat=kvm">VPS KVM</a></li>
+            <li><a href="products.html?cat=cloud">Cloud Elastis</a></li>
+            <li><a href="products.html?cat=dedicated">Dedicated Server</a></li>
+            <li><a href="products.html?cat=storage">Storage &amp; Backup</a></li>
+            <li><a href="products.html?cat=keamanan">Keamanan</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-links" aria-label="Daftar halaman">
+          <h4>Informasi</h4>
+          <ul>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="testimonials.html">Ulasan</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+            <li><a href="contact.html#faq">Pertanyaan Umum</a></li>
+          </ul>
+        </nav>
+        <div class="footer-contact">
+          <h4>Kontak</h4>
+          <p>🏢 Menara Nusa Lt. 6, Jl. HR Rasuna Said Kav. 6, Jakarta Selatan</p>
+          <p>📞 0838-3237-5981</p>
+          <p>💬 WhatsApp: 0838-3237-5981</p>
+          <p>✉️ tech@nusacloud.id</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 NusaCloud. Disusun oleh <a href="./">Yuki Mizu</a>.</p>
+        <p>Papan kondisi diperbarui tiap tutup laporan bulanan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="dock-wa" href="https://wa.me/6283832375981?text=Halo%20NusaCloud%2C%20saya%20mau%20tanya%20isi%20rak%20paket..." target="_blank" rel="noopener">
+    <span aria-hidden="true">💬</span> Chat NOC
+  </a>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

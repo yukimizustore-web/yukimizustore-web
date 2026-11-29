@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bara Roastery — Biji Nusantara yang disangrai per lot, bukan per gudang.</title>
+  <meta name="description" content="Bara Roastery menyangrai single origin Nusantara dalam lot kecil, mencantumkan tanggal sangrai, lot, ketinggian, dan profil cita rasa. Biji segar dikirim dalam 4–7 hari, plus langganan bulanan dan alat seduh.">
+  <link rel="canonical" href="./">
+  <meta name="theme-color" content="#0f0e0c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bara Roastery">
+  <meta property="og:title" content="Bara Roastery — Biji Nusantara yang disangrai per lot">
+  <meta property="og:description" content="Lot kecil, tanggal sangrai tercantum, profil cita rasa lengkap. Pesan lewat WhatsApp, kirim ke seluruh Indonesia.">
+  <meta property="og:url" content="https://bara-roastery.example.com/index.html">
+  <meta property="og:image" content="https://bara-roastery.example.com/assets/images/hero-roast.jpg">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bara Roastery — Biji Nusantara disangrai per lot">
+  <meta name="twitter:description" content="Lot kecil, tanggal sangrai tercantum, profil cita rasa lengkap.">
+  <meta name="twitter:image" content="https://bara-roastery.example.com/assets/images/hero-roast.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Epilogue:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Epilogue:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/mark.svg">
+  <script>
+    /* Tema dibaca sebelum paint supaya tidak berkedip. */
+    try { if (localStorage.getItem("bara-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://bara-roastery.example.com/#brand",
+        "name": "Bara Roastery",
+        "description": "Micro-roastery yang menyangrai single origin Nusantara dalam lot kecil.",
+        "url": "https://bara-roastery.example.com/",
+        "logo": "https://bara-roastery.example.com/assets/images/hero-roast.jpg",
+        "sameAs": ["https://www.instagram.com/bararoastery"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+62-838-3237-5981",
+          "contactType": "customer support",
+          "areaServed": "ID",
+          "availableLanguage": ["id", "en"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://bara-roastery.example.com/#site",
+        "url": "https://bara-roastery.example.com/",
+        "name": "Bara Roastery",
+        "inLanguage": "id",
+        "publisher": { "@id": "https://bara-roastery.example.com/#brand" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="progress" id="progressBar"></div>
+
+  <!-- Navbar -->
+  <header class="nav" id="nav">
+    <a class="brand" href="./">
+      <img src="assets/icons/mark.svg" alt="Lambang Bara Roastery">
+      <span class="brand-name">Bara</span>
+      <span class="brand-sub mono">Roastery</span>
+    </a>
+    <nav class="nav-links" id="navMenu" aria-label="Menu utama"></nav>
+    <div class="nav-tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Ganti tema terang atau gelap">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" type="button" data-open-cart aria-label="Buka keranjang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1.2 12.2H7.2L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn burger" type="button" id="navBurger" aria-expanded="false" aria-controls="drawer" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <nav id="drawerMenu" aria-label="Menu seluler"></nav>
+    <div class="drawer-foot">
+      <a class="btn" href="katalog.html">Belanja Biji</a>
+      <a class="btn btn-ghost" data-wa-message="Halo Bara, saya mau tanya soal biji kopi." href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20tanya%20soal%20biji%20kopi." target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-bg">
+      <img src="assets/images/hero-roast.jpg" alt="Biji kopi keluar dari tungku sangrai drum">
+    </div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow mono">Lot 24 · Sangrai 3 hari lalu</p>
+        <h1 class="h-xl hero-title rv">Kopi yang diperlakukan<br>seperti <em class="display">barang mewah.</em></h1>
+        <p class="lead hero-copy rv" style="--d:.1s">Single origin Nusantara, disangrai dalam lot kecil di Bandung. Setiap kantong mencantumkan lot, ketinggian, proses, tanggal sangrai, dan profil cita rasa — bukan sekadar "premium".</p>
+        <div class="hero-actions rv" style="--d:.18s">
+          <a class="btn btn-lg" href="katalog.html">Belanja Biji
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="langganan.html">Atur Langganan</a>
+        </div>
+        <div class="hero-meta rv" style="--d:.26s">
+          <div><span class="k">12</span><span class="v mono">Lot aktif bulan ini</span></div>
+          <div><span class="k">4–7 hr</span><span class="v mono">Dari tungku ke pintu</span></div>
+          <div><span class="k">6</span><span class="v mono">Provinsi origin</span></div>
+        </div>
+      </div>
+      <aside class="hero-panel rv" style="--d:.2s">
+        <p class="mono" style="color:var(--muted)">Sorotan lot</p>
+        <img src="assets/images/lot-gayo.jpg" alt="Kemasan Gayo Wine Natural">
+        <h2 class="h-md" style="margin-top:1.1rem">Gayo Wine Natural</h2>
+        <p style="color:var(--muted);font-size:.92rem;margin-top:.4rem">Aceh Tengah · 1.450 mdpl · strawberry, cokelat hitam, wine</p>
+        <div class="panel-foot">
+          <span class="price">Rp128.000</span>
+          <a class="link-arrow" href="product-detail.html?id=gayo-wine">Lihat lot <span class="arrow">→</span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Ticker lot -->
+  <section class="ticker" aria-label="Lot yang baru disangrai">
+    <div class="ticker-track">
+      <span class="ticker-item">Gayo Wine Natural <b>LOT 24-A</b></span>
+      <span class="ticker-item">Kintamani Honey <b>LOT 24-B</b></span>
+      <span class="ticker-item">Toraja Sapan <b>LOT 23-D</b></span>
+      <span class="ticker-item">Flores Bajawa <b>LOT 23-C</b></span>
+      <span class="ticker-item">Java Preanger <b>LOT 24-C</b></span>
+      <span class="ticker-item">Gayo Wine Natural <b>LOT 24-A</b></span>
+      <span class="ticker-item">Kintamani Honey <b>LOT 24-B</b></span>
+      <span class="ticker-item">Toraja Sapan <b>LOT 23-D</b></span>
+      <span class="ticker-item">Flores Bajawa <b>LOT 23-C</b></span>
+      <span class="ticker-item">Java Preanger <b>LOT 24-C</b></span>
+    </div>
+  </section>
+
+  <!-- Lot pilihan -->
+  <section class="section" id="lot-pilihan">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Barang datang habis sangrai</p>
+          <h2 class="h-lg">Lot yang sedang di atas meja</h2>
+        </div>
+        <a class="link-arrow" href="katalog.html">Semua katalog <span class="arrow">→</span></a>
+      </div>
+      <div class="card-grid" data-featured="gayo-wine,kintamani-honey,toraja-sapan"></div>
+    </div>
+  </section>
+
+  <!-- Cara kerja -->
+  <section class="section section-soft" id="cara-kerja">
+    <div class="wrap split">
+      <div class="split-media rv">
+        <img src="assets/images/cerita-roaster.jpg" alt="Ruang sangrai Bara dengan drum roaster dan karung green bean">
+        <span class="frame-tag mono">Studio Sangrai · Bandung</span>
+      </div>
+      <div>
+        <p class="eyebrow mono">Kenapa lot kecil</p>
+        <h2 class="h-lg" style="margin-bottom:1.4rem">Kami menyangrai untuk rasa, bukan untuk volume.</h2>
+        <div class="ethos-item rv"><span class="num mono">01</span><div><h3 class="h-sm">Dibeli per petak, bukan per kontainer</h3><p>Green bean datang dari kebun yang kami tahu namanya. Sekali datang 60–120 kg, habis dalam sebulan.</p></div></div>
+        <div class="ethos-item rv" style="--d:.08s"><span class="num mono">02</span><div><h3 class="h-sm">Profil sangrai dicatat, bukan ditebak</h3><p>Setiap lot punya kurva suhu dan waktu development yang tersimpan. Lot berikutnya kami ulangi, bukan kami cari-cari.</p></div></div>
+        <div class="ethos-item rv" style="--d:.16s"><span class="num mono">03</span><div><h3 class="h-sm">Tanggal sangrai di kantong, bukan di database</h3><p>Kirim 4–7 hari setelah sangrai, saat kopi sudah lepas gas tapi belum kehilangan aroma.</p></div></div>
+        <div class="ethos-item rv" style="--d:.24s"><span class="num mono">04</span><div><h3 class="h-sm">Diuji 3 kali sebelum dijual</h3><p>Cupping internal, cupping kedua bersama petani atau pengumpul, lalu seduh manual di kedai sebelum masuk katalog.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skala sangrai -->
+  <section class="section" id="tingkat-sangrai">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Geser untuk baca</p>
+          <h2 class="h-lg">Lima tingkat sangrai, satu bahasa</h2>
+        </div>
+      </div>
+      <div class="roast-scale rv">
+        <div class="roast-steps" id="roastSteps"></div>
+        <div class="roast-readout" id="roastReadout"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registry lot -->
+  <section class="section section-soft" id="registry">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Transparansi stok</p>
+          <h2 class="h-lg">Registry lot</h2>
+          <p class="lead" style="margin-top:.8rem">Stok hijau kami terbatas per kebun. Tabel ini diperbarui tiap kali tong sangrai dibuka.</p>
+        </div>
+        <a class="link-arrow" href="katalog.html">Belanja sebelum habis <span class="arrow">→</span></a>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr><th>Lot</th><th>Origin</th><th>Proses</th><th>Ketinggian</th><th>Sisa</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>24-A</td><td>Gayo, Aceh</td><td>Wine natural</td><td>1.450 mdpl</td><td>34 kg</td><td><span class="chip is-accent">Sangrai tiap Senin</span></td></tr>
+            <tr><td>24-B</td><td>Kintamani, Bali</td><td>Honey</td><td>1.300 mdpl</td><td>21 kg</td><td><span class="chip">Sisa 2 minggu</span></td></tr>
+            <tr><td>23-D</td><td>Toraja, Sulawesi</td><td>Semi-washed</td><td>1.600 mdpl</td><td>48 kg</td><td><span class="chip">Tersedia</span></td></tr>
+            <tr><td>23-C</td><td>Bajawa, Flores</td><td>Full washed</td><td>1.500 mdpl</td><td>12 kg</td><td><span class="chip">Hampir habis</span></td></tr>
+            <tr><td>24-C</td><td>Pangalengan, Jawa</td><td>Full washed</td><td>1.400 mdpl</td><td>55 kg</td><td><span class="chip">Tersedia</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cara memilih lot -->
+  <section class="section" id="pilih-lot" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Sebelum checkout</p>
+          <h2 class="h-lg">Memilih lot yang cocok dengan alatmu</h2>
+          <p class="lead" style="margin-top:.8rem">Lima lot aktif di tabel di atas bisa bikin bingung. Padahal menyempitkannya cukup tiga langkah: tanyakan alat seduhmu, baca proses, lalu cek ketinggian.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="rv"><h3 class="h-sm">Mulai dari alat seduh</h3><p style="color:var(--muted);margin-top:.5rem">V60 dan Aeropress cocok dengan lot yang disangrai terang, tempat asam buah tampil hidup. Tubruk dan Vietnamese press lebih ramah pada sangrai medium. Untuk espresso dan minuman susu, cari profil yang manis dan berbody tebal.</p></div>
+        <div class="rv" style="--d:.08s"><h3 class="h-sm">Baca proses, bukan cuma origin</h3><p style="color:var(--muted);margin-top:.5rem">Full washed menghasilkan cangkir bersih dengan asam yang rapi. Wine natural dan honey memberi buah dan manis yang lebih berani. Kalau kamu tidak suka rasa yang liar, mulai dari yang washed dulu.</p></div>
+        <div class="rv" style="--d:.16s"><h3 class="h-sm">Ketinggian menebak karakter</h3><p style="color:var(--muted);margin-top:.5rem">Semakin tinggi kebun, semakin padat bijinya dan semakin rumit rasanya. Angka mdpl di kartu lot adalah petunjuk termurah untuk menebak kompleksitas. Dataran lebih rendah biasanya berbody tebal dan aman bertemu susu.</p></div>
+      </div>
+      <p style="margin-top:2rem">Kalau masih bimbang, pilih lot dengan tanggal sangrai paling baru. Kesegaran jauh lebih menentukan rasa di cangkir daripada asal daerah yang terdengar keren.</p>
+      <p style="margin-top:1.2rem"><a class="link-arrow" href="katalog.html">Cocokkan dengan isi katalog <span class="arrow">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- Panduan seduh -->
+  <section class="section" id="seduh">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Resep bawaan kantong</p>
+          <h2 class="h-lg">V60 yang tidak bikin penasaran</h2>
+        </div>
+      </div>
+      <div class="brew-spec rv">
+        <div><span class="k mono">Dosis</span><span class="v">15 g : 250 ml</span></div>
+        <div><span class="k mono">Suhu</span><span class="v">92 °C</span></div>
+        <div><span class="k mono">Gilingan</span><span class="v">Medium-halus</span></div>
+        <div><span class="k mono">Total waktu</span><span class="v">2:45</span></div>
+      </div>
+      <div class="brew-steps rv">
+        <div class="brew-step"><span class="step-time">0:00</span><h3>Bloom</h3><p>Tuang 45 ml, rata semua bubuk, tunggu 40 detik sampai geletuk pertama reda.</p></div>
+        <div class="brew-step"><span class="step-time">0:40</span><h3>Tuang pertama</h3><p>Naik ke 140 ml melingkar dari tengah. Jangan sentuh dinding kertas.</p></div>
+        <div class="brew-step"><span class="step-time">1:20</span><h3>Tuang kedua</h3><p>Lanjut ke 210 ml, aliran pelan dan setinggi 5 cm dari permukaan.</p></div>
+        <div class="brew-step"><span class="step-time">2:45</span><h3>Selesai</h3><p>Tiris terakhir di 2:45–3:00. Kalau lewat, gilingan terlalu halus.</p></div>
+      </div>
+      <p style="margin-top:1.6rem"><a class="link-arrow" href="jurnal.html">Catatan seduh lain di jurnal <span class="arrow">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- Langganan -->
+  <section class="section section-soft" id="langganan">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Berhenti beli kopi darurat</p>
+          <h2 class="h-lg">Langganan yang bisa diubah kapan saja</h2>
+          <p class="lead" style="margin-top:.8rem">Pilih paket, tentukan tingkat sangrai dan gilingan. Kami kirim tanggal tetap, jeda atau pindah lot bebas.</p>
+        </div>
+      </div>
+      <div class="plan-grid">
+        <article class="plan rv">
+          <p class="mono" style="color:var(--muted)">Untuk satu orang</p>
+          <h3>Tunggal</h3>
+          <div class="plan-price"><span class="amount" data-plan="tunggal">Rp230.000</span><span class="per">/ bulan</span></div>
+          <ul>
+            <li>2 kantong × 200 g</li>
+            <li>Lot berbeda tiap pengiriman</li>
+            <li>Kartu catatan seduh</li>
+            <li>Jeda kapan pun</li>
+          </ul>
+          <a class="btn btn-ghost" href="langganan.html">Susun paket</a>
+        </article>
+        <article class="plan is-featured rv" style="--d:.08s">
+          <span class="plan-flag mono">Paling dipilih</span>
+          <p class="mono" style="color:var(--muted)">Untuk dua orang atau rumah</p>
+          <h3>Penjelajah</h3>
+          <div class="plan-price"><span class="amount" data-plan="penjelajah">Rp440.000</span><span class="per">/ bulan</span></div>
+          <ul>
+            <li>4 kantong × 200 g</li>
+            <li>Bisa minta 1 lot langganan tetap</li>
+            <li>Diskon 10% alat seduh</li>
+            <li>Undangan cupping bulanan</li>
+          </ul>
+          <a class="btn" href="langganan.html">Susun paket</a>
+        </article>
+        <article class="plan rv" style="--d:.16s">
+          <p class="mono" style="color:var(--muted)">Untuk meja bersama</p>
+          <h3>Kantor</h3>
+          <div class="plan-price"><span class="amount" data-plan="kantor">Rp820.000</span><span class="per">/ bulan</span></div>
+          <ul>
+            <li>8 kantong × 200 g</li>
+            <li>Faktur &amp; rekap pemakaian</li>
+            <li>Satu penanggung jawab akun</li>
+            <li>Kalibrasi gilingan gratis</li>
+          </ul>
+          <a class="btn btn-ghost" href="langganan.html">Susun paket</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section class="section" id="testimoni">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Dari yang sudah seduh</p>
+          <h2 class="h-lg">Kata pelanggan</h2>
+        </div>
+      </div>
+      <div class="quote-grid" id="quoteGrid"></div>
+    </div>
+  </section>
+
+  <!-- Jurnal -->
+  <section class="section section-soft" id="jurnal">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Isi kepala tim</p>
+          <h2 class="h-lg">Jurnal Bara</h2>
+        </div>
+        <a class="link-arrow" href="jurnal.html">Semua tulisan <span class="arrow">→</span></a>
+      </div>
+      <div class="grid-3" id="journalGrid"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="tanya">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow mono">Sebelum bertanya di chat</p>
+        <h2 class="h-lg">Pertanyaan yang sering masuk</h2>
+        <p class="lead" style="margin-top:1.2rem">Kalau belum terjawab, langsung tulis ke kami. Dijawab manusia, bukan bot.</p>
+        <p style="margin-top:2rem"><a class="btn btn-ghost" href="faq.html">Semua FAQ</a></p>
+      </div>
+      <div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Berapa lama kopi sampai setelah pesanan?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Pesanan masuk sebelum pukul 14.00 kami kirim hari kerja berikutnya. Jawa 1–2 hari, luar Jawa 2–4 hari pakai J&amp;T atau SiCepat. Nomor resi dikirim lewat WhatsApp.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Tanggal sangrai di kantong saya sudah 10 hari, masih bagus?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Tidak masalah untuk tubruk dan Vietnamese filter. Puncak rasa manual brew ada di hari 5–21 setelah sangrai. Simpan tertutup, jangan di kulkas, habiskan dalam 4 minggu setelah dibuka.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Bisa minta gilingan untuk mesin espresso?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Bisa. Pilih gilingan saat pesan, kami sesuaikan dengan alat yang Anda pakai — tulis nama mesinnya di chat supaya hasilnya pas.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Langganan bisa dijeda atau dibatalkan?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Bisa kapan pun lewat chat WhatsApp, tanpa biaya penalti. Perubahan berlaku untuk pengiriman berikutnya, dan lot bisa diganti tiap siklus.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simpan biji -->
+  <section class="section" id="menyimpan-biji" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Setelah kantong dibuka</p>
+          <h2 class="h-lg">Menyimpan biji di rumah tanpa drama</h2>
+          <p class="lead" style="margin-top:.8rem">Kopi tidak butuh kulkas mahal atau toples desainer. Ia cuma minta empat hal yang bisa kamu penuhi hari ini juga.</p>
+        </div>
+      </div>
+      <div class="ethos-item rv"><span class="num mono">01</span><div><h3 class="h-sm">Habis dalam dua sampai empat minggu</h3><p>Rasa paling utuh ada di minggu pertama sampai ketiga setelah sangrai. Beli jumlah yang benar-benar kamu seduh, bukan jumlah yang membuatmu merasa aman. Kalau jarang minum, paket 200 g untuk dua minggu sudah lebih dari cukup.</p></div></div>
+      <div class="ethos-item rv" style="--d:.08s"><span class="num mono">02</span><div><h3 class="h-sm">Tertutup, gelap, sejuk</h3><p>Kantong aslinya sudah dirancang untuk itu. Tekan keluar udara sebelum zip ditutup, lalu simpan di lemari jauh dari kompor, oven, dan jendela. Panas dan cahaya langsung membuat aroma menguap lebih cepat daripada perkiraanmu.</p></div></div>
+      <div class="ethos-item rv" style="--d:.16s"><span class="num mono">03</span><div><h3 class="h-sm">Giling tepat sebelum seduh</h3><p>Setelah jadi bubuk, permukaan kopi naik ratusan kali lipat dan aromanya hilang dalam hitungan jam. Kalau belum punya mesin giling, minta giling per satu kantong saja dan habiskan minggu itu juga — jangan digiling sekaligus untuk sebulan.</p></div></div>
+      <div class="ethos-item rv" style="--d:.24s"><span class="num mono">04</span><div><h3 class="h-sm">Freezer bukan rutinitas</h3><p>Membekukan sekali untuk menunda stok boleh saja, asal kantong dibagi per porsi sekali ambil. Yang merusak justru keluar-masuk kulkas: embun harian menambah air dan kopi menyerap bau makanan di sekitarnya.</p></div></div>
+      <p style="margin-top:2rem"><a class="link-arrow" href="faq.html">Sisa pertanyaan? Cek halaman FAQ <span class="arrow">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- Penutup -->
+  <section class="section section-soft" id="penutup">
+    <div class="wrap" style="text-align:center">
+      <p class="eyebrow mono" style="justify-content:center">Mulai dari satu kantong</p>
+      <h2 class="h-xl rv" style="max-width:20ch;margin-inline:auto">Sangrai berikutnya sedang menunggu nama Anda.</h2>
+      <div class="hero-actions rv" style="justify-content:center;--d:.1s">
+        <a class="btn btn-lg" href="katalog.html">Lihat 12 lot</a>
+        <a class="btn btn-ghost btn-lg" data-wa-message="Halo Bara, saya baru kenal dan mau minta rekomendasi kopi yang pas." href="https://wa.me/6283832375981" target="_blank" rel="noopener">Konsultasi rasa</a>
+      </div>
+      <p class="mono" style="color:var(--muted);margin-top:2.4rem">Gratis ongkir Bandung · Belanja Rp400.000 ke atas gratis ongkir seluruh Jawa</p>
+    </div>
+  </section>
+
+  <!-- Keranjang -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Keranjang belanja">
+    <div class="cart-head">
+      <p class="mono">Keranjang</p>
+      <button class="icon-btn" type="button" data-close-cart aria-label="Tutup keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span class="mono">Total</span><span class="amount" id="cartTotal">Rp0</span></div>
+      <a class="btn btn-block" id="cartCheckout" href="https://wa.me/6283832375981" target="_blank" rel="noopener">Selesaikan lewat WhatsApp</a>
+      <p style="color:var(--muted);font-size:.76rem">Kami susun pesannya otomatis, Anda tinggal kirim. Ongkir dan pembayaran dikonfirmasi di chat.</p>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <img src="assets/icons/mark.svg" alt="Lambang Bara Roastery">
+            <span class="brand-name">Bara</span>
+            <span class="brand-sub mono">Roastery</span>
+          </a>
+          <p>Micro-roastery di Bandung. Menyangrai single origin Nusantara dalam lot kecil, dengan tanggal sangrai yang bisa dipercaya.</p>
+          <p style="margin-top:1.2rem"><a class="js-wa-source link-arrow" href="https://wa.me/6283832375981?text=Halo%20Bara." target="_blank" rel="noopener">+62 838-3237-5981 <span class="arrow">→</span></a></p>
+        </div>
+        <div>
+          <h4>Jelajah</h4>
+          <nav class="footer-links" id="footerLinks" aria-label="Tautan footer"></nav>
+        </div>
+        <div>
+          <h4>Belanja</h4>
+          <div class="footer-links">
+            <a href="katalog.html">Semua katalog</a>
+            <a href="katalog.html?cat=kopi">Biji single origin</a>
+            <a href="katalog.html?cat=alat">Alat seduh</a>
+            <a href="katalog.html?cat=koleksi">Koleksi &amp; apparel</a>
+            <a href="langganan.html">Langganan bulanan</a>
+            <a href="product-detail.html?id=gayo-wine">Lot terbaik bulan ini</a>
+          </div>
+        </div>
+        <div>
+          <h4>Kedai &amp; studio</h4>
+          <div class="footer-links">
+            <a href="kontak.html">Jl. Cikutra Tengah 12, Bandung</a>
+            <a href="kontak.html">Selasa–Minggu, 07.00–19.00</a>
+            <a href="cerita.html">Cara kami bekerja</a>
+            <a href="faq.html">Pertanyaan umum</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Bara Roastery · Sangrai per lot, dikirim segar.</p>
+        <a class="to-top" href="#top">Kembali ke atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20tanya%20kopi." target="_blank" rel="noopener" aria-label="Chat WhatsApp Bara Roastery">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2A9.94 9.94 0 0 0 2.1 11.94c0 1.75.46 3.46 1.33 4.97L2 22l5.23-1.37a9.9 9.9 0 0 0 4.81 1.22h.01a9.94 9.94 0 0 0 9.94-9.94A9.94 9.94 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.45-.72-2.93-1.15-4.75-4.2-4.89-4.4-.14-.2-1.16-1.55-1.16-2.96s.73-2.1 1-2.39c.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.59.82 2.03.89 2.17.07.15.12.32.02.51-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.35 1.45.29.15.46.13.63-.07.17-.2.73-.85.92-1.14.2-.3.39-.24.66-.15.26.1 1.69.8 1.98.94.29.15.48.22.55.34.07.13.07.73-.17 1.4Z"/></svg>
+  </a>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

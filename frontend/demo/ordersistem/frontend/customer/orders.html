@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id" data-app="customer">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="../assets/js/customer-theme.js"></script>
+  <title data-site-title="{name} — Pesanan Saya" data-site-text="orders.pageTitle">Mizu Café — Pesanan Saya</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/customer.css" />
+  <link rel="stylesheet" href="../assets/css/customer-premium.css" />
+  <script src="../assets/js/site.js"></script>
+  <link rel="stylesheet" href="../assets/css/gaya.css" />
+  <script src="../assets/js/gaya-init.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar" aria-label="Navigasi utama" data-site-text-aria-label="nav.mainLabel">
+    <div class="container">
+      <a href="index.html" class="navbar-brand" data-site="brand">Mizu <em>Café</em></a>
+      <ul class="navbar-nav">
+        <li><a href="menu.html"><span class="nav-link-text" data-site-text="nav.menuLink">Menu</span></a></li>
+        <li><a href="orders.html" class="active"><span class="nav-link-text" data-site-text="nav.ordersLink">Pesanan</span></a></li>
+        <li><a href="cart.html" class="cart-btn" aria-label="Keranjang belanja" data-site-text-aria-label="nav.cartLabel">
+          <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="orders-container">
+    <h1 class="orders-title" data-site-text="orders.title">Pesanan Saya</h1>
+    <p class="orders-subtitle" data-site-text="orders.subtitle">Pesanan yang dibuat dari perangkat ini, diperbarui dari status terbaru.</p>
+
+    <div id="active-orders-section" hidden>
+      <div class="order-section-title" data-site-text="orders.activeTitle">Pesanan Aktif</div>
+      <div id="active-orders-list"></div>
+    </div>
+
+    <div id="history-orders-section" hidden>
+      <div class="order-section-title" data-site-text="orders.historyTitle">Riwayat Selesai</div>
+      <div id="history-orders-list"></div>
+    </div>
+
+    <div id="empty-state" hidden class="empty-cart">
+      <div class="empty-cart-icon">📋</div>
+      <h2 data-site-text="orders.emptyTitle">Belum Ada Pesanan</h2>
+      <p data-site-text="orders.emptyText">Kamu belum memiliki pesanan aktif maupun riwayat pesanan di perangkat ini.</p>
+      <a href="menu.html" class="btn btn-primary" data-site-text="orders.emptyButton">Mulai Pesan</a>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/customer-orders.js"></script>
+  <script src="../assets/js/customer-motion.js"></script>
+</body>
+</html>

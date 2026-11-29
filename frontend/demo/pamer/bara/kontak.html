@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak & Kedai — Bara Roastery</title>
+  <meta name="description" content="Hubungi Bara Roastery lewat WhatsApp, form yang langsung masuk ke chat, atau mampir ke kedai dan studio sangrai di Jl. Cikutra Tengah 12, Bandung.">
+  <link rel="canonical" href="kontak.html">
+  <meta name="theme-color" content="#0f0e0c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bara Roastery">
+  <meta property="og:title" content="Kontak & Kedai — Bara Roastery">
+  <meta property="og:description" content="Hubungi Bara Roastery lewat WhatsApp, form yang langsung masuk ke chat, atau mampir ke kedai dan studio sangrai di Jl. Cikutra Tengah 12, Bandung.">
+  <meta property="og:url" content="https://bara-roastery.example.com/kontak.html">
+  <meta property="og:image" content="https://bara-roastery.example.com/assets/images/kontak-kedai.jpg">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kontak & Kedai — Bara Roastery">
+  <meta name="twitter:description" content="Hubungi Bara Roastery lewat WhatsApp, form yang langsung masuk ke chat, atau mampir ke kedai dan studio sangrai di Jl. Cikutra Tengah 12, Bandung.">
+  <meta name="twitter:image" content="https://bara-roastery.example.com/assets/images/kontak-kedai.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Epilogue:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Epilogue:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/mark.svg">
+  <script>
+    /* Tema dibaca sebelum paint supaya tidak berkedip. */
+    try { if (localStorage.getItem("bara-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://bara-roastery.example.com/#brand",
+    "name": "Bara Roastery",
+    "description": "Micro-roastery yang menyangrai single origin Nusantara dalam lot kecil.",
+    "url": "https://bara-roastery.example.com/",
+    "logo": "https://bara-roastery.example.com/assets/images/hero-roast.jpg",
+    "contactPoint": { "@type": "ContactPoint", "telephone": "+62-838-3237-5981", "contactType": "customer support", "areaServed": "ID", "availableLanguage": ["id"] }
+  }
+  </script>
+</head>
+<body>
+  <div class="progress" id="progressBar"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="./">
+      <img src="assets/icons/mark.svg" alt="Lambang Bara Roastery">
+      <span class="brand-name">Bara</span>
+      <span class="brand-sub mono">Roastery</span>
+    </a>
+    <nav class="nav-links" id="navMenu" aria-label="Menu utama"></nav>
+    <div class="nav-tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Ganti tema terang atau gelap">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" type="button" data-open-cart aria-label="Buka keranjang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1.2 12.2H7.2L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn burger" type="button" id="navBurger" aria-expanded="false" aria-controls="drawer" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <nav id="drawerMenu" aria-label="Menu seluler"></nav>
+    <div class="drawer-foot">
+      <a class="btn" href="katalog.html">Belanja Biji</a>
+      <a class="btn btn-ghost" data-wa-message="Halo Bara, saya mau tanya soal biji kopi." href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20tanya%20soal%20biji%20kopi." target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </div>
+
+  <section class="page-hero" id="top">
+    <div class="wrap">
+      <p class="breadcrumb mono"><a href="./">Beranda</a> <span>/</span> <span>Kontak</span></p>
+      <p class="eyebrow mono">Dijawab manusia, biasanya di bawah 30 menit</p>
+      <h1 class="h-xl rv">Ngobrol dulu, beli kemudian.</h1>
+      <p class="lead rv" style="--d:.1s;margin-top:1.4rem">Tanya stok lot, minta rekomendasi rasa, atur langganan, atau sekadar titip gilingan. Semua jalur di bawah masuk ke meja yang sama.</p>
+      
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="contact-list">
+          <div class="contact-item rv">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a8 8 0 0 0-6.9 12l-1.1 4 4.1-1.1A8 8 0 1 0 12 3Z"/></svg>
+            <div><p class="k mono">WhatsApp</p><p><a class="js-wa-source" href="https://wa.me/6283832375981?text=Halo%20Bara." target="_blank" rel="noopener">+62 838-3237-5981</a></p><p class="k" style="margin-top:.3rem">Jawaban tercepat untuk stok &amp; pesanan</p></div>
+          </div>
+          <div class="contact-item rv" style="--d:.06s">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+            <div><p class="k mono">Surel</p><p>halo@bara-roastery.example.com</p><p class="k" style="margin-top:.3rem">Untuk faktur kantor &amp; kerja sama kebun</p></div>
+          </div>
+          <div class="contact-item rv" style="--d:.12s">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <div><p class="k mono">Kedai &amp; studio</p><p>Jl. Cikutra Tengah 12, Bandung</p><p class="k" style="margin-top:.3rem">Selasa–Minggu, 07.00–19.00 · Senin tutup untuk sangrai</p></div>
+          </div>
+          <div class="contact-item rv" style="--d:.18s">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg>
+            <div><p class="k mono">Jam kirim</p><p>Pesanan masuk sebelum 14.00 dikirim hari kerja itu</p><p class="k" style="margin-top:.3rem">Sangrai: Senin &amp; Kamis, 06.00–11.00</p></div>
+          </div>
+        </div>
+        <div class="split-media rv" style="margin-top:2.4rem">
+          <img src="assets/images/kontak-kedai.jpg" alt="Interior kedai Bara dengan meja beton dan rak peralatan seduh">
+          <span class="frame-tag mono">Kedai · Cikutra</span>
+        </div>
+      </div>
+      <form class="form-panel rv" id="contactForm">
+        <p class="eyebrow mono">Form ini membuka WhatsApp</p>
+        <h2 class="h-md" style="margin-bottom:1.2rem">Tulis pesan, kami balas di chat.</h2>
+        <div class="field">
+          <label for="cfNama">Nama</label>
+          <input id="cfNama" name="nama" type="text" placeholder="Nama Anda" required>
+        </div>
+        <div class="field">
+          <label for="cfKontak">Kontak</label>
+          <input id="cfKontak" name="kontak" type="text" placeholder="Nomor atau surel" required>
+        </div>
+        <div class="field">
+          <label for="cfSubjek">Perihal</label>
+          <select id="cfSubjek" name="subjek">
+            <option>Stok &amp; pesanan lot</option>
+            <option>Rekomendasi rasa</option>
+            <option>Langganan bulanan</option>
+            <option>Alat seduh</option>
+            <option>Kerja sama kebun / grosir</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cfPesan">Pesan</label>
+          <textarea id="cfPesan" name="pesan" placeholder="Contoh: saya pakai V60 di rumah, suka yang manis, asam ringan." required></textarea>
+          <span class="hint">Isi form dirangkai menjadi pesan WhatsApp — tidak ada data yang disimpan di server.</span>
+        </div>
+        <button class="btn btn-block btn-lg" type="submit">Kirim lewat WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="kedai">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Datang langsung</p>
+          <h2 class="h-lg">Jadwal studio &amp; kedai</h2>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>Hari</th><th>Jam</th><th>Yang sedang terjadi</th></tr></thead>
+          <tbody>
+            <tr><td>Senin</td><td>Tutup untuk tamu</td><td>Sangrai lot baru dan cupping internal</td></tr>
+            <tr><td>Selasa–Jumat</td><td>07.00–19.00</td><td>Kedai buka, biji kemasan tersedia</td></tr>
+            <tr><td>Sabtu</td><td>07.00–20.00</td><td>Meja cupping terbuka untuk pelanggan, gratis</td></tr>
+            <tr><td>Minggu</td><td>08.00–16.00</td><td>Kalibrasi gilingan &amp; kelas seduh pendek</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sebelum-menghubungi" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Biar satu pesan cukup</p>
+          <h2 class="h-lg">Sebelum menghubungi, siapkan ini</h2>
+          <p class="lead" style="margin-top:.8rem">Chat yang dijawab cepat biasanya chat yang sejak awal lengkap. Empat informasi berikut yang membedakan balasan tiga menit dari rantai tanya-jawab seharian.</p>
+        </div>
+      </div>
+      <dl class="spec-list rv">
+        <div><dt>Identitas pesanan</dt><dd>Nomor pesanan atau nama yang dipakai saat transfer. Tanpa ini kami harus membuka arsip lebih dulu.</dd></div>
+        <div><dt>Alamat &amp; kota</dt><dd>Kota cukup untuk pertanyaan ongkir; alamat lengkap hanya kalau paket memang sudah mau jalan.</dd></div>
+        <div><dt>Preferensi giling</dt><dd>Sebut alat yang kamu pakai — V60, tubruk, Aeropress, atau mesin espresso — bukan sekadar kata halus atau kasar, karena tiap alat punya angka tengah yang berbeda.</dd></div>
+        <div><dt>Bukti kalau komplain</dt><dd>Foto kemasan utuh beserta kartu lot, dan foto isi jika ada yang rusak, bocor, atau salah kirim. Satu gambar biasanya menyelesaikan semuanya lebih cepat daripada sepuluh baris penjelasan.</dd></div>
+      </dl>
+      <p style="margin-top:2rem">Tidak perlu basa-basi panjang. Satu pesan berisi empat hal di atas sudah dianggap sopan di meja kami, dan biasanya langsung bisa diteruskan ke bagian sangrai atau bagian kirim tanpa ditanya ulang.</p>
+      <p style="margin-top:1.2rem"><a class="link-arrow" href="faq.html">Cek dulu jawaban yang sudah tersedia <span class="arrow">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="alur-pesanan" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Empat titik tunggu</p>
+          <h2 class="h-lg">Alur pesanan, dari chat sampai paket tiba</h2>
+          <p class="lead" style="margin-top:.8rem">Semua berjalan lewat chat yang sama. Ini yang terjadi di belakangnya, supaya kamu tahu kapan seharusnya menunggu dan kapan sebaiknya menagih.</p>
+        </div>
+      </div>
+      <div class="brew-steps rv">
+        <div class="brew-step"><span class="step-time">01</span><h3>Konfirmasi</h3><p>Kami balas berisi lot, gilingan, total, dan ongkir. Setelah kamu setuju dan transfer masuk, pesanan pindah ke antrean sangrai.</p></div>
+        <div class="brew-step"><span class="step-time">02</span><h3>Jadwal sangrai</h3><p>Pesanan yang masuk sebelum siang ikut tong hari kerja berikutnya; setelah itu menunggu Senin atau Kamis. Tanggal sangrai dicetak di kartu lot.</p></div>
+        <div class="brew-step"><span class="step-time">03</span><h3>Packing</h3><p>Kantong ditutup, kartu lot diselipkan, lalu dilepas ke kurir pada hari yang sama. Nomor resi dikirim ke chatmu.</p></div>
+        <div class="brew-step"><span class="step-time">04</span><h3>Di jalan</h3><p>Jawa 1–2 hari, luar Jawa 2–4 hari. Kalau lebih dari itu, tulis lagi — kami lacak dan kirim ulang kalau perlu.</p></div>
+      </div>
+      <p style="margin-top:2rem">Satu catatan penting: status "sudah dibalas" di chat bukan bukti pengiriman. Yang berlaku adalah nomor resi dari kurir. Simpan pesannya, dan tanyakan resi kalau belum muncul sampai sore hari pengiriman.</p>
+    </div>
+  </section>
+
+  <section class="section" id="tanya">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow mono">Sebelum bertanya di chat</p>
+        <h2 class="h-lg">Pertanyaan yang sering masuk</h2>
+        <p class="lead" style="margin-top:1.2rem">Kalau belum terjawab, tulis saja ke kami. Dijawab manusia, bukan bot.</p>
+        <p style="margin-top:2rem"><a class="btn btn-ghost" href="faq.html">Semua FAQ</a></p>
+      </div>
+      <div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Bisa pesan sebelum mampir?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Bisa, lewat WhatsApp. Barang kami siapkan di rak ambil, tidak perlu antre.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Terima pembayaran apa saja?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Transfer bank dan QRIS di kedai. Untuk grosir dan kantor, kami kirim faktur dengan tempo 14 hari.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Bisa titip giling biji sendiri?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Boleh, selama biji bersih dari kutu. Gilingan gratis untuk pembelian di atas 1 kg, kalau tidak beli kami kenakan Rp10.000 per kg.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>  <div class="scrim" id="scrim"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Keranjang belanja">
+    <div class="cart-head">
+      <p class="mono">Keranjang</p>
+      <button class="icon-btn" type="button" data-close-cart aria-label="Tutup keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span class="mono">Total</span><span class="amount" id="cartTotal">Rp0</span></div>
+      <a class="btn btn-block" id="cartCheckout" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">Selesaikan lewat WhatsApp</a>
+      <p style="color:var(--muted);font-size:.76rem">Kami susun pesannya otomatis, Anda tinggal kirim. Ongkir dan pembayaran dikonfirmasi di chat.</p>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <img src="assets/icons/mark.svg" alt="Lambang Bara Roastery">
+            <span class="brand-name">Bara</span>
+            <span class="brand-sub mono">Roastery</span>
+          </a>
+          <p>Micro-roastery di Bandung. Menyangrai single origin Nusantara dalam lot kecil, dengan tanggal sangrai yang bisa dipercaya.</p>
+          <p style="margin-top:1.2rem"><a class="js-wa-source link-arrow" href="https://wa.me/6283832375981?text=Halo%20Bara." target="_blank" rel="noopener">+62 838-3237-5981 <span class="arrow">→</span></a></p>
+        </div>
+        <div>
+          <h4>Jelajah</h4>
+          <nav class="footer-links" id="footerLinks" aria-label="Tautan footer"></nav>
+        </div>
+        <div>
+          <h4>Belanja</h4>
+          <div class="footer-links">
+            <a href="katalog.html">Semua katalog</a>
+            <a href="katalog.html?cat=kopi">Biji single origin</a>
+            <a href="katalog.html?cat=alat">Alat seduh</a>
+            <a href="katalog.html?cat=koleksi">Koleksi &amp; apparel</a>
+            <a href="langganan.html">Langganan bulanan</a>
+          </div>
+        </div>
+        <div>
+          <h4>Kedai &amp; studio</h4>
+          <div class="footer-links">
+            <a href="kontak.html">Jl. Cikutra Tengah 12, Bandung</a>
+            <a href="kontak.html">Selasa–Minggu, 07.00–19.00</a>
+            <a href="cerita.html">Cara kami bekerja</a>
+            <a href="faq.html">Pertanyaan umum</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Bara Roastery · Sangrai per lot, dikirim segar.</p>
+        <a class="to-top" href="#top">Kembali ke atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20tanya%20kopi." target="_blank" rel="noopener" aria-label="Chat WhatsApp Bara Roastery">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2A9.94 9.94 0 0 0 2.1 11.94c0 1.75.46 3.46 1.33 4.97L2 22l5.23-1.37a9.9 9.9 0 0 0 4.81 1.22h.01a9.94 9.94 0 0 0 9.94-9.94A9.94 9.94 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.45-.72-2.93-1.15-4.75-4.2-4.89-4.4-.14-.2-1.16-1.55-1.16-2.96s.73-2.1 1-2.39c.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.59.82 2.03.89 2.17.07.15.12.32.02.51-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.35 1.45.29.15.46.13.63-.07.17-.2.73-.85.92-1.14.2-.3.39-.24.66-.15.26.1 1.69.8 1.98.94.29.15.48.22.55.34.07.13.07.73-.17 1.4Z"/></svg>
+  </a>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

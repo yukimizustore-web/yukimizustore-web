@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Brew Haven Cafe — Ngopi enak gak harus jauh. Kopi lokal, roti fresh, tempat nyaman di Jl. Mawar No. 12.">
+  <title>Brew Haven Cafe — Ngopi Enak Deket Rumahmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#beranda" class="logo">
+        <img src="assets/icons/favicon.png" alt="brewhaven logo" class="logo-img">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#beranda" class="nav-link active">Beranda</a></li>
+        <li><a href="#tentang" class="nav-link">Tentang</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#lokasi" class="nav-link">Lokasi</a></li>
+        <li><a href="#kontak" class="nav-link">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero" id="beranda">
+    <div class="hero-bg">
+      <img src="assets/images/hbg1.jpg" alt="Sudut Brew Haven Cafe saat sore" loading="eager">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <h1 class="hero-title fade-in">Ngopi Enak Gak Harus Nunggu Weekend ke Senopati.</h1>
+      <p class="hero-subtitle fade-in">Kami ada di Jl. Mawar No. 12, deket dari kos-kosanmu. Kopi lokal, roti fresh tiap jam 7 pagi, dan tempat yang pas buat nugas atau sekadar nyantai.</p>
+      <div class="hero-cta fade-in">
+        <a href="https://maps.google.com/?q=Brew+Haven+Cafe+Jl+Mawar+No+12+Jakarta" target="_blank" class="btn btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Cek Lokasi (Biar Gak Nyasar)
+        </a>
+        <a href="#menu" class="btn btn-secondary">Lihat Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about section" id="tentang">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img fade-in">
+          <img src="assets/images/aboutbg.jpg" alt="Barista Brew Haven sedang menyeduh kopi" loading="lazy">
+        </div>
+        <div class="about-content fade-in">
+          <span class="section-label">Tentang Kami</span>
+          <h2 class="section-title">Kami Buka Sejak 2023, Masih Belajar Juga.</h2>
+          <p>Brew Haven dimulai dari ide sederhana: kenapa harus repot ke pusat kota cuma buat secangkir kopi yang enak? Kami bawa kopi spesialti ke lingkunganmu. Biji kopi dari petani lokal Jawa, roasting mingguan, dan barista yang ngerti banget soal rasa.</p>
+          <p>Di sini, kamu bisa duduk berjam-jam tanpa diminta pulang. WiFi kencang, colokan banyak, dan suasananya tenang. Cocok buat nugas, meeting online, atau baca buku sambil nunggu hujan reda.</p>
+          <p style="font-size:0.9rem;color:var(--coffee);font-style:italic;margin-top:12px;">*Kadang kami buka lebih lambat 15 menit kalau hujan deras. Maaf ya.</p>
+          <a href="#kontak" class="link-arrow">Kenalan lebih dekat →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu section" id="menu">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Menu Andalan</span>
+        <h2 class="section-title">Yang Sering Dipesan</h2>
+        <p>Enaknya sih dateng langsung. Tapi kalau mau lihat dulu, ini favorit pelanggan kami.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card fade-in">
+          <div class="menu-img">
+            <img src="assets/images/kopigulaaren.jpg" alt="Es Kopi Susu Aren Brew Haven" loading="lazy">
+          </div>
+          <div class="menu-info">
+            <h3>Es Kopi Susu Aren</h3>
+            <p class="menu-desc">Kopi house blend dengan gula aren asli. Gak terlalu manis, gak terlalu pahit. Pas buat yang baru kenal kopi.</p>
+            <span class="menu-price">Rp28.000</span>
+          </div>
+        </article>
+        <article class="menu-card fade-in">
+          <div class="menu-img">
+            <img src="assets/images/croissantalmond.jpg" alt="Croissant Almond Brew Haven" loading="lazy">
+          </div>
+          <div class="menu-info">
+            <h3>Croissant Almond</h3>
+            <p class="menu-desc">Roti buttery dengan taburan almond panggang. Datang hangat tiap jam 7 pagi. Sering habis sebelum jam 9.</p>
+            <span class="menu-price">Rp35.000</span>
+          </div>
+        </article>
+        <article class="menu-card fade-in">
+          <div class="menu-img">
+            <img src="assets/images/matchalatte.jpg" alt="Matcha Latte Brew Haven" loading="lazy">
+          </div>
+          <div class="menu-info">
+            <h3>Matcha Latte</h3>
+            <p class="menu-desc">Bubuk matcha premium, susu segar, tanpa tambahan gula. Hijau yang nyaman. Bukan matcha yang pahit bikin muka masam.</p>
+            <span class="menu-price">Rp32.000</span>
+          </div>
+        </article>
+        <article class="menu-card fade-in">
+          <div class="menu-img">
+            <img src="assets/images/nasiayamwoku.jpg" alt="Nasi Ayam Woku Brew Haven" loading="lazy">
+          </div>
+          <div class="menu-info">
+            <h3>Nasi Ayam Woku</h3>
+            <p class="menu-desc">Buat yang lapar berat. Ayam woku komplit dengan nasi hangat. Sambelnya pedes, tapi nagih.</p>
+            <span class="menu-price">Rp42.000</span>
+          </div>
+        </article>
+        <article class="menu-card fade-in">
+          <div class="menu-img">
+            <img src="assets/images/estehlemonsegar.jpg" alt="Es Teh Lemon Brew Haven" loading="lazy">
+          </div>
+          <div class="menu-info">
+            <h3>Es Teh Lemon Segar</h3>
+            <p class="menu-desc">Bukan teh celup. Diseduh fresh, lemon asli, gula secukupnya. Cocok buat yang gak suka kopi tapi ikut nongkrong.</p>
+            <span class="menu-price">Rp22.000</span>
+          </div>
+        </article>
+        <article class="menu-card fade-in">
+          <div class="menu-img">
+            <img src="assets/images/bananabread.jpg" alt="Banana Bread Brew Haven" loading="lazy">
+          </div>
+          <div class="menu-info">
+            <h3>Banana Bread</h3>
+            <p class="menu-desc">Buat pisang yang hampir busuk jadi enak. Lembut, manis pas, sering jadi temen nugas sampe malam.</p>
+            <span class="menu-price">Rp25.000</span>
+          </div>
+        </article>
+      </div>
+      <div class="section-footer fade-in">
+        <a href="https://instagram.com/brewhavencafe" target="_blank" class="link-arrow">Lihat Menu Lengkap & Promo di Instagram →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ig-feed">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Yang Lagi di IG</span>
+        <h2 class="section-title">Ngintip Aktivitas Kami</h2>
+      </div>
+      <div class="ig-grid fade-in">
+        <img src="assets/images/g1bg.jpg" alt="Pelanggan Brew Haven" loading="lazy">
+        <img src="assets/images/g2bg.jpg" alt="Kopi Brew Haven" loading="lazy">
+        <img src="assets/images/g3bg.jpg" alt="Barista Brew Haven" loading="lazy">
+        <img src="assets/images/g4bg.jpg" alt="Latte art" loading="lazy">
+        <img src="assets/images/g5bg.jpg" alt="Outdoor Brew Haven" loading="lazy">
+        <img src="assets/images/g6bg.jpg" alt="Baca buku di Brew Haven" loading="lazy">
+      </div>
+      <p class="ig-note fade-in">Foto-foto di atas dari pelanggan kami yang tag di Instagram. Makasih udah mampir!</p>
+    </div>
+  </section>
+
+  <section class="section why">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Keunggulan</span>
+        <h2 class="section-title">Kenapa Mampir ke Sini?</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card fade-in">
+          <div class="why-icon">☕</div>
+          <h3>Kopi Fresh Tiap Minggu</h3>
+          <p>Kami roasting sendiri dalam batch kecil. Jadi kopi yang kamu minum selalu fresh, bau gosongnya pas, dan aromanya nyegerin. Bukan kopi yang udah nginep 3 bulan di gudang.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">📶</div>
+          <h3>WiFi Kencang & Colokan Banyak</h3>
+          <p>Gak perlu rebutan colokan. Setiap meja punya akses stop kontak. WiFi 50 Mbps, cukup buat Zoom tanpa putus-putus. Tapi jangan download film ya, kasian yang lain.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">🔌</div>
+          <h3>Tempatnya Tenang</h3>
+          <p>Bukan cafe yang musiknya bikin pusing. Playlist kami diatur supaya bikin fokus, bukan malah pengen joget. Kecuali hari Jumat sore, agak rame dikit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section testimonials">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Kata Mereka</span>
+        <h2 class="section-title">Review dari Pelanggan</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card fade-in">
+          <p>"kopinya enak bgt, tempatnya enak buat nugas. wifi kenceng. thanks brew! next time mau coba matchanya."</p>
+          <div class="testi-author"><strong>@andii_ri</strong><span>Instagram</span></div>
+        </div>
+        <div class="testi-card fade-in">
+          <p>"Pertama kali kesini karena deket kos. Sekarang jadi langganan tiap weekend. Croissant-nya juara."</p>
+          <div class="testi-author"><strong>Dina S.</strong><span>Pelanggan Setia</span></div>
+        </div>
+        <div class="testi-card fade-in">
+          <p>"Baristanya ramah banget. Saya gak ngerti kopi, diajelasin dari nol. Gak bikin minder. Recommended!"</p>
+          <div class="testi-author"><strong>Budi K.</strong><span>Google Review</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="location section" id="lokasi">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Lokasi</span>
+        <h2 class="section-title">Kapan Aja Bisa Mampir</h2>
+      </div>
+      <div class="location-grid">
+        <div class="location-map fade-in">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.5!2d106.8!3d-6.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTInMDAuMCJTIDEwNsKwNDgnMDAuMCJF!5e0!3m2!1sid!2sid!4v1600000000000!5m2!1sid!2sid" width="100%" height="100%" style="border:0; min-height:320px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lokasi Brew Haven Cafe"></iframe>
+        </div>
+        <div class="location-info fade-in">
+          <div class="info-block">
+            <h3>Jam Buka <span id="openStatus" style="font-size:0.85rem;font-weight:600;padding:4px 10px;border-radius:4px;margin-left:8px;"></span></h3>
+            <ul class="hours-list">
+              <li><span>Senin – Jumat</span> <span>07.00 – 22.00</span></li>
+              <li><span>Sabtu – Minggu</span> <span>08.00 – 23.00</span></li>
+              <li><span>Hari Besar</span> <span>Buka, cek IG dulu ya</span></li>
+            </ul>
+          </div>
+          <div class="info-block">
+            <h3>Alamat Lengkap</h3>
+            <address>Jl. Mawar No. 12, RT 02/RW 05<br>Kelurahan Melati, Kecamatan Kembangan<br>Jakarta Selatan, 11610</address>
+          </div>
+          <div class="info-block">
+            <h3>Tips Parkir</h3>
+            <p>Parkir motor luas. Parkir mobil bisa di depan toko sebelah (dengan izin). Kalau bingung, chat WA aja, kami kasih petunjuk arah.</p>
+          </div>
+          <a href="https://maps.google.com/?q=Brew+Haven+Cafe+Jl+Mawar+No+12+Jakarta" target="_blank" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Buka di Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="kontak">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info fade-in">
+          <span class="section-label">Hubungi Kami</span>
+          <h2 class="section-title">Ada yang Mau Ditanyain?</h2>
+          <p>Langsung chat aja kalau ada yang mau ditanyakan soal menu, booking tempat, atau sekadar say hi. Kami bales secepatnya, kecuali lagi sibuk seduh kopi.</p>
+          <div class="contact-methods">
+            <a href="https://wa.me/6283832375981?text=Halo%20Brew%20Haven%2C%20saya%20mau%20tanya%20tentang..." target="_blank" class="contact-method">
+              <div class="contact-icon">💬</div>
+              <div><span class="method-label">WhatsApp (Cepat)</span><span class="method-value">0838-3237-5981</span></div>
+            </a>
+            <a href="https://instagram.com/brewhavencafe" target="_blank" class="contact-method">
+              <div class="contact-icon">📸</div>
+              <div><span class="method-label">Instagram</span><span class="method-value">@brewhavencafe</span></div>
+            </a>
+            <a href="mailto:hello@brewhaven.id" class="contact-method">
+              <div class="contact-icon">📧</div>
+              <div><span class="method-label">Email</span><span class="method-value">hello@brewhaven.id</span></div>
+            </a>
+          </div>
+        </div>
+        <div class="contact-form-wrapper fade-in">
+          <form class="contact-form" action="mailto:hello@brewhaven.id" method="post" enctype="text/plain">
+            <div class="form-group"><label for="nama">Nama</label><input type="text" id="nama" name="nama" placeholder="Siapa nama kamu?" required></div>
+            <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="email@kamu.com" required></div>
+            <div class="form-group"><label for="pesan">Pesan</label><textarea id="pesan" name="pesan" rows="4" placeholder="Mau tanya apa?" required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-full">Kirim Pesan via Email</button>
+            <p style="font-size:0.8rem;color:var(--coffee);margin-top:10px;">*Atau lebih cepat via WhatsApp di sebelah kiri.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="#beranda" class="logo"><span class="logo-icon">☕</span><span class="logo-text">Brew Haven</span></a>
+          <p>Ngopi enak gak harus jauh-jauh. Kadang buka lebih lambat kalau hujan deras, tapi kopinya tetap enak.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigasi</h4>
+          <ul><li><a href="#beranda">Beranda</a></li><li><a href="#tentang">Tentang</a></li><li><a href="#menu">Menu</a></li><li><a href="#lokasi">Lokasi</a></li></ul>
+        </div>
+        <div class="footer-links">
+          <h4>Kontak</h4>
+          <ul><li><a href="https://wa.me/6283832375981" target="_blank">WA: 0838-3237-5981</a></li><li><a href="https://instagram.com/brewhavencafe" target="_blank">@brewhavencafe</a></li><li><a href="mailto:hello@brewhaven.id">hello@brewhaven.id</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Brew Haven Cafe. Dibuat oleh <a href="#" target="_blank">Yuki Mizu</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/6283832375981?text=Halo%20Brew%20Haven%2C%20saya%20mau%20tanya%20tentang..." target="_blank" class="wa-float" aria-label="Chat WhatsApp">💬</a>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

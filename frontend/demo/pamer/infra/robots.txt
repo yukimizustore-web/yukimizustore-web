@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /assets/js/site-config.js
+
+# Ganti domain di bawah dengan domain asli situs sebelum dipasang.
+Sitemap: https://prasada-bina.example.com/sitemap.xml

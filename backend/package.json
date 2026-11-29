@@ -1,0 +1,12 @@
+{
+  "name": "yukimizu-backend-ai",
+  "version": "1.0.0",
+  "description": "Backend API Server & Tanya AI untuk Yukimizu",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "keywords": ["ai", "backend", "chatbot", "yukimizu"],
+  "author": "Yuki",
+  "license": "ISC"
+}

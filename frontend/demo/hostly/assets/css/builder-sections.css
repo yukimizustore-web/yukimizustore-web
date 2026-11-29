@@ -1,0 +1,168 @@
+/* ============================================================
+   BAGIAN DINAMIS DARI BUILDER — gaya "Papan Operasi" (hostly)
+   Section tambahan dari dashboard dipasang mengikuti bahasa
+   visual papan: baris bernomor, garis keras, tanpa kartu membulat,
+   label kapital dengan kotak lampu, plat gelap untuk nada aksen.
+   ============================================================ */
+
+/* --- Pembungkus & kepala --- */
+.yk-section {
+  padding-block: clamp(46px, 6vw, 86px);
+  border-top: 1px solid var(--rule);
+  background-color: transparent;
+}
+
+.yk-section .container { position: relative; }
+
+.yk-section .section-header {
+  max-width: 72ch;
+  margin-bottom: clamp(24px, 3.4vw, 40px);
+}
+
+/* Label kecil diberi kotak lampu kuning di depan, seperti penanda papan. */
+.yk-section .section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.yk-section .section-label::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  flex: none;
+  background: var(--amber);
+  border: 1px solid var(--rule-strong);
+}
+
+.yk-section .section-title {
+  font-family: var(--font-display);
+  font-stretch: 110%;
+  letter-spacing: -0.012em;
+}
+
+/* --- Isi paragraf --- */
+.yk-section .yk-body {
+  max-width: 66ch;
+  color: var(--ink-soft);
+  line-height: 1.78;
+}
+
+.yk-body.yk-size-sm { font-size: 0.94rem; }
+.yk-body.yk-size-md { font-size: 1.04rem; }
+.yk-body.yk-size-lg { font-size: clamp(1.14rem, 1.8vw, 1.34rem); line-height: 1.62; }
+
+/* --- Kartu tambahan (tipe "cards"): disusun sebagai baris log, bukan kotak --- */
+.why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: 6px;
+  border-top: 2px solid var(--charcoal);
+  counter-reset: baris-papan;
+}
+
+.why-card {
+  position: relative;
+  padding: 22px 24px 24px 74px;
+  border-bottom: 1px solid var(--rule);
+  background-color: color-mix(in srgb, var(--white) 52%, transparent);
+  counter-increment: baris-papan;
+  transition: background-color 0.24s ease;
+}
+
+.why-card:hover { background-color: color-mix(in srgb, var(--white) 82%, transparent); }
+
+.why-card::before {
+  content: counter(baris-papan, decimal-leading-zero);
+  position: absolute;
+  left: 22px;
+  top: 24px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 1.02rem;
+  letter-spacing: 0.08em;
+  color: var(--silver);
+}
+
+.why-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--amber);
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.why-card:hover::after { opacity: 1; }
+
+.why-card h3 {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-size: 1.12rem;
+  margin: 0 0 8px;
+}
+
+.why-card p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* --- Perataan yang bisa dipilih di dashboard --- */
+.yk-section.yk-align-left .section-header { margin-right: auto; text-align: left; }
+.yk-section.yk-align-left .yk-body,
+.yk-section.yk-align-left .why-card p { margin-right: 0; }
+
+.yk-section.yk-align-center .section-header { margin-inline: auto; text-align: center; }
+.yk-section.yk-align-center .section-label { justify-content: center; }
+.yk-section.yk-align-center .yk-body { margin-inline: auto; }
+.yk-section.yk-align-center .why-card {
+  padding: 22px 24px 24px;
+  text-align: center;
+}
+.yk-section.yk-align-center .why-card::before { position: static; display: block; margin-bottom: 8px; }
+.yk-section.yk-align-center .why-card::after { display: none; }
+.yk-section.yk-align-center .why-card p { margin-inline: auto; }
+
+/* --- Nada latar yang bisa dipilih --- */
+.yk-section.yk-tone-soft {
+  background-color: color-mix(in srgb, var(--white) 48%, var(--paper));
+}
+
+.yk-section.yk-tone-accent {
+  background-color: var(--deep-night);
+  color: var(--on-night);
+  border-top-color: var(--rule-strong);
+}
+.yk-section.yk-tone-accent .section-title,
+.yk-section.yk-tone-accent .why-card h3 { color: var(--on-night); }
+.yk-section.yk-tone-accent .section-label { color: var(--amber); }
+.yk-section.yk-tone-accent .section-label::before { border-color: var(--night-rule); }
+.yk-section.yk-tone-accent .yk-body,
+.yk-section.yk-tone-accent .why-card p { color: var(--on-night-soft); }
+.yk-section.yk-tone-accent .why-grid { border-top-color: var(--night-rule); }
+.yk-section.yk-tone-accent .why-card {
+  background-color: color-mix(in srgb, var(--white) 6%, transparent);
+  border-bottom-color: var(--night-rule);
+}
+.yk-section.yk-tone-accent .why-card::before { color: var(--on-night-soft); }
+.yk-section.yk-tone-accent .why-card:hover { background-color: color-mix(in srgb, var(--white) 11%, transparent); }
+
+/* --- Baris daftar yang dibangun dashboard (menuStyle "rows") --- */
+.menu-row:hover .menu-num { color: var(--amber); }
+.menu-row h3 { font-family: var(--font-display); font-stretch: 112%; }
+
+/* --- Jangkar cadangan: bagian dipasang tepat di atas kaki halaman --- */
+footer.footer { border-top: 2px solid var(--amber); }
+
+/* --- Susun ulang saat sempit --- */
+@media (max-width: 620px) {
+  .why-card { padding: 18px 18px 20px 52px; }
+  .why-card::before { left: 16px; top: 20px; font-size: 0.9rem; }
+  .yk-section.yk-align-center .why-card { padding: 18px; }
+}

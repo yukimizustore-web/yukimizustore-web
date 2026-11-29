@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak dan Permintaan Penawaran — Prasada Bina</title>
+  <meta name="description" content="Ajukan permintaan penawaran pekerjaan infrastruktur ke Prasada Bina. Formulir langsung menyusun ringkasan paket untuk dikirim ke WhatsApp atau surel bisnis development, lengkap dengan alamat kantor pusat dan empat kantor cabang.">
+  <link rel="canonical" href="kontak.html">
+  <meta name="theme-color" content="#12161a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prasada Bina">
+  <meta property="og:title" content="Kontak dan Permintaan Penawaran — Prasada Bina">
+  <meta property="og:description" content="Formulir permintaan penawaran tersusun otomatis, dikirim lewat WhatsApp atau surel.">
+  <meta property="og:url" content="https://prasada-bina.example.com/kontak.html">
+  <meta property="og:image" content="https://prasada-bina.example.com/assets/images/kantor-pusat.jpg">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kontak dan Permintaan Penawaran — Prasada Bina">
+  <meta name="twitter:description" content="Formulir permintaan penawaran tersusun otomatis, dikirim lewat WhatsApp atau surel.">
+  <meta name="twitter:image" content="https://prasada-bina.example.com/assets/images/kantor-pusat.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/mark.svg">
+  <script>
+    try { if (localStorage.getItem("infra-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "https://prasada-bina.example.com/kontak.html#page",
+        "name": "Kontak dan Permintaan Penawaran Prasada Bina",
+        "url": "https://prasada-bina.example.com/kontak.html",
+        "inLanguage": "id",
+        "isPartOf": { "@id": "https://prasada-bina.example.com/#site" },
+        "about": { "@id": "https://prasada-bina.example.com/#brand" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://prasada-bina.example.com/kontak.html#bread",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://prasada-bina.example.com/index.html" },
+          { "@type": "ListItem", "position": 2, "name": "Kontak", "item": "https://prasada-bina.example.com/kontak.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="progress" id="progressBar"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="./">
+      <img src="assets/icons/mark.svg" alt="Lambang Prasada Bina">
+      <span class="brand-name">Prasada</span>
+      <span class="brand-sub mono">Bina</span>
+    </a>
+    <nav class="nav-links" id="navMenu" aria-label="Menu utama"></nav>
+    <div class="nav-tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Ganti tema terang atau gelap">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      </button>
+      <a class="btn nav-cta" href="#penawaran">Ajukan Penawaran</a>
+      <button class="icon-btn burger" type="button" id="navBurger" aria-expanded="false" aria-controls="drawer" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <nav id="drawerMenu" aria-label="Menu seluler"></nav>
+    <div class="drawer-foot">
+      <a class="btn" href="#penawaran">Isi Formulir</a>
+      <a class="btn btn-ghost" data-wa-message="Halo Prasada Bina, saya ingin membahas rencana paket pekerjaan." href="https://wa.me/6283832375981?text=Halo%20Prasada%20Bina%2C%20saya%20ingin%20membahas%20rencana%20paket%20pekerjaan." target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </div>
+
+  <section class="page-header">
+    <div class="hero-bg">
+      <img src="assets/images/kantor-pusat.jpg" alt="Gedung kantor pusat Prasada Bina">
+    </div>
+    <div class="wrap">
+      <p class="crumbs mono"><a href="./">Beranda</a><span>/</span><span>Kontak</span></p>
+      <p class="eyebrow mono">Pengembangan usaha</p>
+      <h1 class="h-xl rv">Ceritakan paketnya,<br>kami hitung <em class="display">dan kami jawab</em>.</h1>
+      <p class="lead rv" style="--d:.1s">Isi formulir di bawah, lalu pilih mau dikirim lewat WhatsApp atau surel. Ringkasannya tersusun sendiri dari isian Anda, jadi tidak ada yang tertukar di percakapan pertama.</p>
+    </div>
+  </section>
+
+  <!-- Formulir -->
+  <section class="section" id="penawaran">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <p class="eyebrow mono">Sebelum mengisi</p>
+          <h2 class="h-lg">Lima hal yang mempercepat penawaran</h2>
+          <ul class="scope-list" style="margin-top:1.4rem">
+            <li>Lokasi pekerjaan sampai tingkat kabupaten, dan akses ke lokasi bila terbatas.</li>
+            <li>Lingkup dalam satu-dua kalimat, misalnya volume dan jenis struktur.</li>
+            <li>Target mulai dan target selesai, meski masih perkiraan.</li>
+            <li>Perkiraan pagu atau nilai anggaran, supaya kami tidak menawarkan metode yang salah.</li>
+            <li>Status gambar: sudah ada dokumen detail, masih konsep, atau belum ada.</li>
+          </ul>
+          <p class="muted" style="margin-top:1.6rem;font-size:.94rem">Berkas gambar dan spesifikasi dapat menyusul lewat surel setelah ringkasan ini masuk. Data yang Anda isi di sini tidak kami simpan di server mana pun; formulir hanya menyusun pesan untuk aplikasi yang Anda pilih sendiri.</p>
+          <div class="office-card" style="margin-top:1.8rem">
+            <h3>Jawaban pertama</h3>
+            <p>Dalam satu hari kerja kami balas dengan salah satu dari tiga hal: permintaan rapat, daftar pertanyaan, atau penawaran awal.</p>
+            <p class="mono">Narahubung: Divisi Pengembangan Bisnis</p>
+          </div>
+        </div>
+
+        <div>
+          <form class="rfq" id="rfqForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fNama">Nama penanggung jawab <span class="req">*</span></label>
+                <input id="fNama" name="nama" type="text" autocomplete="name" required placeholder="Nama lengkap">
+              </div>
+              <div class="field">
+                <label for="fInstansi">Instansi atau perusahaan <span class="req">*</span></label>
+                <input id="fInstansi" name="instansi" type="text" autocomplete="organization" required placeholder="Contoh: Dinas PUPR Kota Bandung">
+              </div>
+              <div class="field">
+                <label for="fSurel">Surel <span class="req">*</span></label>
+                <input id="fSurel" name="surel" type="email" autocomplete="email" required placeholder="nama@instansi.go.id">
+              </div>
+              <div class="field">
+                <label for="fTelepon">Nomor telepon</label>
+                <input id="fTelepon" name="telepon" type="tel" autocomplete="tel" placeholder="08xx xxxx xxxx">
+              </div>
+              <div class="field">
+                <label for="fSektor">Sektor pekerjaan</label>
+                <select id="fSektor" name="sektor">
+                  <option value="Jalan &amp; Jembatan">Jalan &amp; Jembatan</option>
+                  <option value="Sumber Daya Air">Sumber Daya Air</option>
+                  <option value="Energi &amp; Transmisi">Energi &amp; Transmisi</option>
+                  <option value="Gedung &amp; Sipil Urban">Gedung &amp; Sipil Urban</option>
+                  <option value="Transportasi &amp; Kawasan">Transportasi &amp; Kawasan</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fModel">Model kerja sama yang diinginkan</label>
+                <select id="fModel" name="model">
+                  <option value="Kontraktor konstruksi">Kontraktor konstruksi</option>
+                  <option value="Rancang dan bangun">Rancang dan bangun</option>
+                  <option value="EPC">EPC (rekayasa, pengadaan, konstruksi)</option>
+                  <option value="Kerja sama operasi">Kerja sama operasi</option>
+                  <option value="Belum diputuskan">Belum diputuskan</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fLokasi">Lokasi pekerjaan</label>
+                <input id="fLokasi" name="lokasi" type="text" placeholder="Kabupaten atau kota, provinsi">
+              </div>
+              <div class="field">
+                <label for="fMulai">Target mulai kerja</label>
+                <input id="fMulai" name="mulai" type="text" placeholder="Contoh: Triwulan I 2027">
+              </div>
+              <div class="field">
+                <label for="fNilai">Perkiraan nilai anggaran</label>
+                <select id="fNilai" name="nilai">
+                  <option value="Belum ada pagu">Belum ada pagu</option>
+                  <option value="Di bawah Rp2 miliar">Di bawah Rp2 miliar</option>
+                  <option value="Rp2 – Rp20 miliar">Rp2 – Rp20 miliar</option>
+                  <option value="Rp20 – Rp100 miliar">Rp20 – Rp100 miliar</option>
+                  <option value="Di atas Rp100 miliar">Di atas Rp100 miliar</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fGambar">Status dokumen teknis</label>
+                <select id="fGambar" name="gambar">
+                  <option value="Desain rinci sudah ada">Desain rinci sudah ada</option>
+                  <option value="Masih konsep atau studi kelayakan">Masih konsep atau studi kelayakan</option>
+                  <option value="Belum ada">Belum ada</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <label for="fLingkup">Lingkup pekerjaan <span class="req">*</span></label>
+                <textarea id="fLingkup" name="lingkup" required placeholder="Contoh: peningkatan jalan nasional 14 km, betonisasi, dua gorong-gorong box, dan penerangan jalan"></textarea>
+              </div>
+              <div class="field span-2">
+                <label for="fCatatan">Catatan tambahan (opsional)</label>
+                <textarea id="fCatatan" name="catatan" placeholder="Kendala lahan, kondisi tanah, atau ketentuan khusus pemberi kerja"></textarea>
+              </div>
+            </div>
+
+            <div class="preview-block">
+              <p class="mono preview-label">Pratinjau pesan yang akan terkirim</p>
+              <div class="preview-box" id="waPreview" aria-live="polite"></div>
+            </div>
+
+            <div class="form-foot">
+              <p class="form-note">Tanda bintang merah wajib diisi. Isi formulir tidak dikirim ke peladen mana pun, hanya disusun menjadi pesan di aplikasi yang Anda pilih.</p>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+              <div class="form-actions">
+                <button class="btn" type="submit" id="rfqWa">Kirim via WhatsApp</button>
+                <a class="btn btn-ghost" id="rfqMail" href="mailto:business.development@prasada-bina.example.com">Kirim via Surel</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pengiriman-pesan" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Panduan penggunaan formulir</p>
+          <h2 class="h-lg">Periksa ringkasan, lalu kirim dari aplikasi pilihan</h2>
+          <p class="lead">Formulir menyusun teks untuk dibawa ke WhatsApp atau aplikasi surel. Membuka aplikasi tersebut bukan berarti pesan sudah terkirim. Gunakan pemeriksaan berikut sebelum menekan kirim di aplikasi tujuan; pratinjau pada halaman ini bukan bukti penerimaan permintaan.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step-cell">
+          <span class="num-code">Pratinjau</span>
+          <h3>Pastikan isi mewakili kebutuhan</h3>
+          <p>Baca kembali nama, instansi, alamat balasan, lokasi, dan lingkup pada ringkasan. Tandai target waktu atau anggaran yang masih perkiraan. Jangan menyertakan kata sandi, identitas pribadi yang tidak diperlukan, atau rincian dokumen rahasia. Jika ada kekeliruan, perbaiki isian sebelum melanjutkan ke aplikasi pesan.</p>
+        </div>
+        <div class="step-cell">
+          <span class="num-code">Penerima</span>
+          <h3>Cocokkan tujuan dan teks</h3>
+          <p>Setelah WhatsApp atau surel terbuka, periksa penerima dengan kontak yang tercantum pada halaman ini. Pastikan teks lengkap dan tidak tertinggal dari percobaan sebelumnya. Bila aplikasi tidak terbuka, gunakan kontak yang tersedia dan salin ringkasan secara manual; jangan menganggap permintaan telah masuk.</p>
+        </div>
+        <div class="step-cell">
+          <span class="num-code">Pengiriman</span>
+          <h3>Selesaikan secara manual</h3>
+          <p>Tekan kirim sendiri setelah pemeriksaan selesai. Periksa status pengiriman di aplikasi, bukan hanya pemberitahuan pada halaman. Pesan yang terkirim belum membuktikan telah dibaca atau disetujui. Simpan percakapan atau surel terkirim sebagai rujukan saat menambahkan klarifikasi, supaya konteks permintaan awal tetap tersedia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kantor -->
+  <section class="section section-soft" id="kantor">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Lima kantor</p>
+          <h2 class="h-lg">Tempat kami bekerja</h2>
+        </div>
+        <p class="form-note">Surat resmi ditujukan ke kantor pusat. Untuk urusan lokasi, kantor cabang terdekat yang menangani.</p>
+      </div>
+      <div class="office-grid in-rows">
+        <div class="office-card">
+          <p class="mono">Kantor Pusat</p>
+          <h3>Jakarta Utara</h3>
+          <p>Gedung Prasada, Jalan Yos Sudarso Kav. 88, Jakarta Utara 14350</p>
+          <p class="mono">021 4300 8800 · pusat@prasada-bina.example.com</p>
+          <p>Perencanaan, estimasi, mutu, dan keselamatan konstruksi.</p>
+        </div>
+        <div class="office-card">
+          <p class="mono">Cabang</p>
+          <h3>Surabaya</h3>
+          <p>Jalan Raya Kendangsari Merr 22, Surabaya 60292</p>
+          <p class="mono">031 8700 4411 · surabaya@prasada-bina.example.com</p>
+          <p>Melayani paket Jawa Timur, Bali, dan Nusa Tenggara.</p>
+        </div>
+        <div class="office-card">
+          <p class="mono">Cabang</p>
+          <h3>Balikpapan</h3>
+          <p>Jalan MT Haryono Kav. 41, Balikpapan 76114</p>
+          <p class="mono">0542 872 3300 · balikpapan@prasada-bina.example.com</p>
+          <p>Menopang depo peralatan dan paket Kalimantan.</p>
+        </div>
+        <div class="office-card">
+          <p class="mono">Cabang</p>
+          <h3>Makassar</h3>
+          <p>Jalan Sultan Alauddin 128, Makassar 90231</p>
+          <p class="mono">0411 860 2277 · makassar@prasada-bina.example.com</p>
+          <p>Paket Sulawesi, Maluku, dan Papua.</p>
+        </div>
+        <div class="office-card">
+          <p class="mono">Cabang</p>
+          <h3>Medan</h3>
+          <p>Jalan Adi Sucipto No. 90, Medan 20113</p>
+          <p class="mono">061 456 7788 · medan@prasada-bina.example.com</p>
+          <p>Paket Sumatera dan proyek jalan perkebunan.</p>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;margin-top:2.6rem">
+        <table class="data-table">
+          <caption>Waktu layanan tiap kantor mengikuti hari kerja nasional.</caption>
+          <thead>
+            <tr><th>Keperluan</th><th>Saluran</th><th>Balasan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Permintaan penawaran</strong></td><td>Formulir halaman ini atau business.development@prasada-bina.example.com</td><td>1 hari kerja</td></tr>
+            <tr><td><strong>Penagihan dan keuangan</strong></td><td>keuangan@prasada-bina.example.com</td><td>2 hari kerja</td></tr>
+            <tr><td><strong>Laporan pelanggaran</strong></td><td>pengaduan@prasada-bina.example.com</td><td>Ditinjau dalam 5 hari kerja, identitas pelapor dijaga</td></tr>
+            <tr><td><strong>Media dan humas</strong></td><td>media.prasada@prasada-bina.example.com</td><td>1 hari kerja</td></tr>
+            <tr><td><strong>Lowongan kerja</strong></td><td>hrd@prasada-bina.example.com</td><td>Dibaca setiap Jumat</td></tr>
+            <tr><td><strong>Darurat di lokasi</strong></td><td>WhatsApp 0838-3237-5981, sebutkan nama paket</td><td>Sambungkan ke kepala proyek, 24 jam</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="berkas-lanjutan" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Panduan dokumen susulan</p>
+          <h2 class="h-lg">Hubungkan lampiran dengan ringkasan permintaan</h2>
+          <p class="lead">Gambar dan spesifikasi dapat disiapkan sebagai lampiran surel secara manual, bukan diunggah melalui formulir ini. Sebelum mengirim, pastikan Anda berhak membagikannya dan jelaskan kaitannya dengan paket yang telah dibahas. Gunakan pemeriksaan berikut untuk mengurangi ketidakjelasan versi.</p>
+        </div>
+      </div>
+      <div class="table-wrap" role="region" aria-label="Panduan pemeriksaan berkas lanjutan" tabindex="0">
+        <table class="data-table">
+          <caption>Lampiran perlu dipilih dan diperiksa sendiri di aplikasi surel sebelum pengiriman.</caption>
+          <thead><tr><th scope="col">Bagian berkas</th><th scope="col">Informasi yang disiapkan</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Revisi dan status</th><td>Cantumkan nomor revisi, tanggal, serta status seperti konsep atau untuk ditinjau sesuai dokumen sumber. Jangan menyebut gambar siap dilaksanakan bila belum berstatus demikian. Jelaskan apakah berkas menggantikan kiriman sebelumnya atau hanya menambah informasi.</td></tr>
+            <tr><th scope="row">Daftar gambar</th><td>Siapkan register sederhana berisi nomor gambar, judul, revisi, dan nama berkas. Cocokkan daftar dengan lampiran yang benar-benar dikirim. Tandai gambar yang belum tersedia serta hubungan antarlembar, khususnya bila detail mengacu pada denah atau potongan lain.</td></tr>
+            <tr><th scope="row">Penyamaran data</th><td>Hilangkan informasi pribadi, harga pihak lain, dan rincian sensitif yang tidak diperlukan. Periksa juga komentar, metadata, serta lapisan tersembunyi. Bila bagian penting disamarkan, jelaskan batas informasi yang tersisa tanpa membocorkan isi yang dilindungi.</td></tr>
+            <tr><th scope="row">Lampiran surel</th><td>Gunakan subjek yang menghubungkan kiriman dengan paket dan percakapan awal. Sebutkan daftar lampiran dalam pesan, periksa penerima, lalu buka berkas untuk memastikan terbaca. Formulir tidak memindahkan berkas secara otomatis ke WhatsApp maupun surel.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section closing" id="penutup">
+    <div class="wrap">
+      <p class="eyebrow mono" style="justify-content:center">Lebih suka bertemu?</p>
+      <h2 class="h-xl rv">Kami yang datang<br>ke kantor Anda.</h2>
+      <p class="lead rv" style="--d:.1s">Untuk pemberi kerja di luar Jabodetabek, tim cabang terdekat yang membawa contoh metode pelaksanaan dan daftar personil yang tersedia pada kuartal berikutnya.</p>
+      <div class="closing-actions rv" style="--d:.18s">
+        <a class="btn btn-lg" href="#penawaran">Isi Formulir Permintaan</a>
+        <a class="btn btn-ghost btn-lg" href="proyek.html">Lihat Paket Serupa</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="footer">
+    <div class="footer-grid wrap">
+      <div class="footer-brand">
+        <a class="brand" href="./">
+          <img src="assets/icons/mark.svg" alt="Lambang Prasada Bina">
+          <span class="brand-name">Prasada</span>
+          <span class="brand-sub mono">Bina</span>
+        </a>
+        <p>Kontraktor umum dan EPC untuk infrastruktur jalan, air, energi, dan gedung. Berdiri di Jakarta sejak 1998.</p>
+        <p class="mono">NPWP 01.234.567.8-901.000</p>
+      </div>
+      <div>
+        <h4>Halaman</h4>
+        <nav class="footer-links" id="footerLinks" aria-label="Tautan footer"></nav>
+      </div>
+      <div>
+        <h4>Lingkup kerja</h4>
+        <ul class="footer-list">
+          <li><a href="layanan.html">Jalan &amp; jembatan</a></li>
+          <li><a href="layanan.html">Sumber daya air</a></li>
+          <li><a href="layanan.html">Energi &amp; transmisi</a></li>
+          <li><a href="layanan.html">Gedung &amp; sipil urban</a></li>
+          <li><a href="layanan.html">Transportasi &amp; kawasan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kantor pusat</h4>
+        <ul class="footer-list">
+          <li>Gedung Prasada, Jalan Yos Sudarso Kav. 88, Jakarta Utara 14350</li>
+          <li><a data-wa-message="Halo Prasada Bina, saya ingin bertanya soal paket pekerjaan." href="https://wa.me/6283832375981?text=Halo%20Prasada%20Bina%2C%20saya%20ingin%20bertanya%20soal%20paket%20pekerjaan." target="_blank" rel="noopener">WhatsApp 0838-3237-5981</a></li>
+          <li><a href="mailto:business.development@prasada-bina.example.com">business.development@prasada-bina.example.com</a></li>
+          <li>Senin–Jumat 08.00–17.00 WIB</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom wrap">
+      <p>© <span id="year">2026</span> PT Prasada Bina Konstruksi. Seluruh dokumen penawaran memakai struktur biaya terbuka.</p>
+      <a class="to-top mono" href="#top">Kembali ke atas
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <a class="wa-float js-wa-source" data-wa-message="Halo Prasada Bina, saya ingin membahas rencana paket pekerjaan." href="https://wa.me/6283832375981?text=Halo%20Prasada%20Bina%2C%20saya%20ingin%20membahas%20rencana%20paket%20pekerjaan." target="_blank" rel="noopener" aria-label="Chat WhatsApp Prasada Bina">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/><path d="M9 10.2c.4 2 2.1 3.5 4.1 4l1-.9c.5.2 1 .4 1.5.5-.4 1-1.5 1.4-2.6 1.1-2.5-.6-4.6-2.8-5.2-5.3-.2-1 .3-2 1.2-2.4l.5 1.1c-.4.4-.7.9-.5.9Z"/></svg>
+  </a>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

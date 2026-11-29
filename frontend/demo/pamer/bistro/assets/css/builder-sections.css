@@ -1,0 +1,21 @@
+/* Section tambahan dari Yukimizu Builder */
+.yk-section { position: relative; }
+.yk-section .yk-body {
+  max-width: 760px;
+  margin: 0 auto;
+  color: rgba(242, 232, 213, 0.72);
+  line-height: 1.85;
+}
+.yk-body.yk-size-sm { font-size: 0.92rem; }
+.yk-body.yk-size-md { font-size: 1rem; }
+.yk-body.yk-size-lg { font-size: 1.18rem; }
+.yk-section.yk-align-left .section-header { text-align: left; margin-left: 0; }
+.yk-section.yk-align-left .yk-body { margin-left: 0; text-align: left; }
+.yk-section .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 46px; }
+.yk-section .why-card { border: 1px solid var(--latte); background: var(--milk); padding: 32px; }
+.yk-section .why-card h3 { font-family: var(--font-heading); font-weight: 400; font-size: 1.3rem; margin-bottom: 12px; }
+.yk-section .why-card p { font-size: 0.92rem; color: rgba(242, 232, 213, 0.62); }
+.yk-section.yk-tone-soft { background: var(--milk); border-top: 1px solid var(--latte); border-bottom: 1px solid var(--latte); }
+.yk-section.yk-tone-accent { background: var(--espresso); border-top: 1px solid var(--caramel); border-bottom: 1px solid var(--caramel); }
+.yk-section.yk-tone-accent .yk-body, .yk-section.yk-tone-accent .why-card p { color: rgba(253, 250, 243, 0.8); }
+.yk-section.yk-tone-accent .why-card { background: rgba(255, 255, 255, 0.04); border-color: rgba(253, 250, 243, 0.2); }

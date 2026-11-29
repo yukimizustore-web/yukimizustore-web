@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Katalog layanan Karya Nusantara: konsultasi bisnis, solusi teknologi, digital marketing, logistik, dan SDM.">
+  <title>Layanan — Karya Nusantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png" />�</text></svg>">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo">
+        <img class="logo-img" src="assets/icons/favicon.png" alt="Karya Nusantara logo">
+        <span class="logo-text">Karya Nusantara</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="./" class="nav-link">Beranda</a></li>
+        <li><a href="products.html" class="nav-link active">Layanan</a></li>
+        <li><a href="about.html" class="nav-link">Tentang</a></li>
+        <li><a href="testimonials.html" class="nav-link">Klien</a></li>
+        <li><a href="contact.html" class="nav-link">Kontak</a></li>
+        <li><a href="https://wa.me/6283832375981?text=Halo%20Karya%20Nusantara%2C%20saya%20mau%20konsultasi..." target="_blank" class="btn btn-sm btn-primary">Chat WA</a></li>
+      </ul>
+      <div class="nav-search" style="position:relative;flex:1;max-width:320px;">
+        <input type="text" id="navSearch" placeholder="Cari layanan, sektor, konsultan..." style="width:100%;padding:10px 40px 10px 16px;border-radius:100px;border:1px solid #ccc;font-family:inherit;">
+        <button class="search-btn" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;">🔍</button>
+        <div class="search-dropdown" id="searchDropdown" style="position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.12);display:none;z-index:100;"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-header">
+    <div class="container">
+      <h1>Daftar Layanan</h1>
+      <p class="breadcrumb"><a href="./">Beranda</a> / Layanan</p>
+    </div>
+  </main>
+
+  <section class="section products-page">
+    <div class="container">
+      <div class="products-toolbar fade-in">
+        <div class="search-box">
+          <input type="text" id="productSearch" placeholder="Cari layanan, sektor, atau fokus...">
+          <button class="search-btn" aria-label="Cari">🔍</button>
+        </div>
+        <div class="filter-group" id="filterGroup">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="konsultasi">Konsultasi Bisnis</button>
+          <button class="filter-btn" data-filter="teknologi">Solusi Teknologi</button>
+          <button class="filter-btn" data-filter="marketing">Digital Marketing</button>
+          <button class="filter-btn" data-filter="logistik">Logistik</button>
+          <button class="filter-btn" data-filter="sdm">SDM</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Layanan dimuat lewat JavaScript -->
+      </div>
+
+      <div class="pagination" id="pagination">
+        <!-- Paginasi dimuat lewat JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2024 Karya Nusantara. Dibuat oleh <a href="#">Yuki Mizu</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

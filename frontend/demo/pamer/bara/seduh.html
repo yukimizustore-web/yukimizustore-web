@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Seduh — Bara Roastery</title>
+  <meta name="description" content="Panduan seduh Bara Roastery: resep V60, tubruk, dan Vietnamese press, tabel rasio bubuk ke air, soal suhu air dan gilingan, plus kesalahan yang paling sering bikin kopi pahit.">
+  <link rel="canonical" href="seduh.html">
+  <meta name="theme-color" content="#0f0e0c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bara Roastery">
+  <meta property="og:title" content="Panduan Seduh — Bara Roastery">
+  <meta property="og:description" content="Panduan seduh Bara Roastery: resep V60, tubruk, dan Vietnamese press, tabel rasio bubuk ke air, soal suhu air dan gilingan, plus kesalahan yang paling sering bikin kopi pahit.">
+  <meta property="og:url" content="https://bara-roastery.example.com/seduh.html">
+  <meta property="og:image" content="https://bara-roastery.example.com/assets/images/seduh-pourover.jpg">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Panduan Seduh — Bara Roastery">
+  <meta name="twitter:description" content="Panduan seduh Bara Roastery: resep V60, tubruk, dan Vietnamese press, tabel rasio bubuk ke air, soal suhu air dan gilingan, plus kesalahan yang paling sering bikin kopi pahit.">
+  <meta name="twitter:image" content="https://bara-roastery.example.com/assets/images/seduh-pourover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Epilogue:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Epilogue:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/mark.svg">
+  <script>
+    /* Tema dibaca sebelum paint supaya tidak berkedip. */
+    try { if (localStorage.getItem("bara-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://bara-roastery.example.com/#brand",
+    "name": "Bara Roastery",
+    "description": "Micro-roastery yang menyangrai single origin Nusantara dalam lot kecil.",
+    "url": "https://bara-roastery.example.com/",
+    "logo": "https://bara-roastery.example.com/assets/images/hero-roast.jpg",
+    "contactPoint": { "@type": "ContactPoint", "telephone": "+62-838-3237-5981", "contactType": "customer support", "areaServed": "ID", "availableLanguage": ["id"] }
+  }
+  </script>
+</head>
+<body>
+  <div class="progress" id="progressBar"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="./">
+      <img src="assets/icons/mark.svg" alt="Lambang Bara Roastery">
+      <span class="brand-name">Bara</span>
+      <span class="brand-sub mono">Roastery</span>
+    </a>
+    <nav class="nav-links" id="navMenu" aria-label="Menu utama"></nav>
+    <div class="nav-tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Ganti tema terang atau gelap">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" type="button" data-open-cart aria-label="Buka keranjang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1.2 12.2H7.2L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn burger" type="button" id="navBurger" aria-expanded="false" aria-controls="drawer" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <nav id="drawerMenu" aria-label="Menu seluler"></nav>
+    <div class="drawer-foot">
+      <a class="btn" href="katalog.html">Belanja Biji</a>
+      <a class="btn btn-ghost" data-wa-message="Halo Bara, saya mau tanya soal biji kopi." href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20tanya%20soal%20biji%20kopi." target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </div>
+
+  <section class="page-hero" id="top">
+    <div class="wrap">
+      <p class="breadcrumb mono"><a href="./">Beranda</a> <span>/</span> <span>Panduan Seduh</span></p>
+      <p class="eyebrow mono">Titik berangkat, bukan aturan baku</p>
+      <h1 class="h-xl rv">Seduh dulu yang benar, baru beli yang mahal.</h1>
+      <p class="lead rv" style="--d:.1s;margin-top:1.4rem">Semua angka di halaman ini kami pakai sehari-hari di studio: resep untuk tiga metode yang paling sering ditanyakan, tabel rasio, dan catatan soal air. Kalau hasilmu berbeda, bukan berarti salah — berarti lidahmu sedang mengajar kami sesuatu.</p>
+      <div class="chip-row rv" style="--d:.18s;margin-top:1.8rem"><span class="chip">3 metode</span><span class="chip">Tabel rasio</span><span class="chip">Suhu &amp; air</span><span class="chip is-accent">4 kesalahan umum</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="seduh-metode" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Resep langkah</p>
+          <h2 class="h-lg">Mulai dari alat yang sudah kamu punya</h2>
+        </div>
+        <p style="color:var(--muted);max-width:30ch">Semua resep di bawah memakai satu cangkir = 15 g biji. Kalikan sesuai porsi, rasionya tetap.</p>
+      </div>
+      <p class="lead" style="margin-bottom:2.4rem">Tiga resep di bawah adalah angka yang kami pakai sendiri di studio. Gilingan disesuaikan dengan mesinmu, dan satu cangkir dihitung 15 g biji.</p>
+
+      <h3 class="h-md" style="margin-bottom:1.2rem">V60 — bersih dan manis</h3>
+      <div class="brew-spec rv">
+        <div><span class="k mono">Dosis</span><span class="v">15 g : 240 ml</span></div>
+        <div><span class="k mono">Gilingan</span><span class="v">Medium-halus</span></div>
+        <div><span class="k mono">Suhu</span><span class="v">92°C</span></div>
+        <div><span class="k mono">Total waktu</span><span class="v">2:30–3:00</span></div>
+      </div>
+      <div class="brew-steps rv" style="margin-bottom:3rem">
+        <div class="brew-step"><span class="step-time">0:00</span><h3>Bloom</h3><p>45 ml air, basahi semua bubuk, tunggu sampai mengembang.</p></div>
+        <div class="brew-step"><span class="step-time">0:45</span><h3>Tuang pertama</h3><p>Melingkar sampai 150 ml; jangan siram dinding kertas.</p></div>
+        <div class="brew-step"><span class="step-time">1:30</span><h3>Tuang kedua</h3><p>Sampai 240 ml, permukaan boleh bergolak pelan.</p></div>
+        <div class="brew-step"><span class="step-time">2:45</span><h3>Selesai</h3><p>Tiris di menit ke-3. Mampet berarti gilingan terlalu halus.</p></div>
+      </div>
+
+      <h3 class="h-md" style="margin-bottom:1.2rem">Tubruk — jujur dan penuh</h3>
+      <div class="brew-spec rv">
+        <div><span class="k mono">Dosis</span><span class="v">15 g : 220 ml</span></div>
+        <div><span class="k mono">Gilingan</span><span class="v">Sedang-kasar</span></div>
+        <div><span class="k mono">Suhu</span><span class="v">90°C</span></div>
+        <div><span class="k mono">Total waktu</span><span class="v">4:00</span></div>
+      </div>
+      <div class="brew-steps rv" style="margin-bottom:3rem">
+        <div class="brew-step"><span class="step-time">0:00</span><h3>Tuang</h3><p>Air masuk sekaligus ke gelas, tanpa kertas dan tanpa alat.</p></div>
+        <div class="brew-step"><span class="step-time">0:30</span><h3>Aduk sekali</h3><p>Satu putaran supaya bubuk yang mengambang turun.</p></div>
+        <div class="brew-step"><span class="step-time">1:30</span><h3>Endap</h3><p>Jangan diaduk lagi; serbuk turun sendiri kalau gilingannya pas.</p></div>
+        <div class="brew-step"><span class="step-time">4:00</span><h3>Cicip</h3><p>Seruput dari atas, berhenti sebelum ampasnya ikut.</p></div>
+      </div>
+
+      <h3 class="h-md" style="margin-bottom:1.2rem">Vietnamese press — pekat untuk sharing</h3>
+      <div class="brew-spec rv">
+        <div><span class="k mono">Dosis</span><span class="v">30 g : 360 ml</span></div>
+        <div><span class="k mono">Gilingan</span><span class="v">Kasar</span></div>
+        <div><span class="k mono">Suhu</span><span class="v">94°C</span></div>
+        <div><span class="k mono">Total waktu</span><span class="v">5:00</span></div>
+      </div>
+      <div class="brew-steps rv">
+        <div class="brew-step"><span class="step-time">0:00</span><h3>Rendam</h3><p>Semua bubuk terendam; tutup dipasang, belum ditekan.</p></div>
+        <div class="brew-step"><span class="step-time">1:30</span><h3>Aduk pelan</h3><p>Dua putaran untuk meratakan ekstraksi, lalu tutup lagi.</p></div>
+        <div class="brew-step"><span class="step-time">4:00</span><h3>Tekan</h3><p>Tekan perlahan sambil gelas ditahan ke meja.</p></div>
+        <div class="brew-step"><span class="step-time">5:00</span><h3>Tuang</h3><p>Bagi dua cangkir: enak hitam, enak juga dengan susu.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="seduh-rasio" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Angka yang bisa diulang</p>
+          <h2 class="h-lg">Rasio bubuk ke air</h2>
+        </div>
+        <p style="color:var(--muted);max-width:30ch">Rasio lebih menentukan daripada merek alat. Mulai di angka tengah, geser satu langkah ke kiri atau kanan tiap minggu.</p>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>Metode</th><th>Rasio</th><th>Gilingan</th><th>Hasil di cangkir</th></tr></thead>
+          <tbody>
+            <tr><td>V60</td><td>1 : 16</td><td>Medium-halus</td><td>Bersih, asam ringan terlihat</td></tr>
+            <tr><td>Tubruk</td><td>1 : 15</td><td>Sedang-kasar</td><td>Body tebal, rasa paling jujur</td></tr>
+            <tr><td>Vietnamese press</td><td>1 : 12</td><td>Kasar</td><td>Pekat, cocok dibagi dua</td></tr>
+            <tr><td>Aeropress</td><td>1 : 14</td><td>Medium</td><td>Lembut, aman untuk pemula</td></tr>
+            <tr><td>Espresso</td><td>1 : 2</td><td>Halus</td><td>Manis pekat, perlu timbangan</td></tr>
+            <tr><td>Cold brew</td><td>1 : 8</td><td>Kasar</td><td>Dingin, rendah asam</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="split rv" style="margin-top:2.8rem">
+        <div>
+          <h3 class="h-md">Cara membaca tabelnya</h3>
+          <p style="margin-top:.9rem;color:var(--muted)">Angka kedua adalah berapa mililiter air untuk satu gram biji. 1 : 16 artinya 15 g biji ketemu 240 ml air. Semakin kecil angkanya, semakin pekat dan semakin toleran terhadap gilingan yang kurang rata.</p>
+        </div>
+        <div>
+          <h3 class="h-md">Kalau rasanya tidak enak</h3>
+          <p style="margin-top:.9rem;color:var(--muted)">Pahit dan kering biasanya tanda terlalu banyak air tertarik: gilingan terlalu halus atau waktumu kepanjangan. Asam tajam dan tipis kebalikannya. Ubah satu variabel saja per seduhan, supaya kamu tahu siapa dalangnya.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="seduh-air" data-builder-section>
+    <div class="wrap split">
+      <div class="split-media rv">
+        <img src="assets/images/seduh-pourover.jpg" alt="Air panas dituang pelan dari leher angsa ke atas kopi di brewer V60">
+        <span class="frame-tag mono">Studio · Cikutra</span>
+      </div>
+      <div>
+        <p class="eyebrow mono">Dua bahan, satu di antaranya sering dilupakan</p>
+        <h2 class="h-lg">Kopi kamu sembilan puluh persen air.</h2>
+        <p class="lead" style="margin-top:1.1rem">Kami pernah mengganti air saja, tanpa mengubah biji, dan rasanya berubah sekacangan. Mineral di air menempel pada senyawa kopi; air yang terlalu murni bikin rasa datar, air yang terlalu keras bikin pahit dan kapuran. Air galon isi ulang biasanya sudah cukup. Air minum kemasan boleh, asal kamu tidak mengganti merek tiap minggu — rasa yang naik-turun bikin kamu susah menyimpulkan apa pun.</p>
+        <div class="brew-spec rv" style="margin-top:2rem">
+          <div><span class="k mono">Suhu seduh</span><span class="v">88–94°C</span></div>
+          <div><span class="k mono">Sangrai terang</span><span class="v">93–94°C</span></div>
+          <div><span class="k mono">Sangrai gelap</span><span class="v">88–90°C</span></div>
+          <div><span class="k mono">Jeda didihkan</span><span class="v">30–60 detik</span></div>
+        </div>
+        <p style="margin-top:1.6rem;color:var(--muted)">Soal gilingan: jangan percaya tulisan “ukuran sedang” di kemasan. Kalibrasi dengan rasa. Giling, seduh 15 g dengan rasio 1 : 16, cicip. Kalau pahit di ujung, haluskan sedikit. Kalau hambar dan encer, kasarkan. Catat hasilnya di HP, dan lot berikutnya akan konsisten dari cangkir pertama sampai terakhir.</p>
+        <p style="margin-top:1.8rem"><a class="link-arrow" href="katalog.html">Lihat profil biji yang cocok untuk metode ini <span class="arrow">→</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="seduh-kesalahan" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Empat hal yang paling sering kami dengar</p>
+          <h2 class="h-lg">Kesalahan yang bukan salah kopinya</h2>
+        </div>
+      </div>
+      <p class="lead" style="margin-bottom:2.4rem">Sebelum menyalahkan biji, periksa dulu empat titik ini. Semua gratis diperbaiki, dan hampir selalu menyelesaikan masalah dalam satu seduhan.</p>
+      <div class="ethos-item rv"><span class="num mono">01</span><div><h3 class="h-sm">Menyeduh biji yang baru sehari disangrai</h3><p>Karbondioksida masih banyak, jadi air sulit menyentuh bubuk dan rasanya asam menyengat. Tunggu minimal 4–5 hari dari tanggal sangrai untuk metode tuang manual, dan sekitar 7 hari untuk espresso. Kalau terlanjur tidak sabar, perpanjang bloom jadi 60 detik.</p></div></div>
+      <div class="ethos-item rv" style="--d:.08s"><span class="num mono">02</span><div><h3 class="h-sm">Mengukur dengan sendok</h3><p>Satu sendok makan bisa 5 g sampai 8 g tergantung bagaimana kamu mengambilnya. Selisih 3 g di cangkir 200 ml sudah cukup mengubah kesimpulan hari itu. Timbangan dapur murah sudah lebih dari cukup; yang penting konsisten.</p></div></div>
+      <div class="ethos-item rv" style="--d:.16s"><span class="num mono">03</span><div><h3 class="h-sm">Gilingan dibiarkan warisan orang dulu</h3><p>Setiap mesin giling punya angka yang beda untuk hasil yang sama. Bubuk dari pengaturan “milik teman” bisa jadi terlalu halus di gilinganmu, bikin seduhan mampet dan pahit. Mulai dari tengah, lalu kalibrasi dengan rasa.</p></div></div>
+      <div class="ethos-item rv" style="--d:.24s"><span class="num mono">04</span><div><h3 class="h-sm">Air langsung dari kompor, masih 100°C</h3><p>100°C membakar bagian terhalus dari bubuk dan menarik rasa pahit getir. Diamkan 30–60 detik setelah mendidih, atau pakai kettle leher angsa dengan penahan suhu. Efeknya kecil tiap seduh, tapi besar kalau dihitung setahun.</p></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="seduh-tanya" data-builder-section>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow mono">Sebelum kamu tulis ke chat</p>
+        <h2 class="h-lg">Pertanyaan seputar seduh</h2>
+        <p class="lead" style="margin-top:1.2rem">Kalau penjelasannya masih kurang, kirim foto setups kamu ke chat. Kami balas dengan diagnosis, bukan dengan brosur.</p>
+        <p style="margin-top:2rem"><a class="link-arrow" href="katalog.html">Pilih lot untuk dicoba <span class="arrow">→</span></a></p>
+      </div>
+      <div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Biji bertahan berapa lama setelah disangrai?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Enaknya 5–30 hari dari tanggal sangrai, disimpan tertutup di suhu ruang dan jauh dari cahaya. Setelah itu masih aman diminum, cuma manisnya menurun. Freezer untuk biji utuh boleh kalau kantongnya benar-benar rapat dan tidak keluar-masuk setiap hari.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Sudah ikuti resep, tapi masih pahit. Kenapa?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Paling sering karena gilingan terlalu halus atau waktu total terlalu panjang, jadi air tertarik terlalu banyak. Coba kasarkan gilingan satu langkah dan kurangi tuangan terakhir, lalu rasakan lagi sebelum menyimpulkan ada yang salah dengan bijinya.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Perlu beli timbangan dan termometer?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Timbangan, iya — itu alat dengan pengaruh terbesar per rupiah. Termometer belum wajib; cukup tunggu 30–60 detik setelah air mendidih. Kalau nanti kamu mulai main espresso, baru termometer dan timer mulai terasa berguna.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Boleh pakai air galon isi ulang?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Boleh, dan itu pilihan paling praktis di rumah. Yang perlu dihindari air dengan bau klorin tajam dan air hasil penyaring reverse osmosis murni tanpa mineral, karena keduanya bikin rasa kopi turun. Kalau hasil RO dipakai, campur sedikit air galon biasa supaya ada mineral yang bisa memegang rasa.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Keranjang belanja">
+    <div class="cart-head">
+      <p class="mono">Keranjang</p>
+      <button class="icon-btn" type="button" data-close-cart aria-label="Tutup keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span class="mono">Total</span><span class="amount" id="cartTotal">Rp0</span></div>
+      <a class="btn btn-block" id="cartCheckout" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">Selesaikan lewat WhatsApp</a>
+      <p style="color:var(--muted);font-size:.76rem">Kami susun pesannya otomatis, Anda tinggal kirim. Ongkir dan pembayaran dikonfirmasi di chat.</p>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <img src="assets/icons/mark.svg" alt="Lambang Bara Roastery">
+            <span class="brand-name">Bara</span>
+            <span class="brand-sub mono">Roastery</span>
+          </a>
+          <p>Micro-roastery di Bandung. Menyangrai single origin Nusantara dalam lot kecil, dengan tanggal sangrai yang bisa dipercaya.</p>
+          <p style="margin-top:1.2rem"><a class="js-wa-source link-arrow" href="https://wa.me/6283832375981?text=Halo%20Bara." target="_blank" rel="noopener">+62 838-3237-5981 <span class="arrow">→</span></a></p>
+        </div>
+        <div>
+          <h4>Jelajah</h4>
+          <nav class="footer-links" id="footerLinks" aria-label="Tautan footer"></nav>
+        </div>
+        <div>
+          <h4>Belanja</h4>
+          <div class="footer-links">
+            <a href="katalog.html">Semua katalog</a>
+            <a href="katalog.html?cat=kopi">Biji single origin</a>
+            <a href="katalog.html?cat=alat">Alat seduh</a>
+            <a href="katalog.html?cat=koleksi">Koleksi &amp; apparel</a>
+            <a href="langganan.html">Langganan bulanan</a>
+          </div>
+        </div>
+        <div>
+          <h4>Kedai &amp; studio</h4>
+          <div class="footer-links">
+            <a href="kontak.html">Jl. Cikutra Tengah 12, Bandung</a>
+            <a href="kontak.html">Selasa–Minggu, 07.00–19.00</a>
+            <a href="cerita.html">Cara kami bekerja</a>
+            <a href="faq.html">Pertanyaan umum</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Bara Roastery · Sangrai per lot, dikirim segar.</p>
+        <a class="to-top" href="#top">Kembali ke atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20tanya%20kopi." target="_blank" rel="noopener" aria-label="Chat WhatsApp Bara Roastery">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2A9.94 9.94 0 0 0 2.1 11.94c0 1.75.46 3.46 1.33 4.97L2 22l5.23-1.37a9.9 9.9 0 0 0 4.81 1.22h.01a9.94 9.94 0 0 0 9.94-9.94A9.94 9.94 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.45-.72-2.93-1.15-4.75-4.2-4.89-4.4-.14-.2-1.16-1.55-1.16-2.96s.73-2.1 1-2.39c.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.59.82 2.03.89 2.17.07.15.12.32.02.51-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.35 1.45.29.15.46.13.63-.07.17-.2.73-.85.92-1.14.2-.3.39-.24.66-.15.26.1 1.69.8 1.98.94.29.15.48.22.55.34.07.13.07.73-.17 1.4Z"/></svg>
+  </a>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

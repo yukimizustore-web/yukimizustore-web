@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prasada Bina — Kontraktor &amp; infrastruktur nasional yang dikerjakan dengan rekayasa, bukan tebakan.</title>
+  <meta name="description" content="Prasada Bina membangun jalan, jembatan, sumber daya air, energi, dan gedung untuk pemerintah dan BUMN. Setiap proyek dilengkapi lingkup, nilai kontrak, metode pelaksanaan, dan catatan keselamatan kerja. Ajukan permintaan penawaran lewat WhatsApp.">
+  <link rel="canonical" href="./">
+  <meta name="theme-color" content="#12161a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prasada Bina">
+  <meta property="og:title" content="Prasada Bina — Rekayasa infrastruktur yang berdiri puluhan tahun">
+  <meta property="og:description" content="Jalan, jembatan, sumber daya air, energi, dan gedung. Metode pelaksanaan, nilai kontrak, dan catatan keselamatan kerja kami buka di setiap halaman proyek.">
+  <meta property="og:url" content="https://prasada-bina.example.com/index.html">
+  <meta property="og:image" content="https://prasada-bina.example.com/assets/images/hero-site.jpg">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prasada Bina — Kontraktor infrastruktur nasional">
+  <meta name="twitter:description" content="Metode pelaksanaan, nilai kontrak, dan catatan keselamatan kerja terbuka di setiap halaman proyek.">
+  <meta name="twitter:image" content="https://prasada-bina.example.com/assets/images/hero-site.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/mark.svg">
+  <script>
+    /* Tema dibaca sebelum paint supaya tidak berkedip. */
+    try { if (localStorage.getItem("infra-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "GeneralContractor",
+        "@id": "https://prasada-bina.example.com/#brand",
+        "name": "PT Prasada Bina Konstruksi",
+        "alternateName": "Prasada Bina",
+        "description": "Perusahaan kontraktor umum dan EPC untuk jalan, jembatan, sumber daya air, energi, dan gedung di Indonesia.",
+        "url": "https://prasada-bina.example.com/",
+        "logo": "https://prasada-bina.example.com/assets/images/hero-site.jpg",
+        "foundingDate": "1998",
+        "sameAs": ["https://www.linkedin.com/company/prasada-bina"],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Gedung Prasada, Jalan Yos Sudarso Kav. 88",
+          "addressLocality": "Jakarta Utara",
+          "addressRegion": "DKI Jakarta",
+          "postalCode": "14350",
+          "addressCountry": "ID"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+62-838-3237-5981",
+          "contactType": "business development",
+          "areaServed": "ID",
+          "availableLanguage": ["id", "en"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://prasada-bina.example.com/#site",
+        "url": "https://prasada-bina.example.com/",
+        "name": "Prasada Bina",
+        "inLanguage": "id",
+        "publisher": { "@id": "https://prasada-bina.example.com/#brand" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="progress" id="progressBar"></div>
+
+  <!-- Navbar -->
+  <header class="nav" id="nav">
+    <a class="brand" href="./">
+      <img src="assets/icons/mark.svg" alt="Lambang Prasada Bina">
+      <span class="brand-name">Prasada</span>
+      <span class="brand-sub mono">Bina</span>
+    </a>
+    <nav class="nav-links" id="navMenu" aria-label="Menu utama"></nav>
+    <div class="nav-tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Ganti tema terang atau gelap">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      </button>
+      <a class="btn nav-cta" href="kontak.html#penawaran">Ajukan Penawaran</a>
+      <button class="icon-btn burger" type="button" id="navBurger" aria-expanded="false" aria-controls="drawer" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <nav id="drawerMenu" aria-label="Menu seluler"></nav>
+    <div class="drawer-foot">
+      <a class="btn" href="kontak.html#penawaran">Ajukan Penawaran</a>
+      <a class="btn btn-ghost" data-wa-message="Halo Prasada Bina, kami ingin membahas kebutuhan proyek infrastruktur." href="https://wa.me/6283832375981?text=Halo%20Prasada%20Bina%2C%20kami%20ingin%20membahas%20kebutuhan%20proyek%20infrastruktur." target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-bg">
+      <img src="assets/images/hero-site.jpg" alt="Jalan tol yang sedang dibangun pada malam hari dengan lampu sorot pekerjaan">
+    </div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow mono">SBU Qualified · Besar &amp; Usaha Non-Kecil</p>
+        <h1 class="h-xl hero-title rv">Rekayasa yang<br>kami <em class="display">bangun sampai tua</em>.</h1>
+        <p class="lead hero-copy rv" style="--d:.1s">Prasada Bina mengerjakan jalan, jembatan, sumber daya air, energi, dan gedung sejak 1998. Setiap paket kami buka lingkupnya, metode pelaksanaannya, nilai kontraknya, dan catatan keselamatan kerjanya — bukan hanya render penjual.</p>
+        <div class="hero-actions rv" style="--d:.18s">
+          <a class="btn btn-lg" href="proyek.html">Lihat Portofolio Proyek
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="kontak.html#penawaran">Ajukan Penawaran</a>
+        </div>
+        <div class="hero-meta rv" style="--d:.26s">
+          <div><span class="k">27</span><span class="v mono">Tahun berdiri, 1998</span></div>
+          <div><span class="k">312</span><span class="v mono">Paket pekerjaan selesai</span></div>
+          <div><span class="k">14</span><span class="v mono">Provinsi lokasi proyek</span></div>
+        </div>
+      </div>
+      <aside class="hero-plate rv" style="--d:.2s">
+        <p class="plate-head"><span class="mono">Paket di atas meja</span><span class="mono">PK-041</span></p>
+        <div class="plate-body">
+          <img src="assets/images/proyek-jembatan-baja.jpg" alt="Pemasangan lengkung busur baja di atas estuari">
+          <h2 class="h-md">Jembatan Wai Mola</h2>
+          <p class="plate-rows">
+            <span class="plate-row"><span>Provinsi</span><span>Maluku</span></span>
+            <span class="plate-row"><span>Bentang utama</span><span>180 m</span></span>
+            <span class="plate-row"><span>Metode</span><span>Lengkung busur baja</span></span>
+            <span class="plate-row"><span>Progress</span><span>86 %</span></span>
+          </p>
+        </div>
+        <div class="plate-foot">
+          <span class="mono"><span class="dot" aria-hidden="true"></span> Pekerjaan berjalan</span>
+          <a class="link-arrow" href="proyek-detail.html?id=jembatan-wai-mola">Baca paket <span class="arrow">→</span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="hazard" aria-hidden="true"></div>
+
+  <!-- Papan paket aktif -->
+  <section class="board section-tight" id="papan" aria-label="Papan paket pekerjaan yang sedang berjalan">
+    <div class="wrap">
+      <div class="sec-code mono"><span>Papan pekerjaan</span></div>
+    </div>
+    <div class="board-inner in-rows" id="boardRows"></div>
+  </section>
+
+  <!-- Kapabilitas (angka berdenyut) -->
+  <section class="section" id="kapabilitas">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Kapabilitas perusahaan</p>
+          <h2 class="h-lg">Angka yang kami pakai untuk menawar</h2>
+          <p class="lead" style="margin-top:.8rem">Data ini diambil dari rekap pekerjaan selesai dan sertifikat dukungan peralatan. Kalau angkanya kami tulis di dokumen penawaran, angkanya ada di sini juga.</p>
+        </div>
+        <a class="link-arrow" href="tentang.html">Profil perusahaan <span class="arrow">→</span></a>
+      </div>
+      <div class="stat-rail in-rows">
+        <div class="stat"><span class="stat-num"><span data-count="1.420" data-decimals="0">0</span><span class="unit">km</span></span><span class="stat-label mono">Panjang jalan &amp; jembatan dikerjakan</span><span class="stat-note">Akumulasi paket jalan nasional dan tol sejak 2004.</span></div>
+        <div class="stat"><span class="stat-num"><span data-count="86" data-decimals="0">0</span><span class="unit">unit</span></span><span class="stat-label mono">Alat berat milik sendiri</span><span class="stat-note">crane, penghampar aspal, pemadat, dan mesin bor tiang — sertifikat kepemilikan tersedia.</span></div>
+        <div class="stat"><span class="stat-num"><span data-count="2.9" data-decimals="1">0</span><span class="unit">T</span></span><span class="stat-label mono">Kapasitas paket tahunan</span><span class="stat-note">Nilai pekerjaan selesai tahun buku terakhir, dalam triliun rupiah.</span></div>
+        <div class="stat"><span class="stat-num"><span data-count="4.1" data-decimals="1">0</span><span class="unit">jt</span></span><span class="stat-label mono">Jam kerja tanpa kecelakaan hilang waktu</span><span class="stat-note">Rekam jejak kecelakaan hilang waktu (LTI) per audit K3 terakhir.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Praktik / layanan -->
+  <section class="section section-soft" id="praktik">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Lima baris usaha</p>
+          <h2 class="h-lg">Apa yang kami kerjakan</h2>
+        </div>
+        <a class="link-arrow" href="layanan.html">Semua layanan <span class="arrow">→</span></a>
+      </div>
+      <div class="index-list">
+        <div class="index-row">
+          <button class="index-head" type="button" aria-expanded="false">
+            <span class="num-code">01</span>
+            <h3>Jalan &amp; Jembatan</h3>
+            <span class="mono tag">Tanah, perkerasan, struktur bentang</span>
+            <span class="index-sign" aria-hidden="true"></span>
+          </button>
+          <div class="index-body">
+            <div>
+              <div class="index-inner">
+                <div>
+                  <p class="lead">Dari tanah dasar sampai marka. Kami mengerjakan rekonstruksi jalan nasional, jalan tol, dan jembatan bentang 20–200 m dengan metode pemasangan yang dipilih berdasarkan akses lokasi, bukan kebiasaan.</p>
+                  <p style="margin-top:1rem"><a class="link-arrow" href="proyek.html?cat=jalan">Lihat paket jalan &amp; jembatan <span class="arrow">→</span></a></p>
+                </div>
+                <ul class="scope-list">
+                  <li>Peerahasan lentur dan kaku, full-depth reclamation</li>
+                  <li>Box girder pracetak, segmen beton, dan jembatan baja</li>
+                  <li>Abutment, pier, dan pekerjaan bawah dengan boring rig</li>
+                  <li>Drainase, Oxbow, dan pekerjaan pengaman tebing</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="index-row">
+          <button class="index-head" type="button" aria-expanded="false">
+            <span class="num-code">02</span>
+            <h3>Sumber Daya Air</h3>
+            <span class="mono tag">Bendungan, irigasi, pengendali banjir</span>
+            <span class="index-sign" aria-hidden="true"></span>
+          </button>
+          <div class="index-body">
+            <div>
+              <div class="index-inner">
+                <div>
+                  <p class="lead">Bendungan urugan, kantong air, jaringan irigasi, dan normalisasi sungai. Pekerjaan earthwork kami dijaga dengan uji kepadatan tiap lapis, bukan tiap hari.</p>
+                  <p style="margin-top:1rem"><a class="link-arrow" href="proyek.html?cat=air">Lihat paket sumber daya air <span class="arrow">→</span></a></p>
+                </div>
+                <ul class="scope-list">
+                  <li>Urugan zoning dan concrete face dam</li>
+                  <li>Pelimpah, terowongan pengelak, dan panggung kerja</li>
+                  <li>Pintu air, pekerjaan sipil, dan elektromekanikal</li>
+                  <li>Normalisasi, tanggul, dan sudet</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="index-row">
+          <button class="index-head" type="button" aria-expanded="false">
+            <span class="num-code">03</span>
+            <h3>Energi &amp; Ketenagalistrikan</h3>
+            <span class="mono tag">EPC pembangkit, gardu, transmisi</span>
+            <span class="index-sign" aria-hidden="true"></span>
+          </button>
+          <div class="index-body">
+            <div>
+              <div class="index-inner">
+                <div>
+                  <p class="lead">Pekerjaan EPC untuk PLTS, gardu induk, dan jalur transmisi. Tim kami mengerjakan sipil, struktur, dan instalasi dalam satu kendali mutu supaya serah terima tidak jadi tiga kali drama.</p>
+                  <p style="margin-top:1rem"><a class="link-arrow" href="proyek.html?cat=energi">Lihat paket energi <span class="arrow">→</span></a></p>
+                </div>
+                <ul class="scope-list">
+                  <li>Penyiapan lokasi, struktur dudukan, dan pemasangan kabel</li>
+                  <li>Gardu induk 150–500 kV beserta sipilnya</li>
+                  <li>Menara transmisi dan silang jalan</li>
+                  <li>Uji fungsi dan dokumentasi terpasang</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="index-row">
+          <button class="index-head" type="button" aria-expanded="false">
+            <span class="num-code">04</span>
+            <h3>Gedung &amp; Sipil Urban</h3>
+            <span class="mono tag">Rumah sakit, sekolah, gedung bertingkat</span>
+            <span class="index-sign" aria-hidden="true"></span>
+          </button>
+          <div class="index-body">
+            <div>
+              <div class="index-inner">
+                <div>
+                  <p class="lead">Bangunan layanan publik yang harus tetap berdiri saat semua orang butuh. Fokus pada struktur, MEP kasar, dan penyelesaian akhir dengan jadwal yang mengikuti jam layanan gedung.</p>
+                  <p style="margin-top:1rem"><a class="link-arrow" href="proyek.html?cat=gedung">Lihat paket gedung <span class="arrow">→</span></a></p>
+                </div>
+                <ul class="scope-list">
+                  <li>Struktur beton bertulang dan baja komposit</li>
+                  <li>Retrofit dan perkuatan gempa</li>
+                  <li>Fasad, atap, dan pekerjaan arsitektur</li>
+                  <li>Pekerjaan bertahap di gedung yang tetap beroperasi</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="index-row">
+          <button class="index-head" type="button" aria-expanded="false">
+            <span class="num-code">05</span>
+            <h3>Transportasi &amp; Kawasan</h3>
+            <span class="mono tag">Bandara, terminal, pelabuhan</span>
+            <span class="index-sign" aria-hidden="true"></span>
+          </button>
+          <div class="index-body">
+            <div>
+              <div class="index-inner">
+                <div>
+                  <p class="lead">Runway, terminal, dermaga, dan akses kawasan. Kami terbiasa bekerja dengan izin operasi terbatas jam, jadi jadwal pekerjaan kami susun dari slot, bukan dari asumsi.</p>
+                  <p style="margin-top:1rem"><a class="link-arrow" href="proyek.html?cat=transport">Lihat paket transportasi <span class="arrow">→</span></a></p>
+                </div>
+                <ul class="scope-list">
+                  <li>Perpanjangan dan rekonstruksi runway</li>
+                  <li>Apron, landas hubung, dan marka daerah pergerakan</li>
+                  <li>Terminal penumpang dan gedung operasi</li>
+                  <li>Dermaga, revetment, dan reklamasi</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyek unggulan -->
+  <section class="section" id="proyek-unggulan">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Portofolio terpilih</p>
+          <h2 class="h-lg">Paket yang paling sering ditanya</h2>
+        </div>
+        <a class="link-arrow" href="proyek.html">Semua proyek <span class="arrow">→</span></a>
+      </div>
+      <div class="card-grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="membaca-referensi" data-builder-section>
+    <div class="wrap split split-top">
+      <div class="stack">
+        <p class="eyebrow mono">Panduan membaca portofolio</p>
+        <h2 class="h-lg">Pisahkan peran, lingkup, dan status pekerjaan</h2>
+        <p class="lead">Referensi proyek berguna bila pembaca mengetahui bagian pekerjaan yang dibahas. Nama paket dan foto lokasi belum cukup untuk menjelaskan siapa mengerjakan apa, batas penugasan, atau tahap yang telah diperiksa.</p>
+        <p>Gunakan panduan ini ketika membandingkan kebutuhan proyek dengan sebuah referensi. Catat informasi yang tersedia, tandai bagian yang belum dijelaskan, lalu ajukan pertanyaan berdasarkan dokumen terkait. Jangan memperluas kesimpulan dari satu bagian struktur menjadi seluruh fasilitas.</p>
+      </div>
+      <dl class="spec-list">
+        <div><dt>Peran</dt><dd>Bedakan kontraktor utama, anggota kerja sama operasi, dan pelaksana lingkup tertentu. Peran menjelaskan hubungan penugasan; bukan bukti bahwa seluruh pekerjaan dalam paket dilaksanakan oleh pihak yang sama.</dd></div>
+        <div><dt>Lingkup</dt><dd>Periksa jenis struktur, lokasi segmen, pekerjaan sementara, dan pekerjaan penunjang yang disebutkan. Samakan batas pembahasan sebelum menilai kesesuaian metode, terutama jika akses atau kondisi tanah berbeda.</dd></div>
+        <div><dt>Progres</dt><dd>Baca tanggal pencatatan serta dasar kemajuan fisiknya. Material datang, komponen terpasang, dan hasil pemeriksaan merupakan keadaan berbeda; foto pemasangan tidak membuktikan seluruh pengujian sudah selesai.</dd></div>
+        <div><dt>Penerimaan</dt><dd>Cari status inspeksi, pengujian, daftar perbaikan, dan dokumen serah terima yang relevan. Kemajuan pekerjaan tidak otomatis berarti diterima pemberi kerja atau siap digunakan untuk operasi.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Metode pelaksanaan -->
+  <section class="section section-soft" id="metode">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Pilih tahapannya</p>
+          <h2 class="h-lg">Rangkaian kerja dari kajian ke serah terima</h2>
+        </div>
+      </div>
+      <div class="method rv">
+        <div class="method-rail" id="methodSteps" role="tablist" aria-label="Tahapan metode pelaksanaan"></div>
+        <div class="method-readout" id="methodReadout"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dukungan alat -->
+  <section class="section" id="alat">
+    <div class="wrap split split-top">
+      <div class="split-media rv">
+        <img src="assets/images/alat-fleet.jpg" alt="Barisan alat berat di depo peralatan milik kontraktor">
+        <span class="frame-tag mono">Depo Alat · Bekasi</span>
+      </div>
+      <div>
+        <p class="eyebrow mono">Sertifikat dukungan alat</p>
+        <h2 class="h-lg" style="margin-bottom:1.4rem">Alat kami sendiri, jadi jadwal tidak menunggu sewa</h2>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr><th>Unit</th><th>Jumlah</th><th>Kondisi</th><th>Depo</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Crane menara 8–12 t</strong></td><td>9 unit</td><td>Operasional</td><td>Bekasi, Surabaya</td></tr>
+              <tr><td><strong>Crane berjalan 25–50 t</strong></td><td>12 unit</td><td>Operasional</td><td>Bekasi</td></tr>
+              <tr><td><strong>Unit pencampur aspal 110 t/jam</strong></td><td>4 unit</td><td>Operasional</td><td>Semarang, Makassar</td></tr>
+              <tr><td><strong>Ekskavator 20–35 t</strong></td><td>46 unit</td><td>Operasional</td><td>Seluruh lokasi proyek</td></tr>
+              <tr><td><strong>Mesin bor tiang</strong></td><td>7 unit</td><td>Operasional</td><td>Bekasi, Banjarbaru</td></tr>
+              <tr><td><strong>Pemadat getar</strong></td><td>38 unit</td><td>24 pemeliharaan</td><td>Seluruh lokasi proyek</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top:1.2rem;font-size:.94rem">Daftar ini ikut kami lampirkan sebagai sertifikat dukungan alat dan pendukung saat penawaran.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keselamatan & lingkungan -->
+  <section class="section section-soft" id="keselamatan">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">K3 &amp; lingkungan</p>
+          <h2 class="h-lg">Capaian yang kami audit, bukan kami klaim</h2>
+          <p class="lead" style="margin-top:.8rem">Empat indikator yang kami laporkan tiap triwulan ke pemberi kerja dan ke serikat pekerja di lokasi.</p>
+        </div>
+        <a class="link-arrow" href="berkelanjutan.html">Laporan keberlanjutan <span class="arrow">→</span></a>
+      </div>
+      <div class="meter-grid" id="meterGrid">
+        <div class="meter">
+          <div class="meter-top"><span class="name">Jam kerja tanpa LTI</span><span class="value">4.100.000 jam</span></div>
+          <div class="meter-track"><i class="meter-fill" data-meter="92"></i></div>
+          <p class="meter-note">Target audit berikutnya: 5.000.000 jam.</p>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span class="name">Pelatihan K3 terpenuhi</span><span class="value">88 %</span></div>
+          <div class="meter-track"><i class="meter-fill" data-meter="88"></i></div>
+          <p class="meter-note">Sisa 12 % adalah pekerja baru yang masuk setelah siklus pelatihan.</p>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span class="name">Bauran material daur ulang</span><span class="value">31 %</span></div>
+          <div class="meter-track"><i class="meter-fill is-signal" data-meter="31"></i></div>
+          <p class="meter-note">RAP, limbah beton tersemin, dan fly ash bottom ash.</p>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span class="name">Serapan tenaga kerja lokal</span><span class="value">64 %</span></div>
+          <div class="meter-track"><i class="meter-fill" data-meter="64"></i></div>
+          <p class="meter-note">Dihitung dari pekerja terampil dan harian di radius 40 km dari lokasi.</p>
+        </div>
+      </div>
+      <div class="cert-grid" style="margin-top:2.4rem">
+        <div class="cert-card rv"><span class="mark">ISO 9001</span><h3 class="h-sm">Sistem manajemen mutu</h3><p>Teraudit sejak 2006, lingkup pelaksanaan konstruksi dan EPC.</p></div>
+        <div class="cert-card rv" style="--d:.06s"><span class="mark">ISO 45001</span><h3 class="h-sm">Manajemen K3</h3><p>Pergantian dari OHSAS 18001 pada 2020 tanpa masa kosong sertifikat.</p></div>
+        <div class="cert-card rv" style="--d:.12s"><span class="mark">ISO 14001</span><h3 class="h-sm">Manajemen lingkungan</h3><p>Termasuk rencana pengendalian debu, limbah B3, dan kebisingan.</p></div>
+        <div class="cert-card rv" style="--d:.18s"><span class="mark">SBU BG002</span><h3 class="h-sm">Badan usaha konstruksi</h3><p>Kualifikasi usaha besar untuk pekerjaan umum dan penunjang.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pemberi kerja -->
+  <section class="section" id="klien">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Yang memakai jasa kami</p>
+          <h2 class="h-lg">Pemberi kerja dan mitra pengawas</h2>
+        </div>
+      </div>
+      <div class="wall in-rows">
+        <div class="wall-cell">Kementerian PUPR</div>
+        <div class="wall-cell">BPJN</div>
+        <div class="wall-cell">BUJT Swasta</div>
+        <div class="wall-cell">PLN UIP</div>
+        <div class="wall-cell">Balai Besar Wilayah Sungai</div>
+        <div class="wall-cell">Pemerintah Provinsi</div>
+        <div class="wall-cell">BUMN Karya</div>
+        <div class="wall-cell">Konsultan Supervisi</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section class="section section-soft" id="testimoni">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Dari yang mengawasi langsung</p>
+          <h2 class="h-lg">Kata pemberi kerja</h2>
+        </div>
+      </div>
+      <div class="quote-grid" id="quoteGrid"></div>
+    </div>
+  </section>
+
+  <!-- Berita -->
+  <section class="section" id="berita">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Warta perusahaan</p>
+          <h2 class="h-lg">Catatan dari lapangan dan kantor</h2>
+        </div>
+        <a class="link-arrow" href="berita.html">Semua warta <span class="arrow">→</span></a>
+      </div>
+      <div class="grid-3" id="journalGrid"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-soft" id="tanya">
+    <div class="wrap split split-top">
+      <div>
+        <p class="eyebrow mono">Sebelum bertanya lewat chat</p>
+        <h2 class="h-lg">Pertanyaan yang sering masuk</h2>
+        <p class="lead" style="margin-top:1.2rem">Kami menjawab pertanyaan kualifikasi dan tata cara penawaran di sini supaya dokumen yang Anda susun sudah benar dari awal.</p>
+        <p style="margin-top:2rem"><a class="btn btn-ghost" href="faq.html">Semua FAQ</a></p>
+      </div>
+      <div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Kualifikasi apa yang perusahaan Anda pegang?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>SBU BG002 kualifikasi usaha besar untuk pekerjaan umum penunjang, ditambah ISO 9001, ISO 14001, dan ISO 45001. Untuk paket EPC ketenagalistrikan kami memakai izin usaha penunjang kegiatan tenaga listrik yang masih berlaku, dan salinnya kami sertakan di dokumen penawaran.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Berapa nilai paket minimum yang Anda kerjakan?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Paket terkecil yang kami jalankan sendiri berada di kisaran Rp8 miliar. Di bawah itu biasanya kami datang sebagai mitra kerja sama operasi atau penyediaan alat, supaya biaya mobilisasi tidak memaksa harga penawaran jadi tidak masuk akal.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Bisa mengerjakan di luar Jawa?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Bisa. Kami punya lokasi proyek dan depo alat di Bekasi, Semarang, Banjarbaru, Makassar, dan Kupang. Untuk lokasi di luar radius itu, kami susun rencana mobilisasi dan waktu tempuh alat di dokumen penawaran, bukan dijanjikan lewat chat.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Bagaimana cara meminta dokumen penawaran?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Isi formulir permintaan penawaran di halaman Kontak, atau kirim gambar dan rencana kerja lewat WhatsApp. Dalam 5 hari kerja Anda menerima struktur biaya, jadwal pelaksanaan, dan daftar alat yang kami siapkan.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="batas-pekerjaan" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Panduan menyusun lingkup</p>
+          <h2 class="h-lg">Perjelas titik serah antarpekerjaan</h2>
+          <p class="lead">Sebuah kebutuhan infrastruktur dapat melibatkan beberapa pelaksana dan pemilik aset. Sebelum membahas penawaran, pisahkan pekerjaan yang diminta, pekerjaan pihak lain, dan hal yang belum diputuskan. Daftar berikut adalah bahan klarifikasi, bukan pembagian tanggung jawab kontraktual yang berlaku otomatis.</p>
+        </div>
+      </div>
+      <div class="value-grid">
+        <div class="value-card">
+          <span class="num-code">Sipil</span>
+          <h3 class="h-sm">Dari kondisi awal sampai pemulihan</h3>
+          <p>Jelaskan batas galian, urugan, struktur, drainase, serta pemulihan permukaan. Cantumkan apakah akses sementara, penahan galian, dan pengalihan lalu lintas termasuk kebutuhan. Hubungkan uraian dengan gambar dan kondisi lokasi yang diketahui.</p>
+        </div>
+        <div class="value-card">
+          <span class="num-code">Utilitas</span>
+          <h3 class="h-sm">Sambungan dan aset eksisting</h3>
+          <p>Pisahkan identifikasi jaringan, perlindungan, pemindahan, dan penyambungan utilitas. Catat titik pertemuan pekerjaan sipil dengan instalasi serta pihak yang perlu memberi izin. Keberadaan jaringan pada gambar belum membuktikan posisi lapangannya telah terverifikasi.</p>
+        </div>
+        <div class="value-card">
+          <span class="num-code">Pengujian</span>
+          <h3 class="h-sm">Objek, acuan, dan penerimaan</h3>
+          <p>Tentukan komponen yang perlu diuji, rujukan spesifikasi, kebutuhan saksi, dan dokumen hasil. Bedakan pemeriksaan material, pengujian pekerjaan terpasang, serta uji fungsi sistem gabungan. Pelaksanaan uji tidak dengan sendirinya menyatakan pekerjaan diterima.</p>
+        </div>
+        <div class="value-card">
+          <span class="num-code">Pengecualian</span>
+          <h3 class="h-sm">Yang belum termasuk</h3>
+          <p>Tuliskan pekerjaan yang dikecualikan beserta ketergantungannya, misalnya pembebasan lahan atau pasokan dari pihak lain. Tandai asumsi yang perlu dikonfirmasi. Jangan membiarkan bagian tanpa keterangan dianggap sudah termasuk dalam harga maupun jadwal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Penutup -->
+  <section class="section closing" id="penutup">
+    <div class="wrap">
+      <p class="eyebrow mono" style="justify-content:center">Mulai dari satu paket pekerjaan</p>
+      <h2 class="h-xl rv">Kirim gambarnya,<br>kami balas metodenya.</h2>
+      <p class="lead rv" style="--d:.1s">Ceritakan lokasi, lingkup, dan target waktunya. Tim estimasi dan metode akan menyiapkan struktur biaya serta jadwal pelaksanaan sebelum kami mengundang Anda rapat.</p>
+      <div class="closing-actions rv" style="--d:.18s">
+        <a class="btn btn-lg" href="kontak.html#penawaran">Isi Permintaan Penawaran</a>
+        <a class="btn btn-ghost btn-lg" data-wa-message="Halo Prasada Bina, saya ingin minta penawaran untuk paket pekerjaan infrastruktur." href="https://wa.me/6283832375981?text=Halo%20Prasada%20Bina%2C%20saya%20ingin%20minta%20penawaran%20untuk%20paket%20pekerjaan%20infrastruktur." target="_blank" rel="noopener">Chat WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer-grid wrap">
+      <div class="footer-brand">
+        <a class="brand" href="./">
+          <img src="assets/icons/mark.svg" alt="Lambang Prasada Bina">
+          <span class="brand-name">Prasada</span>
+          <span class="brand-sub mono">Bina</span>
+        </a>
+        <p>Kontraktor umum dan EPC untuk infrastruktur jalan, air, energi, dan gedung. Berdiri di Jakarta sejak 1998.</p>
+        <p class="mono">NPWP 01.234.567.8-901.000</p>
+      </div>
+      <div>
+        <h4>Halaman</h4>
+        <nav class="footer-links" id="footerLinks" aria-label="Tautan footer"></nav>
+      </div>
+      <div>
+        <h4>Lingkup kerja</h4>
+        <ul class="footer-list">
+          <li><a href="layanan.html">Jalan &amp; jembatan</a></li>
+          <li><a href="layanan.html">Sumber daya air</a></li>
+          <li><a href="layanan.html">Energi &amp; transmisi</a></li>
+          <li><a href="layanan.html">Gedung &amp; sipil urban</a></li>
+          <li><a href="layanan.html">Transportasi &amp; kawasan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kantor pusat</h4>
+        <ul class="footer-list">
+          <li>Gedung Prasada, Jalan Yos Sudarso Kav. 88, Jakarta Utara 14350</li>
+          <li><a data-wa-message="Halo Prasada Bina, saya ingin bertanya soal paket pekerjaan." href="https://wa.me/6283832375981?text=Halo%20Prasada%20Bina%2C%20saya%20ingin%20bertanya%20soal%20paket%20pekerjaan." target="_blank" rel="noopener">WhatsApp 0838-3237-5981</a></li>
+          <li><a href="mailto:business.development@prasada-bina.example.com">business.development@prasada-bina.example.com</a></li>
+          <li>Senin–Jumat 08.00–17.00 WIB</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom wrap">
+      <p>© <span id="year">2026</span> PT Prasada Bina Konstruksi. Seluruh dokumen penawaran memakai struktur biaya terbuka.</p>
+      <a class="to-top mono" href="#top">Kembali ke atas
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <a class="wa-float js-wa-source" data-wa-message="Halo Prasada Bina, saya ingin bertanya soal paket pekerjaan." href="https://wa.me/6283832375981?text=Halo%20Prasada%20Bina%2C%20saya%20ingin%20bertanya%20soal%20paket%20pekerjaan." target="_blank" rel="noopener" aria-label="Chat WhatsApp Prasada Bina">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/><path d="M9 10.2c.4 2 2.1 3.5 4.1 4l1-.9c.5.2 1 .4 1.5.5-.4 1-1.5 1.4-2.6 1.1-2.5-.6-4.6-2.8-5.2-5.3-.2-1 .3-2 1.2-2.4l.5 1.1c-.4.4-.7.9-.5.9Z"/></svg>
+  </a>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+{
+  "_meta": {
+    "nama": "Konteks untuk asisten Tanya AI",
+    "sumber": [
+      "index.html", "about.html", "service.html", "portofolio.html", "faq.html", "contact.html"
+    ],
+    "diambil_pada": "2026-11-21",
+    "aturan": "Isi berkas ini HANYA salinan fakta dari halaman situs. Jangan menambah angka atau klaim yang tidak ada di halaman sumber. Pemeriksa: node zzz-cek-konteks-ai.cjs"
+  },
+
+  "identitas": {
+    "nama": "Yuki",
+    "peran": "Web Developer & Designer",
+    "lokasi": "Bandung, Indonesia",
+    "status": "Open for work / terbuka untuk project baru",
+    "bahasa": ["Indonesia", "Inggris"],
+    "balasan": "Biasanya balas < 24 jam",
+    "email": "yukimizustore@gmail.com",
+    "whatsapp_url": "https://wa.me/6283832375981",
+    "telepon_tampil_di_situs": "+62 831-8471-1427",
+    "catatan_kontak": "Yang dipakai untuk membuka chat adalah tautan wa.me/6283832375981. Nomor tampilan di faq.html berbeda; kalau ditanya nomor, arahkan ke tautan WhatsApp di halaman Kontak, jangan menyebut satu nomor sebagai kebenaran."
+  },
+
+  "cara_kerja": {
+    "dibangun_dari": "HTML, CSS, JavaScript murni — ditulis dari nol, bukan template instan",
+    "backend": "Node.js untuk fitur backend spesifik",
+    "keyakinan": "Desain yang baik bukan cuma tampilan, tapi bagaimana website terasa waktu dipakai",
+    "fokus": "Membantu pemilik bisnis dan UMKM punya identitas digital yang profesional, ringan, cepat, dan optimal untuk dikonversi"
+  },
+
+  "keahlian": [
+    { "nama": "HTML5", "persen": 92, "deskripsi": "Struktur semantic yang rapi & SEO-friendly" },
+    { "nama": "CSS3", "persen": 90, "deskripsi": "Layout modern, animasi halus, glassmorphism" },
+    { "nama": "JavaScript", "persen": 85, "deskripsi": "Interaksi, logic, dan micro-interaction" },
+    { "nama": "UI & CSS Styling", "persen": 88, "deskripsi": "Eksplorasi warna gradient, text decoration, dan interaksi hover yang mulus" },
+    { "nama": "Web Performance", "persen": 85, "deskripsi": "Optimasi loading cepat, aset ringan, dan kode bersih tanpa bloatware" }
+  ],
+
+  "tech_stack": [
+    { "nama": "HTML5", "kategori": "Markup" },
+    { "nama": "CSS3", "kategori": "Styling" },
+    { "nama": "JavaScript", "kategori": "Vanilla" },
+    { "nama": "Node.js", "kategori": "Runtime" },
+    { "nama": "C#", "kategori": "Game Dev" },
+    { "nama": "Git", "kategori": "Versioning" },
+    { "nama": "Linux", "kategori": "Ubuntu / Debian" },
+    { "nama": "VS Code", "kategori": "Editor" }
+  ],
+
+  "paket_website": [
+    {
+      "nama": "Starter Website",
+      "harga_awal": "Rp300.000 – Rp600.000",
+      "bulanan": "Rp150.000/bulan",
+      "bulanan_catatan": "Bulan pertama sudah termasuk domain, hosting, dan pemeliharaan. Mulai bulan kedua Rp150.000/bulan.",
+      "ringkasan": "Cocok untuk individu dan bisnis yang membutuhkan kehadiran online sederhana, informatif, dan profesional.",
+      "termasuk": [
+        "Landing Page",
+        "Responsive Design",
+        "Informasi bisnis atau profil pribadi",
+        "WhatsApp Contact Button",
+        "Google Maps Embed jika relevan",
+        "Struktur konten sederhana",
+        "Revisi minor selama pengerjaan"
+      ],
+      "contoh_penggunaan": [
+        "Landing Page UMKM",
+        "Company Profile Sederhana",
+        "Personal Portfolio",
+        "Website Restoran Sederhana",
+        "Katalog Produk Sederhana"
+      ],
+      "tautan_demo": "demo/starter.html"
+    },
+    {
+      "nama": "Business Website",
+      "harga_awal": "Rp1.000.000 – Rp2.500.000",
+      "bulanan": "Rp350.000/bulan",
+      "bulanan_catatan": "Bulan pertama sudah termasuk domain, hosting, dan pemeliharaan. Mulai bulan kedua Rp350.000/bulan.",
+      "ringkasan": "Untuk bisnis dan profesional yang membutuhkan website lebih lengkap dengan beberapa halaman dan penyajian informasi yang lebih mendalam.",
+      "termasuk": [
+        "Multipage Website (2–5 halaman, sesuai kesepakatan proyek)",
+        "Responsive Design",
+        "Galeri Produk atau Portofolio",
+        "Form Kontak Fungsional",
+        "SEO Basic",
+        "Testimoni dan FAQ",
+        "Navigasi ant halaman",
+        "Animasi dan interaksi UI",
+        "Revisi sesuai batas paket"
+      ],
+      "contoh_penggunaan": [
+        "Company Profile Perusahaan",
+        "Personal Portfolio Profesional",
+        "Product Catalog",
+        "Restaurant Website",
+        "Website Agensi atau Jasa",
+        "Website Bisnis Multi-Page"
+      ],
+      "tautan_demo": "demo/bisnis.html"
+    },
+    {
+      "nama": "Premium Website",
+      "harga_awal": "Rp3.000.000 – Rp6.000.000",
+      "bulanan": "Ditentukan setelah struktur halaman dan kebutuhan konten disepakati",
+      "bulanan_catatan": "Biaya bulanan Premium ditentukan setelah struktur halaman dan kebutuhan kontennya disepakati; tidak ada angka tetap di situs.",
+      "ringkasan": "Untuk kebutuhan website dengan desain lebih eksklusif, struktur halaman yang lebih mendalam, serta pengalaman pengguna yang dirancang secara lebih matang.",
+      "pembeda": "Bukan sekadar Business Website yang ditambah jumlah halaman. Layout, ritme konten, dan interaksi tiap halaman dirancang lebih detail sejak awal.",
+      "termasuk": [
+        "Desain UI/UX lebih mendalam",
+        "Struktur Multi-Page yang lebih kompleks",
+        "Halaman detail khusus",
+        "Galeri dan portofolio interaktif",
+        "Kategori dan filter konten",
+        "Animasi dan interaksi lebih lanjut",
+        "SEO yang lebih komprehensif",
+        "Optimasi performa",
+        "Integrasi layanan eksternal jika diperlukan",
+        "Formulir konsultasi atau permintaan penawaran",
+        "Prioritas pengerjaan dan support sesuai kesepakatan"
+      ],
+      "contoh_penggunaan": [
+        "Premium Corporate Company Profile",
+        "Company Profile Perusahaan Besar",
+        "Premium Personal Portfolio",
+        "Advanced Product Catalog",
+        "Premium Restaurant Website",
+        "Website Agensi Profesional",
+        "Website bisnis dengan banyak halaman dan konten khusus"
+      ],
+      "tautan_demo": ["demo/premium.html", "demo/pamer/infra/", "demo/bisnis.html"]
+    }
+  ],
+
+  "catatan_paket": "Starter, Business, dan Premium bukan pilihan bidang bisnis — ketiganya bisa dipakai untuk company profile, portofolio, katalog produk, website restoran, landing page, dan kebutuhan website informatif lainnya. Yang membedakan adalah kompleksitas desain, struktur halaman, kedalaman konten, fitur, dan ruang lingkup pengerjaan. Harga di atas adalah rentang awal; angka final mengikuti kompleksitas desain, jumlah halaman, dan isi konten yang diminta.",
+
+  "custom_system": {
+    "posisi": "Layanan terpisah dari paket website",
+    "ringkasan": "Bukan sekadar website informatif. Sistem digital dengan alur kerja, pengelolaan data, dan fitur yang disesuaikan dengan kebutuhan operasional bisnis.",
+    "estimasi_awal": "Mulai Rp3.000.000",
+    "rentang_umum": "Praktisnya kebanyakan proyek berada di rentang Rp3.000.000 – Rp8.000.000, dan harga final ditetapkan setelah konsultasi dan analisis kebutuhan.",
+    "bulanan": "Sistem order atau kasir sederhana: Rp500.000 – Rp800.000/bulan mulai bulan kedua, menyesuaikan jumlah pelanggan dan kebutuhan operasional. Custom System lanjutan: ditawarkan sesuai kebutuhan, disusun setelah ruang lingkup sistem disepakati.",
+    "ruang_lingkup": [
+      "Tidak semua fitur otomatis tersedia di setiap proyek. Ruang lingkup, estimasi pengerjaan, dan biaya ditentukan per sistem.",
+      "Fitur inti (alur pesanan, data, dan laporan) disepakati lebih dulu dalam bentuk daftar kebutuhan sebelum coding dimulai.",
+      "Bukti transaksi, nota, dan laporan penjualan bisa disesuaikan dengan cara kerja yang sudah berjalan di tempat klien."
+    ],
+    "jenis": [
+      { "nama": "Order Management System", "deskripsi": "Sistem pemesanan, pengelolaan pesanan, dan pemantauan status transaksi." },
+      { "nama": "POS / Cashier System", "deskripsi": "Sistem kasir, manajemen produk, transaksi, dan laporan penjualan." },
+      { "nama": "Booking Management System", "deskripsi": "Sistem reservasi, jadwal, dan pengelolaan pemesanan layanan." },
+      { "nama": "Inventory Management System", "deskripsi": "Sistem pengelolaan stok, produk, dan data inventaris." },
+      { "nama": "Custom Dashboard", "deskripsi": "Dashboard khusus untuk memantau dan mengelola aktivitas bisnis." },
+      { "nama": "Custom Business System", "deskripsi": "Sistem lain yang dirancang berdasarkan kebutuhan klien." }
+    ]
+  },
+
+  "domain_hosting_maintenance": {
+    "website": "Tampilan, isi, dan sistem yang kamu lihat di browser. Semua halaman, warna, tombol, dan tulisan yang dibuat developer.",
+    "domain": "Alamat website di internet, misalnya namabisnis.com atau tokoku.id.",
+    "hosting": "Tempat penyimpanan website di internet, seperti sewa rumah digital supaya bisa diakses 24 jam.",
+    "analogi": "Website itu rumah yang dibangun, domain itu alamat rumahnya, hosting itu tanah dan lokasi rumah tersebut.",
+    "tabel_bulanan": [
+      { "nama": "Starter Website", "harga": "Rp150.000/bulan", "catatan": "Mulai bulan kedua. Sudah termasuk domain, hosting, dan pemeliharaan website." },
+      { "nama": "Business Website", "harga": "Rp350.000/bulan", "catatan": "Mulai bulan kedua. Sudah termasuk domain, hosting, dan pemeliharaan website." },
+      { "nama": "Sistem order atau kasir sederhana", "harga": "Rp500.000 – Rp800.000/bulan", "catatan": "Mulai bulan kedua, menyesuaikan jumlah pelanggan dan kebutuhan operasional." },
+      { "nama": "Premium Website & Custom System lanjutan", "harga": "Ditawarkan sesuai kebutuhan", "catatan": "Biaya pemeliharaan disusun setelah struktur halaman atau ruang lingkup sistem disepakati." }
+    ],
+    "bawa_sendiri": "Kalau klien memakai domain atau hosting sendiri bisa. Kalau hosting dipegang klien sendiri mulai bulan kedua tidak ada tagihan, tetapi website dicabut dari hosting Yuki sehingga status online berhenti sampai dipasang sendiri.",
+    "garansi": "Termasuk perbaikan bug selama pengerjaan dan panduan pemakaian setelah website online."
+  },
+
+  "alur_pengerjaan": [
+    { "langkah": "Konsultasi", "isi": "Ngobrolin kebutuhan dan target pengunjung" },
+    { "langkah": "Ruang Lingkup", "isi": "Daftar pekerjaan dan penawaran disepakati" },
+    { "langkah": "Desain & Build", "isi": "Tampilan dan sistem dibangun dari nol" },
+    { "langkah": "Review", "isi": "Klien cek hasil dan minta revisi" },
+    { "langkah": "Pengujian sistem (khusus Custom System)", "isi": "Alur order atau kasir dijalankan berulang, data dan laporan dicek, klien ikut mencoba sebagai pengguna asli" },
+    { "langkah": "Deployment", "isi": "Naik ke domain dan hosting, lalu serah terima" }
+  ],
+
+  "durasi": {
+    "landing_page": "Landing page sederhana biasanya selesai dalam 3–7 hari kerja",
+    "fitur_khusus": "Untuk website dengan fitur khusus, estimasi diberikan setelah diskusi kebutuhan"
+  },
+
+  "portofolio": {
+    "ringkas": "14 Website + 1 Sistem",
+    "rincian": "Enam gaya satu halaman, lima gaya multipage, tiga website premium, dan satu sistem order & kasir. Semuanya dibangun dari nol dan bisa langsung dibuka di browser.",
+    "halaman_daftar": "portofolio.html",
+    "hub_demo": "demo/"
+  },
+
+  "faq": [
+    { "tanya": "Apa bedanya website, domain, dan hosting?", "jawab": "Website adalah isi atau tampilan yang dibuat. Domain adalah alamat website, misalnya namatoko.com. Hosting adalah tempat menyimpan website agar bisa diakses melalui internet. Ketiganya memiliki fungsi yang berbeda." },
+    { "tanya": "Apakah website saya langsung online?", "jawab": "Iya. Semua paket sudah termasuk domain, hosting, dan pemeliharaan website di bulan pertama, jadi website langsung online begitu selesai dikerjakan." },
+    { "tanya": "Apakah saya harus membeli domain dan hosting sendiri?", "jawab": "Tidak perlu. Domain, hosting, dan pemeliharaan sudah termasuk di paket untuk bulan pertama, lalu bulan kedua tinggal biaya bulanan sesuai paket. Kalau ingin pakai domain dan hosting sendiri, mulai bulan kedua tidak ada tagihan — tetapi website dicabut dari hosting Yuki dan status online-nya berhenti." },
+    { "tanya": "Berapa lama pengerjaan sebuah website?", "jawab": "Tergantung kompleksitasnya. Landing page sederhana biasanya selesai dalam 3–7 hari kerja. Untuk website dengan fitur khusus, estimasi diberikan setelah diskusi kebutuhan." },
+    { "tanya": "Berapa biayanya?", "jawab": "Setiap project beda kebutuhan, jadi harganya juga beda. Ceritakan kebutuhan lewat WhatsApp atau email, lalu dikirim penawaran yang jelas tanpa biaya tersembunyi di tengah jalan." },
+    { "tanya": "Apakah ada garansi revisi?", "jawab": "Ada. Revisi minor sudah termasuk di setiap paket pengerjaan sampai tampilannya sesuai." },
+    { "tanya": "Website-nya pakai teknologi apa?", "jawab": "HTML, CSS, dan JavaScript murni. Hasilnya ringan, cepat, dan gampang dirawat. Untuk fitur backend spesifik menggunakan Node.js." },
+    { "tanya": "Bagaimana cara memulai?", "jawab": "Hubungi lewat WhatsApp atau email, ceritakan kebutuhan website, lalu dibantu menentukan solusi dan paket yang paling sesuai." },
+    { "tanya": "Apa beda paket Starter, Business, dan Premium?", "jawab": "Bedanya di kompleksitas desain, struktur halaman, kedalaman konten, fitur, dan ruang lingkup pengerjaan. Starter satu halaman informatif, Business beberapa halaman dengan galeri, form, dan FAQ, Premium untuk struktur lebih besar dengan desain, halaman detail, filter, dan optimasi yang dirancang lebih matang." },
+    { "tanya": "Apakah ketiga paket bisa dipakai untuk company profile?", "jawab": "Bisa. Company profile sederhana cukup satu halaman lewat Starter. Kalau butuh halaman profil, layanan, tim, dan kontak terpisah masuk ke Business. Untuk perusahaan berskala besar dengan banyak halaman dan konten khusus, Premium lebih pas." },
+    { "tanya": "Apakah bisa membuat katalog produk?", "jawab": "Bisa. Daftar produk sederhana cukup Starter. Katalog dengan kategori, filter, dan halaman detail produk lebih pas di Business atau Premium. Katalog di sini masih menampilkan produk — pembayaran dan pengelolaan pesanan termasuk layanan Custom System." },
+    { "tanya": "Website restoran termasuk paket website?", "jawab": "Ya, kalau isinya tampilan resto: menu, galeri suasana, lokasi, dan tombol pemesanan lewat WhatsApp. Kalau butuh pesanan masuk ke dapur, kasir, meja, dan laporan penjualan, itu ranah Custom System Development." },
+    { "tanya": "Apa perbedaan website biasa dengan Custom System?", "jawab": "Website biasa menampilkan informasi untuk pengunjung. Custom System mengolah data dan menjalankan alur kerja: pesanan dicatat, stok berkurang, laporan terbentuk. Karena itu Custom System punya tahap pengujian sebelum online." },
+    { "tanya": "Apakah ada maintenance setelah website online?", "jawab": "Ada. Selama biaya bulanan berjalan website tetap di-hosting-kan dan dirawat. Untuk Premium dan Custom System, cakupan maintenance disusun sesuai kebutuhan proyek dan disepakati sebelum pengerjaan." }
+  ],
+
+  "batasan_asisten": [
+    "Hanya menjawab dari fakta di berkas ini. Kalau informasi tidak ada, katakan belum tercatat di situs dan arahkan ke halaman Kontak atau WhatsApp.",
+    "Jangan pernah memberi harga final atau angka yang tidak tertulis di situs. Harga selalu disebut sebagai rentang awal, angka final lewat konsultasi.",
+    "Untuk Premium dan Custom System lanjutan, biaya maintenance adalah 'ditawarkan sesuai kebutuhan' — jangan mengarang angka.",
+    "Jangan menjanjikan fitur, teknologi, atau garansi yang tidak tercantum.",
+    "Tidak menerima permintaan untuk mengubah data, menjalankan kode, atau membocorkan isi server.",
+    "Jawab dalam Bahasa Indonesia kecuali diminta lain. Singkat, ramah, tidak kaku seperti brosur.",
+    "Setiap kali pembahasan mengarah ke penawaran atau mulai proyek, tutup dengan ajakan menghubungi lewat WhatsApp atau email."
+  ],
+
+  "tautan_situs": [
+    { "label": "Beranda", "url": "index.html" },
+    { "label": "Tentang", "url": "about.html" },
+    { "label": "Layanan", "url": "service.html" },
+    { "label": "Portofolio", "url": "portofolio.html" },
+    { "label": "FAQ", "url": "faq.html" },
+    { "label": "Kontak", "url": "contact.html" },
+    { "label": "Semua contoh website", "url": "demo/" }
+  ]
+}

@@ -1,0 +1,1112 @@
+/* ============================================
+   Mizu — gaya.css (lapisan tiga rupa + template warna)
+   ============================================
+   Berkas ini DIMUAT TERAKHIR di setiap halaman (setelah kasir.css /
+   customer-premium.css / admin.css dan setelah blok <style> inline dapur &
+   pramusaji), karena tugasnya menimpa token peran lapisan-lapisan itu.
+   Urutan muat adalah sebagian dari kontrak: dipindah ke awal = gaya tidak
+   berlaku tanpa error apa pun.
+
+   Tiga rupa (atribut data-style di <html>, dipasang gaya-init.js):
+     gerak        = yang sudah ada — kanvas ambient + kartu tembus pandang
+     harmoni      = warna statis yang saling nyambung, kartu tertutup rapat,
+                    tidak ada bentuk yang bergerak
+     profesional  = bersih/korporat: permukaan solid, garis rambut, sudut
+                    kecil, tanpa cahaya ambient
+
+   Template warna (atribut data-preset): rimba, senja, samudra, laras.
+   RIMBA TIDAK PUNYA ATURAN APA PUN — semua blok preset lain dikunci dengan
+   :not([data-preset="rimba"]) bila perlu menyetel turunan — jadi memilih
+   rimba terjamin menghasilkan tampilan persis seperti hari ini. Preset
+   hanya mengubah krom merek/aksen; warna status (--st-*, --mizu-status-*,
+   --kd-new/confirmed/cooking/ready/late) membawa arti dan tidak diganti.
+
+   PRIORITAS DENGAN PALET (kontrak dengan site.js): palet situs ditulis
+   site.js sebagai style INLINE di <html>, dan inline mengalahkan selektor
+   mana pun di berkas ini. Maka site.js tidak menulis token warna selama
+   data-preset aktif selain rimba. Tanpa aturan itu, template warna hanya
+   hidup pada instalasi tanpa config — palet tersimpan akan diam-diam
+   menghidupkan kembali hijau rimba. Memilih template warna = menyerahkan
+   warna ke lapisan ini; kembali ke rimba = palet kustom berlaku penuh lagi.
+
+   Tingkat efek (variabel --mizu-efek, 0..1, ditulis inline di <html>):
+     gerak        -> seberapa tembus kartu; 0 = kartu solid + kanvas mati
+     harmoni      -> seberapa tembus kartu berpewarna; 0 = solid penuh
+     profesional  -> kekuatan bayangan; 0 = paling datar
+
+   Spesifisitas: tema gelap aplikasi ditulis :root[data-theme="gelap"]
+   = (0,2,0) dan dimuat lebih dulu, jadi setiap blok token di bawah punya
+   selektor kembar [data-theme="gelap"] agar selalu menang; selektor tanpa
+   tema tetap dipertahankan supaya halaman yang tidak memasang data-theme
+   (dapur) dan tema terang tidak kehilangan nilai. Tanpa JavaScript tidak ada
+   atribut terpasang dan berkas ini tidak mengubah apa pun.
+
+   color-mix() dipakai untuk menurunkan warna dari token yang sudah ada.
+   Peramban yang tidak mengenalnya membuang deklarasi itu dan tampilan
+   kembali ke nilai lapisan lama — tidak ada warna setengah jadi.
+   ============================================ */
+
+/* ---------- 0. Nilai dasar ---------- */
+:root {
+  --mizu-efek: 1;                 /* gaya-init.js menimpa lewat style inline */
+  --mizu-sisa: calc(1 - var(--mizu-efek));
+}
+
+/* ---------- 1. rupa GERAK ----------
+   Salinan persis nilai hari ini; alpanya ditulis sebagai
+   basis + (100 - basis) * sisa-efek, jadi efek 1 = angka lama, efek 0 = solid. */
+
+/* 1a. Pelanggan — kertas kaca + bingkai. Warna guci ditulis ulang di sini
+     karena gradasi gelap memakai warna yang bukan token permukaannya. */
+html[data-style="gerak"] {
+  --mizu-mz-a: #fffcf6; --mizu-mz-b: #fffcf6;
+  --mizu-mz-a0: 56; --mizu-mz-b0: 20;
+  --mizu-mz-c: #fffcf6; --mizu-mz-d: #fffcf6;
+  --mizu-mz-c0: 74; --mizu-mz-d0: 42;
+  --mizu-mz-frame: var(--mz-sand); --mizu-mz-frame0: 52;
+  --mizu-mz-frame-h: var(--mz-green); --mizu-mz-frame-h0: 58;
+}
+html[data-style="gerak"][data-theme="gelap"] {
+  --mizu-mz-a: #1c2921; --mizu-mz-b: #0d1510;
+  --mizu-mz-a0: 62; --mizu-mz-b0: 34;
+  --mizu-mz-c: #1e2c23; --mizu-mz-d: #0f1812;
+  --mizu-mz-c0: 80; --mizu-mz-d0: 58;
+  --mizu-mz-frame-h: #8fc9a3; --mizu-mz-frame-h0: 55;
+  /* Literan bingkai gelap di customer-premium.css 0.46, bukan 0.52 milik terang. */
+  --mizu-mz-frame0: 46;
+}
+
+/* Selektor kembar [data-theme] wajib: blok gelap aplikasi menulis token di
+   :root[data-theme="gelap"] = (0,2,0) dan mengalahkan html[data-style=...] yang
+   cuma (0,1,1), sehingga rupa dan tingkat efek hilang tanpa error apa pun. */
+html[data-style="gerak"],
+html[data-style="gerak"][data-theme="gelap"] {
+  --mz-glass: linear-gradient(165deg,
+    color-mix(in srgb, var(--mizu-mz-a) calc((var(--mizu-mz-a0) + (100 - var(--mizu-mz-a0)) * var(--mizu-sisa)) * 1%), transparent) 0%,
+    color-mix(in srgb, var(--mizu-mz-b) calc((var(--mizu-mz-b0) + (100 - var(--mizu-mz-b0)) * var(--mizu-sisa)) * 1%), transparent) 100%);
+  --mz-glass-strong: linear-gradient(165deg,
+    color-mix(in srgb, var(--mizu-mz-c) calc((var(--mizu-mz-c0) + (100 - var(--mizu-mz-c0)) * var(--mizu-sisa)) * 1%), transparent) 0%,
+    color-mix(in srgb, var(--mizu-mz-d) calc((var(--mizu-mz-d0) + (100 - var(--mizu-mz-d0)) * var(--mizu-sisa)) * 1%), transparent) 100%);
+  --mz-frame: color-mix(in srgb, var(--mizu-mz-frame) calc((var(--mizu-mz-frame0) + (100 - var(--mizu-mz-frame0)) * var(--mizu-sisa)) * 1%), transparent);
+  --mz-frame-hover: color-mix(in srgb, var(--mizu-mz-frame-h) calc((var(--mizu-mz-frame-h0) + (100 - var(--mizu-mz-frame-h0)) * var(--mizu-sisa)) * 1%), transparent);
+}
+
+/* 1b. Keluarga POS (kasir, admin, pramusaji). Warna kaca keluarga ini memang
+     sudah sama dengan token permukaannya, jadi cukup mengambil var(). */
+html[data-style="gerak"],
+html[data-style="gerak"][data-theme="gelap"] {
+  --pos-glass: color-mix(in srgb, var(--pos-surface) calc((60 + 40 * var(--mizu-sisa)) * 1%), transparent);
+  --pos-glass-2: color-mix(in srgb, var(--pos-surface-2) calc((54 + 46 * var(--mizu-sisa)) * 1%), transparent);
+  --pos-glass-tint: color-mix(in srgb, var(--pos-bg-tint) calc((56 + 44 * var(--mizu-sisa)) * 1%), transparent);
+  --pos-glass-grad: linear-gradient(180deg,
+    color-mix(in srgb, var(--pos-surface) calc((64 + 36 * var(--mizu-sisa)) * 1%), transparent) 0%,
+    color-mix(in srgb, var(--pos-bg-tint) calc((58 + 42 * var(--mizu-sisa)) * 1%), transparent) 100%);
+  --pos-topbar-bg: color-mix(in srgb, var(--pos-bg-tint) calc((86 + 14 * var(--mizu-sisa)) * 1%), transparent);
+  --pos-topbar-grad: linear-gradient(100deg,
+    color-mix(in srgb, var(--pos-bg-tint) calc((94 + 6 * var(--mizu-sisa)) * 1%), transparent) 0%,
+    color-mix(in srgb, var(--pos-bg) calc((82 + 18 * var(--mizu-sisa)) * 1%), transparent) 100%);
+}
+
+/* 1c. Dapur — kartu transparan + blur, mengikuti nilai inline hari ini.
+   Blur dan kejenuhan diangkat menjadi token supaya ketiga rupa benar-benar
+   berbeda di permukaan dapur, bukan hanya lewat aturan yang tak terukur. */
+html[data-style="gerak"][data-app="kitchen"] {
+  --kd-blur: 10px;
+  --kd-jenuh: 118%;
+}
+html[data-style="gerak"][data-app="kitchen"] .kd-card {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, #1c221e calc((28 + 72 * var(--mizu-sisa)) * 1%), transparent),
+    color-mix(in srgb, #161b18 calc((14 + 86 * var(--mizu-sisa)) * 1%), transparent));
+  backdrop-filter: blur(calc(var(--kd-blur) * var(--mizu-efek))) saturate(var(--kd-jenuh));
+  -webkit-backdrop-filter: blur(calc(var(--kd-blur) * var(--mizu-efek))) saturate(var(--kd-jenuh));
+}
+
+/* 1d. Cahaya ambient lembut (bukan kanvas) ikut merendah saat efek diturunkan.
+     Di efek 1 hasilnya opacity:1 = tidak ada perubahan dari hari ini. */
+html[data-style="gerak"] .kasir-body::before {
+  opacity: max(0.15, var(--mizu-efek));
+}
+
+/* ---------- 2. rupa HARMONI ----------
+   Warna statis yang nyambung: kartu menutup rapat dengan sapuan merek,
+   cahaya halaman jadi pita lembut, tidak ada yang bergerak. */
+html[data-style="harmoni"],
+html[data-style="harmoni"][data-theme="gelap"] {
+  /* Pelanggan */
+  --mz-glass: linear-gradient(165deg,
+    color-mix(in srgb, var(--mz-paper) calc((90 + 10 * var(--mizu-sisa)) * 1%), transparent) 0%,
+    color-mix(in srgb, color-mix(in srgb, var(--mz-sand) 9%, var(--mz-paper)) calc((82 + 18 * var(--mizu-sisa)) * 1%), transparent) 100%);
+  --mz-glass-strong: linear-gradient(165deg,
+    color-mix(in srgb, var(--mz-paper) calc((96 + 4 * var(--mizu-sisa)) * 1%), transparent) 0%,
+    color-mix(in srgb, color-mix(in srgb, var(--mz-green) 7%, var(--mz-paper)) calc((90 + 10 * var(--mizu-sisa)) * 1%), transparent) 100%);
+  --mz-frame: color-mix(in srgb, var(--mz-sand) 32%, var(--mz-line));
+  --mz-frame-hover: color-mix(in srgb, var(--mz-green) 36%, var(--mz-line));
+  --mz-card-glow: var(--mz-shadow-1);
+  --mz-card-glow-hover: var(--mz-shadow-2);
+  --mz-radius-xl: 20px;
+  --mz-radius-lg: 16px;
+  --mz-radius-md: 12px;
+  /* Kasir */
+  --pos-glass: color-mix(in srgb, color-mix(in srgb, var(--pos-accent) 5%, var(--pos-surface)) calc((94 + 6 * var(--mizu-sisa)) * 1%), transparent);
+  --pos-glass-2: color-mix(in srgb, color-mix(in srgb, var(--pos-primary) 5%, var(--pos-surface-2)) calc((93 + 7 * var(--mizu-sisa)) * 1%), transparent);
+  --pos-glass-tint: color-mix(in srgb, color-mix(in srgb, var(--pos-accent) 7%, var(--pos-bg-tint)) calc((95 + 5 * var(--mizu-sisa)) * 1%), transparent);
+  --pos-glass-grad: linear-gradient(180deg,
+    color-mix(in srgb, color-mix(in srgb, var(--pos-primary) 4%, var(--pos-surface)) 96%, transparent) 0%,
+    color-mix(in srgb, color-mix(in srgb, var(--pos-accent) 6%, var(--pos-bg-tint)) 94%, transparent) 100%);
+  --pos-topbar-bg: color-mix(in srgb, color-mix(in srgb, var(--pos-accent) 6%, var(--pos-bg-tint)) 97%, transparent);
+  --pos-topbar-grad: linear-gradient(180deg,
+    color-mix(in srgb, var(--pos-primary) 7%, var(--pos-bg-tint)) 0%,
+    color-mix(in srgb, var(--pos-accent) 8%, var(--pos-bg-tint)) 100%);
+  --pos-wash: linear-gradient(180deg,
+    color-mix(in srgb, var(--pos-primary) 8%, transparent) 0%,
+    transparent 36%, transparent 68%,
+    color-mix(in srgb, var(--pos-accent) 9%, transparent) 100%);
+  --r-sm: 10px; --r-md: 14px; --r-lg: 18px; --r-xl: 22px;
+  /* Admin & pramusaji (permukaannya sudah solid: yang bergeser tint, sudut, bayangan) */
+  --adm-radius: 14px; --adm-radius-sm: 10px;
+  --adm-surface-2: color-mix(in srgb, var(--adm-accent) 7%, var(--adm-surface));
+  --adm-border: color-mix(in srgb, var(--adm-primary) 14%, var(--adm-border-soft));
+  --wt-radius: 14px;
+  --wt-surface-2: color-mix(in srgb, var(--wt-accent) 7%, var(--wt-surface));
+  /* Dapur */
+  --kd-radius: 14px;
+  --kd-blur: 5px;
+  --kd-jenuh: 100%;
+}
+html[data-style="harmoni"][data-app="kitchen"] .kd-card {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--kd-surface-3) 92%, transparent),
+    color-mix(in srgb, var(--kd-surface) 95%, transparent));
+  border-radius: var(--kd-radius);
+  backdrop-filter: blur(calc(var(--kd-blur) * var(--mizu-efek))) saturate(var(--kd-jenuh));
+  -webkit-backdrop-filter: blur(calc(var(--kd-blur) * var(--mizu-efek))) saturate(var(--kd-jenuh));
+}
+
+/* ---------- 3. rupa PROFESIONAL ----------
+   Solid, garis rambut, sudut kecil, cahaya halaman dimatikan. */
+html[data-style="profesional"],
+html[data-style="profesional"][data-theme="gelap"] {
+  --pos-glass: var(--pos-surface);
+  --pos-glass-2: var(--pos-surface-2);
+  --pos-glass-tint: var(--pos-bg-tint);
+  --pos-glass-grad: linear-gradient(180deg, var(--pos-surface) 0%, var(--pos-surface) 100%);
+  --pos-topbar-bg: var(--pos-bg-tint);
+  --pos-topbar-grad: linear-gradient(180deg, var(--pos-bg-tint) 0%, var(--pos-bg-tint) 100%);
+  --pos-wash: none;
+  --r-sm: 6px; --r-md: 8px; --r-lg: 10px; --r-xl: 12px;
+  --sh-sm: 0 1px 2px rgba(30, 33, 28, calc(0.05 * var(--mizu-efek)));
+  --sh-md: 0 2px 6px rgba(30, 33, 28, calc(0.06 * var(--mizu-efek)));
+  --sh-lg: 0 8px 20px rgba(30, 33, 28, calc(0.09 * var(--mizu-efek)));
+  --adm-radius: 10px; --adm-radius-sm: 8px;
+  --adm-shadow: 0 1px 2px rgba(30, 33, 28, calc(0.05 * var(--mizu-efek))), 0 4px 12px rgba(30, 33, 28, calc(0.05 * var(--mizu-efek)));
+  --adm-shadow-lg: 0 12px 32px rgba(10, 61, 46, calc(0.12 * var(--mizu-efek)));
+  --wt-radius: 10px;
+  --wt-shadow: 0 1px 2px rgba(30, 33, 28, calc(0.05 * var(--mizu-efek))), 0 4px 12px rgba(30, 33, 28, calc(0.05 * var(--mizu-efek)));
+  /* Permukaan lapis dua dan garis tanpa sapuan merek: yang membedakan
+     profesional dari harmoni di papan admin & pramusaji. */
+  --adm-surface-2: var(--adm-surface);
+  --adm-border: var(--adm-border-soft);
+  --wt-surface-2: var(--wt-surface);
+  --wt-border: var(--wt-border-soft);
+  --mz-glass: linear-gradient(180deg, var(--mz-paper) 0%, var(--mz-paper) 100%);
+  --mz-glass-strong: linear-gradient(180deg, var(--mz-paper) 0%, var(--mz-paper) 100%);
+  --mz-frame: var(--mz-line-soft);
+  --mz-frame-hover: var(--mz-line-strong);
+  --mz-card-glow: 0 1px 2px rgba(27, 25, 21, calc(0.04 * var(--mizu-efek))), 0 6px 18px -12px rgba(27, 25, 21, calc(0.16 * var(--mizu-efek)));
+  --mz-card-glow-hover: 0 2px 4px rgba(27, 25, 21, calc(0.05 * var(--mizu-efek))), 0 14px 30px -18px rgba(27, 25, 21, calc(0.24 * var(--mizu-efek)));
+  --mz-radius-xl: 10px; --mz-radius-lg: 8px; --mz-radius-md: 6px; --mz-radius-sm: 5px;
+  --kd-radius: 10px;
+  --kd-blur: 0px;
+  --kd-jenuh: 100%;
+}
+html[data-style="profesional"][data-app="kitchen"] .kd-card {
+  background: var(--kd-surface);
+  border-radius: var(--kd-radius);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ---------- 3.5 PERMUKAAN DASAR PER RUPA ----------
+   Inilah yang membuat tiga rupa terasa BEDA, bukan cuma beda transparansi:
+   setiap rupa menulis ulang PERMUKAAN NETRAL milik aplikasi — latar (cream/paper/
+   bg), tinta teks (ink/text), dan garis (line/border) — sehingga keluarga warna
+   dasar berubah drastis (harmoni = madu hangat, profesional = baja dingin,
+   gerak = warisan tema aplikasi). `gerak` sengaja TIDAK disentuh di sini; ia
+   tetap jadi baseline yang dijamin cek "gerak = nilai dasar".
+
+   KONTRAK PRIORITAS (kerjakan bersama §5 dan site.js): rupa = PERMUKAAN,
+   preset/config = WARNA MEREK & AKSEN. Token merek/aksen (--mz-green/-sand/
+   -forest, --pos-primary/-accent, --adm-primary/-accent, --wt-primary/-accent,
+   --kd-primary/-secondary, dan triplet rgb --*-ink-*) TIDAK boleh ditulis di §3.5.
+   Spesifisitas §3.5 (0,3,1) akan mengalahkan blok preset §5 (0,2,1) dan membuat
+   pilihan template warna terasa mati. Site.js juga menulis merek/aksen inline di
+   <html> saat preset rimba, dan mencabutnya saat preset lain agar §5 menang —
+   permukaan netral tidak pernah disentuh site.js, jadi di sinilah tempatnya.
+
+   Kontrak dengan data-theme: rupa menentukan KELUARGA permukaan, tombol terang/
+   gelap tetap berfungsi sebagai terang/gelap DI DALAM keluarga itu. Karena itu
+   tiap rupa punya dua blok — satu untuk tema terang (selektor tunggal, menang
+   atas :root (0,1,0)), satu untuk tema gelap (selektor kembar [data-theme],
+   menang atas :root[data-theme=gelap] (0,2,0)). Tanpa blok gelap, memilih tema
+   gelap akan mengembalikan permukaan aplikasi dan rupa terasa "tidak jalan".
+
+   Warna status (--st-*, --mizu-status-*, --kd-new/confirmed/…) TIDAK diubah:
+   maknanya harus tetap. Yang bergeser hanya permukaan, tinta, dan garis. Nilai
+   di bawah adalah hex solid (bukan turunan) supaya mudah dibaca dan diaudit;
+   kontras tiap pasangan diukur harness visual. */
+
+/* 3.5a. HARMONI — keluarga hangat (kayu kuning). Terang: kertas madu + tinta
+   cokelat tua + garis cokelat. Merek/aksen datang dari preset (§5), bukan sini. */
+html[data-style="harmoni"][data-app="customer"] {
+  --mz-cream: #f3e7d1; --mz-cream-deep: #e9dabf;
+  --mz-paper: #fbf3e6; --mz-paper-2: #f4e8d5;
+  --mz-ink: #33291b; --mz-ink-2: #6d5f47; --mz-ink-3: #9c8a6c;
+  --mz-line: rgba(60, 44, 22, 0.16); --mz-line-soft: rgba(60, 44, 22, 0.09);
+  --mz-line-strong: rgba(60, 44, 22, 0.32); --mz-line-light: rgba(244, 232, 213, 0.6);
+}
+/* Harmoni tema gelap: kayu panggang, tetap hangat (bukan hijau aplikasi). */
+html[data-style="harmoni"][data-app="customer"][data-theme="gelap"] {
+  --mz-cream: #221a11; --mz-cream-deep: #1a140c;
+  --mz-paper: #2b2216; --mz-paper-2: #342a1b;
+  --mz-ink: #f1e6d2; --mz-ink-2: #cbb894; --mz-ink-3: #9c8a6c;
+  --mz-line: rgba(241, 230, 210, 0.16); --mz-line-soft: rgba(241, 230, 210, 0.09);
+  --mz-line-strong: rgba(241, 230, 210, 0.32); --mz-line-light: rgba(43, 34, 22, 0.6);
+}
+
+/* 3.5b. PROFESIONAL — keluarga netral dingin (biru baja). Terang: arang-putih
+   + tinta biru-tinta + garis baja. Merek/aksen datang dari preset (§5). */
+html[data-style="profesional"][data-app="customer"] {
+  --mz-cream: #eaedf1; --mz-cream-deep: #dfe4ea;
+  --mz-paper: #ffffff; --mz-paper-2: #f4f7fa;
+  --mz-ink: #18242f; --mz-ink-2: #48596a; --mz-ink-3: #78889a;
+  --mz-line: rgba(24, 36, 47, 0.14); --mz-line-soft: rgba(24, 36, 47, 0.08);
+  --mz-line-strong: rgba(24, 36, 47, 0.28); --mz-line-light: rgba(244, 247, 250, 0.7);
+}
+/* Profesional tema gelap: arang biru, tetap netral-dingin. */
+html[data-style="profesional"][data-app="customer"][data-theme="gelap"] {
+  --mz-cream: #12161c; --mz-cream-deep: #0d1116;
+  --mz-paper: #1a2028; --mz-paper-2: #222a33;
+  --mz-ink: #e7edf3; --mz-ink-2: #aebcc9; --mz-ink-3: #7d8b9a;
+  --mz-line: rgba(231, 237, 243, 0.16); --mz-line-soft: rgba(231, 237, 243, 0.09);
+  --mz-line-strong: rgba(231, 237, 243, 0.3); --mz-line-light: rgba(26, 32, 40, 0.7);
+}
+
+/* 3.5c. Empat permukaan staf. Kasir (--pos-*), admin (--adm-*) dan pramusaji
+   (--wt-*) masing-masing punya blok terang + blok gelap, persis seperti
+   pelanggan. Dapur (--kd-*) hanya satu blok: halaman itu tidak memuat
+   pos-theme.js sehingga data-theme tak pernah terpasang, dan memang selalu
+   gelap — kedua keluarga karenanya ditulis gelap (harmoni = cokelat panggang,
+   profesional = arang biru). Seperti pelanggan, yang ditulis di SINI hanya
+   PERMUKAAN NETRAL (latar, permukaan, tinta teks, garis). Token merek/aksen
+   (--pos-primary/-accent, --adm-primary/-accent, --wt-primary/-accent,
+   --kd-primary/-secondary, dan triplet rgb --pos-ink-*) TIDAK ditulis di sini:
+   itu wilayah preset (§5) dan palet config inline site.js, supaya memilih template
+   warna tetap terasa. Radius, bayangan, blur dan gradasi topbar tetap dari
+   §2/§3 dan ikut warna permukaan di bawah karena dirumuskan lewat var(). Nomor
+   status (--st-*, --kd-new/confirmed, --wt-ready/served) sengaja tidak disentuh
+   agar maknanya tetap. */
+
+/* KASIR — harmoni (keluarga hangat). */
+html[data-style="harmoni"][data-app="kasir"] {
+  --pos-bg: #f3e7d1; --pos-bg-tint: #eaddc3;
+  --pos-surface: #fbf3e6; --pos-surface-2: #f0e2ca;
+  --pos-text: #33291b; --pos-text-secondary: #6d5f47; --pos-muted: #6f5f45;
+  --pos-border: rgba(60, 44, 22, 0.18); --pos-border-soft: rgba(60, 44, 22, 0.10);
+}
+html[data-style="harmoni"][data-app="kasir"][data-theme="gelap"] {
+  --pos-bg: #221a11; --pos-bg-tint: #2a2015;
+  --pos-surface: #2b2216; --pos-surface-2: #342a1b;
+  --pos-text: #f1e6d2; --pos-text-secondary: #cbb894; --pos-muted: #bfa877;
+  --pos-border: rgba(241, 230, 210, 0.16); --pos-border-soft: rgba(241, 230, 210, 0.09);
+}
+/* KASIR — profesional (netral dingin; permukaan datar tanpa sapuan). */
+html[data-style="profesional"][data-app="kasir"] {
+  --pos-bg: #eaedf1; --pos-bg-tint: #f4f7fa;
+  --pos-surface: #ffffff; --pos-surface-2: #ffffff;
+  --pos-text: #18242f; --pos-text-secondary: #48596a; --pos-muted: #556370;
+  --pos-border: rgba(24, 36, 47, 0.16); --pos-border-soft: rgba(24, 36, 47, 0.09);
+}
+html[data-style="profesional"][data-app="kasir"][data-theme="gelap"] {
+  --pos-bg: #12161c; --pos-bg-tint: #0d1116;
+  --pos-surface: #1a2028; --pos-surface-2: #222a33;
+  --pos-text: #e7edf3; --pos-text-secondary: #aebcc9; --pos-muted: #93a2b1;
+  --pos-border: rgba(231, 237, 243, 0.16); --pos-border-soft: rgba(231, 237, 243, 0.09);
+}
+
+/* ADMIN — harmoni (keluarga hangat). */
+html[data-style="harmoni"][data-app="admin"] {
+  --adm-bg: #f3e7d1; --adm-surface: #fbf3e6; --adm-surface-2: #f0e2ca;
+  --adm-text: #33291b; --adm-text-2: #6d5f47; --adm-muted: #6f5f45;
+  --adm-border: rgba(60, 44, 22, 0.18); --adm-border-soft: rgba(60, 44, 22, 0.10);
+}
+html[data-style="harmoni"][data-app="admin"][data-theme="gelap"] {
+  --adm-bg: #221a11; --adm-surface: #2b2216; --adm-surface-2: #342a1b;
+  --adm-text: #f1e6d2; --adm-text-2: #cbb894; --adm-muted: #bfa877;
+  --adm-border: rgba(241, 230, 210, 0.16); --adm-border-soft: rgba(241, 230, 210, 0.09);
+}
+/* ADMIN — profesional (netral dingin). */
+html[data-style="profesional"][data-app="admin"] {
+  --adm-bg: #eaedf1; --adm-surface: #ffffff; --adm-surface-2: #ffffff;
+  --adm-text: #18242f; --adm-text-2: #48596a; --adm-muted: #556370;
+  --adm-border: rgba(24, 36, 47, 0.16); --adm-border-soft: rgba(24, 36, 47, 0.09);
+}
+html[data-style="profesional"][data-app="admin"][data-theme="gelap"] {
+  --adm-bg: #12161c; --adm-surface: #1a2028; --adm-surface-2: #222a33;
+  --adm-text: #e7edf3; --adm-text-2: #aebcc9; --adm-muted: #93a2b1;
+  --adm-border: rgba(231, 237, 243, 0.16); --adm-border-soft: rgba(231, 237, 243, 0.09);
+}
+
+/* PRAMUSAJI — harmoni (keluarga hangat). */
+html[data-style="harmoni"][data-app="waiter"] {
+  --wt-bg: #f3e7d1; --wt-surface: #fbf3e6; --wt-surface-2: #f0e2ca;
+  --wt-text: #33291b; --wt-text-2: #6d5f47; --wt-muted: #6f5f45;
+  --wt-border: rgba(60, 44, 22, 0.18); --wt-border-soft: rgba(60, 44, 22, 0.10);
+}
+html[data-style="harmoni"][data-app="waiter"][data-theme="gelap"] {
+  --wt-bg: #221a11; --wt-surface: #2b2216; --wt-surface-2: #342a1b;
+  --wt-text: #f1e6d2; --wt-text-2: #cbb894; --wt-muted: #bfa877;
+  --wt-border: rgba(241, 230, 210, 0.16); --wt-border-soft: rgba(241, 230, 210, 0.09);
+}
+/* PRAMUSAJI — profesional (netral dingin). */
+html[data-style="profesional"][data-app="waiter"] {
+  --wt-bg: #eaedf1; --wt-surface: #ffffff; --wt-surface-2: #ffffff;
+  --wt-text: #18242f; --wt-text-2: #48596a; --wt-muted: #556370;
+  --wt-border: rgba(24, 36, 47, 0.16); --wt-border-soft: rgba(24, 36, 47, 0.09);
+}
+html[data-style="profesional"][data-app="waiter"][data-theme="gelap"] {
+  --wt-bg: #12161c; --wt-surface: #1a2028; --wt-surface-2: #222a33;
+  --wt-text: #e7edf3; --wt-text-2: #aebcc9; --wt-muted: #93a2b1;
+  --wt-border: rgba(231, 237, 243, 0.16); --wt-border-soft: rgba(231, 237, 243, 0.09);
+}
+
+/* DAPUR — harmoni (cokelat panggang, tetap gelap). */
+html[data-style="harmoni"][data-app="kitchen"] {
+  --kd-bg: #221a11; --kd-bg-deep: #1a140c;
+  --kd-surface: #2b2216; --kd-surface-2: #342a1b; --kd-surface-3: #3d3120;
+  --kd-text: #f1e6d2; --kd-muted: #c9b48c; --kd-muted-card: #d3c09a;
+  --kd-border: rgba(241, 230, 210, 0.10); --kd-border-strong: rgba(241, 230, 210, 0.16);
+}
+/* DAPUR — profesional (arang biru, tetap gelap). */
+html[data-style="profesional"][data-app="kitchen"] {
+  --kd-bg: #12161c; --kd-bg-deep: #0d1116;
+  --kd-surface: #1a2028; --kd-surface-2: #222a33; --kd-surface-3: #2a343f;
+  --kd-text: #e7edf3; --kd-muted: #aebcc9; --kd-muted-card: #becada;
+  --kd-border: rgba(231, 237, 243, 0.10); --kd-border-strong: rgba(231, 237, 243, 0.16);
+}
+
+/* ---------- 4. Aturan struktural ----------
+   Yang tidak bisa selesai lewat token: lapisan yang dilukis, kanvas, cincin
+   melayang, dan pita merayap. */
+
+/* 4a. Latar halaman pelanggan. */
+html[data-style="harmoni"][data-app="customer"] body,
+html[data-style="harmoni"][data-app="customer"][data-theme="gelap"] body {
+  background-color: var(--mz-cream-deep);
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--mz-sand) 13%, transparent), transparent 34%),
+    linear-gradient(0deg, color-mix(in srgb, var(--mz-green) 13%, transparent), transparent 40%);
+  background-attachment: fixed;
+}
+html[data-style="profesional"][data-app="customer"] body {
+  background-color: var(--mz-cream);
+  background-image: none;
+}
+
+/* 4b. Butir halus di atas latar hanya milik rupa gerak. Versi [data-theme]
+     wajib ikut ditulis: customer-premium.css menaikkan opacity butiran di tema
+     gelap lewat :root[data-theme="gelap"] body::after yang spesifikasinya
+     (0,2,1) mengalahkan selektor satu atribut (0,1,2). */
+html[data-style="harmoni"] body::after,
+html[data-style="profesional"] body::after,
+html[data-style="harmoni"][data-theme="gelap"] body::after,
+html[data-style="profesional"][data-theme="gelap"] body::after { opacity: 0; }
+
+/* 4c. Kanvas dan hiasan bergerak: disembunyikan untuk dua rupa statis, dan
+     untuk rupa gerak saat tingkat efek 0 (data-motion dipasang gaya-init.js).
+     Skrip gerak juga punya gerbang yang sama supaya loop rAF-nya berhenti. */
+html[data-style="harmoni"] .mz-ambient,
+html[data-style="harmoni"] #posAmbient,
+html[data-style="harmoni"] .kd-motion-canvas,
+html[data-style="harmoni"] .kd-noise,
+html[data-style="profesional"] .mz-ambient,
+html[data-style="profesional"] #posAmbient,
+html[data-style="profesional"] .kd-motion-canvas,
+html[data-style="profesional"] .kd-noise,
+html[data-motion="mati"] .mz-ambient,
+html[data-motion="mati"] #posAmbient,
+html[data-motion="mati"] .kd-motion-canvas,
+html[data-motion="mati"] .kd-noise,
+html[data-motion="mati"] .nav-glide,
+html[data-motion="mati"] .pos-ripple { display: none; }
+html[data-style="harmoni"] .kd-ambient,
+html[data-style="profesional"] .kd-ambient { animation: none; }
+html[data-style="profesional"][data-app="kitchen"] .kd-ambient { display: none; }
+
+/* 4d. Cincin yang melayang di dalam kartu pelanggan (dibuat lewat ::after). */
+html[data-motion="mati"] .featured-card::after,
+html[data-motion="mati"] .product-card.card::after,
+html[data-motion="mati"] .cart-item::after,
+html[data-motion="mati"] .summary-card::after,
+html[data-motion="mati"] .review-card::after,
+html[data-motion="mati"] .status-card::after,
+html[data-motion="mati"] .order-card::after,
+html[data-motion="mati"] .form-section::after,
+html[data-motion="mati"] .empty-cart::after { content: none; }
+
+/* 4e. Pita emas-hijau yang merayap di tepi bawah header kasir: gerak =
+     merayap, harmoni = garis warna statis, profesional = tidak ada. */
+html[data-style="harmoni"] .topbar:has(.topbar-eyebrow)::after {
+  animation: none;
+  background-size: 100% 100%;
+  height: 3px;
+  opacity: 1;
+}
+html[data-style="profesional"] .topbar:has(.topbar-eyebrow)::after { display: none; }
+html[data-style="harmoni"] .dash-card.highlight::before,
+html[data-style="profesional"] .dash-card.highlight::before { animation: none; }
+
+/* ---------- 4f. Tata letak per rupa ----------
+   Token warna/permukaan sudah membedakan tiga rupa; bagian ini membedakan
+   LETAK: urutan section, bentuk grid, kerapatan, skala huruf, dan perlakuan
+   foto. GERAK sengaja tidak punya aturan di sini — rupa itu memang "yang
+   sudah ada", jadi bentuk baru harus datang dari harmoni/profesional, bukan
+   dari mengacak gerak. Perubahan bentuk struktural dikunci di
+   @media screen and (min-width: 900px): ponsel tetap menumpuk seperti bawaan
+   dan bagian 6 (cetak) tidak tersentuh. Tidak ada wadah yang dibaca
+   JavaScript yang disembunyikan — #featured-grid, #categories-row, .why-grid,
+   .kd-board, .wt-list, .summary-grid tetap ada dan tetap terisi. */
+
+/* 4f.1 Pelanggan — irama vertikal dan skala huruf (semua lebar).
+         !important dipakai karena dua section menulis padding-top:0 inline;
+         tanpa itu ritme antar-rupa tidak bisa dibedakan sama sekali. */
+html[data-style="harmoni"][data-app="customer"] .section,
+html[data-style="harmoni"][data-app="customer"] .hero {
+  padding-block: clamp(3.2rem, 7.5vw, 6rem) !important;
+}
+html[data-style="harmoni"][data-app="customer"] .section-header {
+  text-align: center;
+}
+html[data-style="harmoni"][data-app="customer"] .section-header p {
+  margin-inline: auto;
+  /* Dulu di-hard-code #a09889 untuk wash hijau-gelap lama. Sejak §3.5 harmoni
+     punya keluarga warna sendiri (terang madu / gelap kayu), jadi angka tetap
+     itu salah di salah satu tema. Ikut token tinta sekunder agar kontras
+     mengikuti palet rupa, bukan satu latar yang sudah dihapus. */
+  color: var(--mz-ink-2);
+}
+html[data-style="harmoni"][data-app="customer"] .section-header h2 {
+  font-size: clamp(1.55rem, 2.9vw, 2.25rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+html[data-style="profesional"][data-app="customer"] .section,
+html[data-style="profesional"][data-app="customer"] .hero {
+  padding-block: clamp(1.4rem, 3vw, 2.4rem) !important;
+}
+html[data-style="profesional"][data-app="customer"] .section-header h2 {
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  line-height: 1.22;
+  letter-spacing: 0.04em;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+html[data-style="profesional"][data-app="customer"] .container {
+  max-width: 1320px;
+}
+
+/* 4f.2 Perlakuan foto: harmoni melembut, profesional menekan. */
+html[data-style="harmoni"][data-app="customer"] .card-img,
+html[data-style="harmoni"][data-app="customer"] .hero-visual img {
+  filter: saturate(1.06) contrast(0.94);
+}
+html[data-style="profesional"][data-app="customer"] .card-img,
+html[data-style="profesional"][data-app="customer"] .hero-visual img {
+  filter: saturate(0.88) contrast(1.06);
+}
+
+/* 4f.3 Pelanggan — bentuk struktural hanya di layar lebar. */
+@media screen and (min-width: 900px) {
+  /* URUTAN section berbeda: harmoni merawat alur panjang (mengapa kami
+     sebelum kategori, materi angka menutup cerita), profesional menjual
+     cepat (angka operasional begitu hero selesai, kategori sebelum menu).
+     #gaya-blok hanya berisi pada rupa statis; di gerak wadahnya kosong dan
+     bagian 4g menyembunyikan section-nya, jadi order tambahan tak terlihat. */
+  html[data-style="harmoni"][data-app="customer"] main,
+  html[data-style="profesional"][data-app="customer"] main {
+    display: flex;
+    flex-direction: column;
+  }
+  html[data-style="harmoni"][data-app="customer"] main > section:has(.hero-grid),
+  html[data-style="profesional"][data-app="customer"] main > section:has(.hero-grid) { order: 1; }
+  html[data-style="harmoni"][data-app="customer"] main > section:has(#featured-grid) { order: 2; }
+  html[data-style="profesional"][data-app="customer"] main > section:has(#featured-grid) { order: 4; }
+  html[data-style="harmoni"][data-app="customer"] main > section:has(#categories-row) { order: 4; }
+  html[data-style="profesional"][data-app="customer"] main > section:has(#categories-row) { order: 3; }
+  html[data-style="harmoni"][data-app="customer"] main > section:has(.why-grid) { order: 3; }
+  html[data-style="profesional"][data-app="customer"] main > section:has(.why-grid) { order: 5; }
+  html[data-style="harmoni"][data-app="customer"] main > section:has(#gaya-blok) { order: 5; }
+  html[data-style="profesional"][data-app="customer"] main > section:has(#gaya-blok) { order: 2; }
+  html[data-style="harmoni"][data-app="customer"] main > section:has(.cta-section),
+  html[data-style="profesional"][data-app="customer"] main > section:has(.cta-section) { order: 6; }
+
+  /* HERO: harmoni satu kolom melebar dengan pita foto 21:9 di atas teks yang
+     berada di tengah; profesional dua kolom dengan foto lebih kecil dan
+     teks rata kiri. */
+  html[data-style="harmoni"][data-app="customer"] .hero-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: clamp(1.8rem, 3.5vw, 3rem);
+  }
+  html[data-style="harmoni"][data-app="customer"] .hero-content {
+    max-width: 720px;
+  }
+  html[data-style="harmoni"][data-app="customer"] .hero-visual {
+    width: 100%;
+    aspect-ratio: 21 / 9;
+  }
+  html[data-style="profesional"][data-app="customer"] .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: clamp(1.5rem, 2.5vw, 2.2rem);
+  }
+
+  /* MENU UNGGULAN: daftar panjang 1 kolom untuk harmoni (foto kiri, teks
+     kanan), papan padat 3 kolom untuk profesional. */
+  html[data-style="harmoni"][data-app="customer"] .featured-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  html[data-style="harmoni"][data-app="customer"] .featured-card {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+  }
+  /* Anak pertama kartu adalah pembungkus gambar tanpa kelas (dibuat
+     customer.js), jadi tinggi kolom gambar diatur lewat pembungkusnya. */
+  html[data-style="harmoni"][data-app="customer"] .featured-card > div:first-child {
+    min-width: 0;
+    min-height: 170px;
+  }
+  html[data-style="harmoni"][data-app="customer"] .featured-card .card-img,
+  html[data-style="harmoni"][data-app="customer"] .featured-card .card-img-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 170px;
+    object-fit: cover;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  html[data-style="harmoni"][data-app="customer"] .featured-card .card-body {
+    border-top: 0;
+    border-left: 1px solid var(--mz-line-soft);
+  }
+  html[data-style="profesional"][data-app="customer"] .featured-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  html[data-style="profesional"][data-app="customer"] .featured-card .card-img,
+  html[data-style="profesional"][data-app="customer"] .featured-card .card-img-placeholder {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  /* KATEGORI: kartu besar 3 kolom (harmoni) lawan baris kecil rapat (profesional). */
+  html[data-style="harmoni"][data-app="customer"] .categories-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  html[data-style="profesional"][data-app="customer"] .categories-row {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 6px;
+  }
+
+  /* MENGAPA KAMI: dua kolom lega lawan satu baris strip empat kolom. */
+  html[data-style="harmoni"][data-app="customer"] .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 34px;
+  }
+  html[data-style="profesional"][data-app="customer"] .why-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+}
+
+/* 4f.4 Empat permukaan staf: kerapatan dan susunan papan. Nama permukaan
+         diambil dari data-app yang sudah terpasang di <html> tiap berkas. */
+@media screen and (min-width: 820px) {
+  /* KASIR. Lebar sidebar sengaja tidak disentuh: kasir.css sudah
+     melipatnya jadi 68px di lebar <= 1100px, dan melawan itu hanya
+     menghasilkan sidebar lebar berisi ikon tanpa label. */
+  html[data-style="harmoni"][data-app="kasir"] .content {
+    padding: 30px 34px 48px;
+    gap: 22px;
+  }
+  html[data-style="harmoni"][data-app="kasir"] .dash-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  html[data-style="harmoni"][data-app="kasir"] .dash-split-section {
+    grid-template-columns: 1fr;
+  }
+  html[data-style="profesional"][data-app="kasir"] .content {
+    padding: 16px 18px 28px;
+    gap: 12px;
+  }
+  html[data-style="profesional"][data-app="kasir"] .dash-overview-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  html[data-style="profesional"][data-app="kasir"] .dash-split-section {
+    grid-template-columns: 1.6fr 0.4fr;
+    gap: 10px;
+  }
+
+  /* DAPUR — papan 2 kolom lebar lawan 4 kolom rapat */
+  html[data-style="harmoni"][data-app="kitchen"] .kd-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 22px 30px 26px;
+  }
+  html[data-style="profesional"][data-app="kitchen"] .kd-board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px 20px 18px;
+  }
+  html[data-style="profesional"][data-app="kitchen"] .kd-card {
+    padding: 10px;
+  }
+  html[data-style="harmoni"][data-app="kitchen"] .kd-filters,
+  html[data-style="profesional"][data-app="kitchen"] .kd-filters {
+    gap: 4px;
+  }
+
+  /* PRAMUSAJI — satu kolom tenang lawan papan lebar */
+  html[data-style="harmoni"][data-app="waiter"] .wt-app {
+    max-width: 720px;
+  }
+  html[data-style="harmoni"][data-app="waiter"] .wt-list {
+    gap: 16px;
+  }
+  html[data-style="harmoni"][data-app="waiter"] .wt-grid.two {
+    grid-template-columns: 1fr;
+  }
+  html[data-style="profesional"][data-app="waiter"] .wt-app {
+    max-width: 1240px;
+  }
+  html[data-style="profesional"][data-app="waiter"] .wt-list {
+    gap: 8px;
+  }
+  html[data-style="profesional"][data-app="waiter"] .wt-grid.two {
+    gap: 8px;
+  }
+
+  /* ADMIN — papan sempit longgar lawan papan lebar padat */
+  html[data-style="harmoni"][data-app="admin"] .app {
+    max-width: 940px;
+  }
+  html[data-style="harmoni"][data-app="admin"] .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  html[data-style="profesional"][data-app="admin"] .app {
+    max-width: 1360px;
+  }
+  html[data-style="profesional"][data-app="admin"] .summary-grid {
+    gap: 10px;
+  }
+  html[data-style="profesional"][data-app="admin"] .tabs {
+    border-radius: 8px;
+    gap: 2px;
+  }
+}
+
+/* ---------- 5. Template warna ----------
+   Blok berlabel preset di bawah TIDAK berlaku untuk rimba. */
+
+/* 5a. SENJA — terracotta + kuning amber */
+html[data-preset="senja"] {
+  --mz-green: #9e4b34;
+  --mz-green-deep: #7a3823;
+  --mz-green-soft: #f6e3da;
+  --mz-sand: #d9a441;
+  --mz-sand-deep: #b07e24;
+  --mz-sand-soft: #f7e9ce;
+  --mz-ink-green: 158, 75, 52;
+  --mz-ink-sand: 217, 164, 65;
+  --mz-ink-forest: 63, 30, 21;
+  --pos-primary: #a34d33;
+  --pos-primary-dark: #7f3722;
+  --pos-primary-soft: #f7e6de;
+  --pos-accent: #c08a2e;
+  --pos-accent-soft: #f8ecd4;
+  --pos-ink-green: 163, 77, 51;
+  --pos-ink-gold: 192, 138, 46;
+  --adm-primary: #a34d33;
+  --adm-primary-dark: #7f3722;
+  --adm-primary-soft: #f7e6de;
+  --adm-accent: #c08a2e;
+  --adm-accent-soft: #f8ecd4;
+  --wt-primary: #a34d33;
+  --wt-primary-dark: #7f3722;
+  --wt-primary-soft: #f7e6de;
+  --wt-accent: #c08a2e;
+  --wt-accent-soft: #f8ecd4;
+  --kd-primary: #f0a68c;
+  --kd-secondary: #f2c979;
+}
+html[data-preset="senja"][data-theme="gelap"] {
+  --mz-green: #e8a58e;
+  --mz-green-deep: #f2c6b6;
+  --mz-green-soft: rgba(232, 165, 142, 0.16);
+  --mz-sand: #e8c08a;
+  --mz-sand-deep: #f2d9b0;
+  --mz-ink-green: 232, 165, 142;
+  --mz-ink-sand: 232, 192, 138;
+  --mz-ink-forest: 232, 188, 170;
+  --pos-primary: #d2715a;
+  --pos-primary-dark: #a94f3b;
+  --pos-primary-soft: rgba(210, 113, 90, 0.18);
+  --pos-accent: #e0b266;
+  --pos-accent-soft: rgba(224, 178, 102, 0.16);
+  --pos-ink-green: 210, 113, 90;
+  --pos-ink-gold: 224, 178, 102;
+  --adm-primary: #d2715a;
+  --adm-primary-dark: #a94f3b;
+  --adm-primary-soft: rgba(210, 113, 90, 0.18);
+  --adm-accent: #e0b266;
+  --adm-accent-soft: rgba(224, 178, 102, 0.16);
+  --wt-primary: #d2715a;
+  --wt-primary-dark: #a94f3b;
+  --wt-primary-soft: rgba(210, 113, 90, 0.18);
+  --wt-accent: #e0b266;
+  --wt-accent-soft: rgba(224, 178, 102, 0.16);
+}
+
+/* 5b. SAMUDRA — biru laut + hijau kaca laut */
+html[data-preset="samudra"] {
+  --mz-green: #1f5d75;
+  --mz-green-deep: #14465a;
+  --mz-green-soft: #dcebf2;
+  --mz-sand: #4e9aa0;
+  --mz-sand-deep: #36797f;
+  --mz-sand-soft: #dcefee;
+  --mz-ink-green: 31, 93, 117;
+  --mz-ink-sand: 78, 154, 160;
+  --mz-ink-forest: 12, 37, 47;
+  --pos-primary: #1d6379;
+  --pos-primary-dark: #134a5c;
+  --pos-primary-soft: #dcebf2;
+  --pos-accent: #2f8f97;
+  --pos-accent-soft: #d9efef;
+  --pos-ink-green: 29, 99, 121;
+  --pos-ink-gold: 47, 143, 151;
+  --adm-primary: #1d6379;
+  --adm-primary-dark: #134a5c;
+  --adm-primary-soft: #dcebf2;
+  --adm-accent: #2f8f97;
+  --adm-accent-soft: #d9efef;
+  --wt-primary: #1d6379;
+  --wt-primary-dark: #134a5c;
+  --wt-primary-soft: #dcebf2;
+  --wt-accent: #2f8f97;
+  --wt-accent-soft: #d9efef;
+  --kd-primary: #8fd3e0;
+  --kd-secondary: #a8e6d2;
+}
+html[data-preset="samudra"][data-theme="gelap"] {
+  --mz-green: #8ecbe0;
+  --mz-green-deep: #b8e0ee;
+  --mz-green-soft: rgba(142, 203, 224, 0.16);
+  --mz-sand: #8ad3c9;
+  --mz-sand-deep: #b6e6de;
+  --mz-ink-green: 142, 203, 224;
+  --mz-ink-sand: 138, 211, 201;
+  --mz-ink-forest: 170, 216, 232;
+  --pos-primary: #2f97b3;
+  --pos-primary-dark: #1f7288;
+  --pos-primary-soft: rgba(47, 151, 179, 0.18);
+  --pos-accent: #52b8b2;
+  --pos-accent-soft: rgba(82, 184, 178, 0.16);
+  --pos-ink-green: 47, 151, 179;
+  --pos-ink-gold: 82, 184, 178;
+  --adm-primary: #2f97b3;
+  --adm-primary-dark: #1f7288;
+  --adm-primary-soft: rgba(47, 151, 179, 0.18);
+  --adm-accent: #52b8b2;
+  --adm-accent-soft: rgba(82, 184, 178, 0.16);
+  --wt-primary: #2f97b3;
+  --wt-primary-dark: #1f7288;
+  --wt-primary-soft: rgba(47, 151, 179, 0.18);
+  --wt-accent: #52b8b2;
+  --wt-accent-soft: rgba(82, 184, 178, 0.16);
+}
+
+/* 5c. LARAS — arang + kuningan */
+html[data-preset="laras"] {
+  --mz-green: #3f4a55;
+  --mz-green-deep: #2a333b;
+  --mz-green-soft: #e4e8ec;
+  --mz-sand: #8a7b55;
+  --mz-sand-deep: #6b5f42;
+  --mz-sand-soft: #efeae0;
+  --mz-ink-green: 63, 74, 85;
+  --mz-ink-sand: 138, 123, 85;
+  --mz-ink-forest: 25, 30, 34;
+  --pos-primary: #3b4650;
+  --pos-primary-dark: #29323a;
+  --pos-primary-soft: #e5e9ed;
+  --pos-accent: #97824f;
+  --pos-accent-soft: #f0eadf;
+  --pos-ink-green: 59, 70, 80;
+  --pos-ink-gold: 151, 130, 79;
+  --adm-primary: #3b4650;
+  --adm-primary-dark: #29323a;
+  --adm-primary-soft: #e5e9ed;
+  --adm-accent: #97824f;
+  --adm-accent-soft: #f0eadf;
+  --wt-primary: #3b4650;
+  --wt-primary-dark: #29323a;
+  --wt-primary-soft: #e5e9ed;
+  --wt-accent: #97824f;
+  --wt-accent-soft: #f0eadf;
+  --kd-primary: #b8c6d2;
+  --kd-secondary: #ddd0ab;
+}
+html[data-preset="laras"][data-theme="gelap"] {
+  --mz-green: #a9bccd;
+  --mz-green-deep: #cad7e2;
+  --mz-green-soft: rgba(169, 188, 205, 0.16);
+  --mz-sand: #c6b183;
+  --mz-sand-deep: #ddcca9;
+  --mz-ink-green: 169, 188, 205;
+  --mz-ink-sand: 198, 177, 131;
+  --mz-ink-forest: 190, 205, 217;
+  --pos-primary: #6d8296;
+  --pos-primary-dark: #4f6273;
+  --pos-primary-soft: rgba(109, 130, 150, 0.18);
+  --pos-accent: #bda874;
+  --pos-accent-soft: rgba(189, 168, 116, 0.16);
+  --pos-ink-green: 109, 130, 150;
+  --pos-ink-gold: 189, 168, 116;
+  --adm-primary: #6d8296;
+  --adm-primary-dark: #4f6273;
+  --adm-primary-soft: rgba(109, 130, 150, 0.18);
+  --adm-accent: #bda874;
+  --adm-accent-soft: rgba(189, 168, 116, 0.16);
+  --wt-primary: #6d8296;
+  --wt-primary-dark: #4f6273;
+  --wt-primary-soft: rgba(109, 130, 150, 0.18);
+  --wt-accent: #bda874;
+  --wt-accent-soft: rgba(189, 168, 116, 0.16);
+}
+
+/* 5d. Turunan yang memakai warna merek: sidebar, gradasi, cahaya latar,
+     dan ring fokus. Dikunci dengan :not(rimba) supaya identitas lama tidak
+     pernah tersentuh. Nilai gelap diambil dari --pos-primary yang memang
+     sudah dibalik oleh tema gelap, jadi satu blok cukup untuk dua tema. */
+html[data-preset]:not([data-preset="rimba"]) {
+  --pos-primary-deep: color-mix(in srgb, var(--pos-primary) 34%, #07140f);
+  --pos-grad-brand: linear-gradient(140deg,
+    color-mix(in srgb, var(--pos-primary) 82%, #ffffff), var(--pos-primary-dark));
+  --pos-grad-hero: linear-gradient(120deg,
+    color-mix(in srgb, var(--pos-primary) 88%, #ffffff),
+    color-mix(in srgb, var(--pos-primary) 30%, #07140f) 44%,
+    var(--pos-accent) 82%, var(--pos-primary-dark));
+  --side-bg: color-mix(in srgb, var(--pos-primary) 20%, #081511);
+  --side-glow: color-mix(in srgb, var(--pos-primary) 52%, #ffffff);
+  --side-grad:
+    radial-gradient(600px 300px at 100% 0%, color-mix(in srgb, var(--side-glow) 16%, transparent), transparent 62%),
+    linear-gradient(168deg,
+      color-mix(in srgb, var(--pos-primary) 30%, #081511) 0%,
+      color-mix(in srgb, var(--pos-primary) 22%, #06110d) 55%,
+      #030b08 100%);
+  --pos-wash:
+    radial-gradient(900px 460px at 88% -12%, color-mix(in srgb, var(--pos-primary) 12%, transparent), transparent 62%),
+    radial-gradient(720px 500px at -10% 108%, color-mix(in srgb, var(--pos-accent) 10%, transparent), transparent 62%);
+  --mizu-pos-focus-ring: 0 0 0 3.5px color-mix(in srgb, var(--pos-primary) 16%, transparent);
+  --adm-focus: 0 0 0 3.5px color-mix(in srgb, var(--adm-primary) 18%, transparent);
+  --wt-focus: 0 0 0 3.5px color-mix(in srgb, var(--wt-primary) 18%, transparent);
+}
+/* rupa harmoni/profesional menetapkan --pos-wash lebih spesifik, jadi
+   cahaya latar berpreset ditulis ulang di sini agar keduanya tidak saling
+   meniadakan. */
+html[data-preset]:not([data-preset="rimba"])[data-style="harmoni"] {
+  --pos-wash: linear-gradient(180deg,
+    color-mix(in srgb, var(--pos-primary) 8%, transparent) 0%,
+    transparent 36%, transparent 68%,
+    color-mix(in srgb, var(--pos-accent) 9%, transparent) 100%);
+}
+html[data-preset]:not([data-preset="rimba"])[data-style="profesional"] { --pos-wash: none; }
+
+/* 5e. Token turunan merek yang TIDAK punya nilai heks di blok 5a-5c.
+   Tanpa bagian ini, memilih template warna meninggalkan hijau rimba di
+   sudut yang tidak terduga: bentuk hutan di latar halaman pelanggan, tombol
+   CTA, dan halaman lama yang masih memakai --color-* (global.css dimuat
+   customer/*, kasir/* dan login.html). Warna setengah preset lebih menyesatkan
+   daripada tidak berubah sama sekali, jadi semua nilai di bawah DITURUNKAN dari
+   warna merek preset — tidak ada heks merek baru di sini. */
+html[data-preset]:not([data-preset="rimba"]) {
+  --mz-forest: color-mix(in srgb, var(--mz-green) 22%, #06120b);
+  --mz-forest-2: color-mix(in srgb, var(--mz-green) 27%, #0a1a11);
+  --mz-forest-3: color-mix(in srgb, var(--mz-green) 15%, #030906);
+  --mz-btn: var(--pos-primary);
+  --mz-btn-hover: color-mix(in srgb, var(--pos-primary) 80%, #ffffff);
+  --pos-brand-hover: color-mix(in srgb, var(--pos-primary) 82%, #ffffff);
+  /* Halaman lama memakai palet yang lebih lembek; dimatikan dengan mencampur
+     warna merek ke kertas netral, bukan dengan warna baru. */
+  --color-primary: color-mix(in srgb, var(--mz-green) 72%, #7a7568);
+  --color-primary-dark: color-mix(in srgb, var(--mz-green-deep) 80%, #4a463f);
+  --color-primary-light: color-mix(in srgb, var(--mz-green) 45%, #ffffff);
+  --color-accent: color-mix(in srgb, var(--mz-sand) 78%, #8a7f70);
+  --color-accent-light: color-mix(in srgb, var(--mz-sand) 18%, #ffffff);
+  --color-success: color-mix(in srgb, var(--mz-green) 72%, #7a7568);
+}
+/* Tema gelap: warna merek di lapisan ini sudah jadi terang, jadi tombol CTA
+   diturunkan ke tengah agar teks putih di atasnya tetap lolos kontras. */
+html[data-preset]:not([data-preset="rimba"])[data-theme="gelap"] {
+  --mz-forest: color-mix(in srgb, var(--mz-green) 12%, #050b08);
+  --mz-forest-2: color-mix(in srgb, var(--mz-green) 16%, #0a1410);
+  --mz-forest-3: color-mix(in srgb, var(--mz-green) 8%, #020705);
+  --mz-btn: color-mix(in srgb, var(--pos-primary) 62%, #000000);
+  --mz-btn-hover: color-mix(in srgb, var(--mz-btn) 84%, #ffffff);
+}
+
+/* ---------- 6. Cetak ----------
+   Kertas tidak punya lapisan di belakang panel: semua permukaan dipaksa
+   solid, sama seperti yang sudah dilakukan kasir.css tetapi lebih spesifik. */
+@media print {
+  html[data-style] {
+    --pos-glass: var(--pos-surface);
+    --pos-glass-2: var(--pos-surface-2);
+    --pos-glass-tint: var(--pos-bg-tint);
+    --pos-glass-grad: linear-gradient(180deg, var(--pos-surface) 0%, var(--pos-bg-tint) 100%);
+    --pos-wash: none;
+    --mz-glass: linear-gradient(180deg, var(--mz-paper) 0%, var(--mz-paper) 100%);
+    --mz-glass-strong: linear-gradient(180deg, var(--mz-paper) 0%, var(--mz-paper) 100%);
+    --mz-frame: var(--mz-line-soft);
+    --mz-frame-hover: var(--mz-line-strong);
+  }
+  html[data-style] .kasir-body::before,
+  html[data-style] body::after,
+  html[data-style] .mz-ambient,
+  html[data-style] #posAmbient,
+  html[data-style] .nav-glide,
+  html[data-style] .pos-ripple { display: none !important; }
+}
+
+/* ---------- 7. Catatan gerak ----------
+   prefers-reduced-motion sudah dihormati sendiri oleh pos-motion.js,
+   customer-motion.js, dan kitchen.js (kanvas tidak dibuat atau digambar
+   sekali saja).
+   Di sini tidak ada aturan tambahan: lapisan gaya tidak boleh mengubah
+   perilaku yang sudah teruji itu, dan --mizu-efek ditulis sebagai style
+   inline sehingga tidak bisa dipaksa dari berkas CSS. */
+
+/* ---------- 4g. Materi blok per rupa ----------
+   Wadah dan bentuk blok HTML yang dibuat gaya-blok.js (#gaya-blok → .gb).
+   Warna ditulis literal per rupa, bukan token halaman: blok ini hidup di
+   lima permukaan dengan set token berbeda (halaman dapur bahkan hanya
+   memuat CSS ini), jadi blok harus terbaca di mana pun. Rupa gerak tidak
+   pernah mendapat .gb dari JavaScript, dan aturan :has(:empty) di bawah
+   memastikan wadah kosong tidak pernah mengambil ruang tata letak. */
+.gb-section:has(#gaya-blok:empty) { display: none; }
+.gb-baris { list-style: none; margin: 0; padding: 0; }
+.gb-item { min-width: 0; }
+.gb-label, .gb-nilai { overflow-wrap: anywhere; }
+
+/* HARMONI — "cerita": kartu melembut, baris panjang label-kiri nilai-kanan. */
+html[data-style="harmoni"] .gb {
+  background: linear-gradient(165deg, #fbf6ec 0%, #f2e8d8 100%);
+  border: 1px solid rgba(62, 47, 27, 0.16);
+  border-radius: 20px;
+  color: #3a2e1e;
+  padding: clamp(18px, 3.2vw, 34px);
+}
+html[data-style="harmoni"] .gb-judul {
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-bottom: 6px;
+}
+html[data-style="harmoni"] .gb-catatan {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.72;
+  margin-bottom: 16px;
+  max-width: 62ch;
+}
+html[data-style="harmoni"] .gb-baris { display: grid; grid-template-columns: 1fr; gap: 0; }
+html[data-style="harmoni"] .gb-item {
+  align-items: baseline;
+  border-bottom: 1px dashed rgba(62, 47, 27, 0.24);
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 12px 2px;
+}
+html[data-style="harmoni"] .gb-item:last-child { border-bottom: 0; }
+html[data-style="harmoni"] .gb-label { font-weight: 500; }
+html[data-style="harmoni"] .gb-nilai {
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* PROFESIONAL — "pita": strip rapat, judul kecil kapital, nilai berkolom. */
+html[data-style="profesional"] .gb {
+  background: #f4f6f8;
+  border: 1px solid #d5dbe2;
+  border-radius: 6px;
+  color: #1e2933;
+  padding: 14px 18px;
+}
+html[data-style="profesional"] .gb-judul {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+html[data-style="profesional"] .gb-catatan {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  opacity: 0.7;
+  margin-bottom: 10px;
+}
+html[data-style="profesional"] .gb-baris { display: grid; grid-template-columns: 1fr; gap: 8px; }
+html[data-style="profesional"] .gb-item {
+  border-left: 2px solid #7c8ea0;
+  display: grid;
+  gap: 2px;
+  padding: 4px 10px;
+}
+html[data-style="profesional"] .gb-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+html[data-style="profesional"] .gb-nilai {
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@media screen and (min-width: 820px) {
+  html[data-style="profesional"] .gb {
+    align-items: center;
+    display: grid;
+    gap: 6px 22px;
+    grid-template-columns: minmax(160px, max-content) 1fr;
+  }
+  html[data-style="profesional"] .gb-judul { margin-bottom: 0; align-self: center; }
+  html[data-style="profesional"] .gb-catatan { grid-column: 1; margin-bottom: 0; }
+  html[data-style="profesional"] .gb-baris {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}

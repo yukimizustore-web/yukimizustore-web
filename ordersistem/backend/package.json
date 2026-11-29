@@ -1,0 +1,27 @@
+{
+  "name": "mizu-order-system-backend",
+  "version": "1.0.0",
+  "description": "Backend REST API untuk Mizu Order System (V1 - Foundation)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node database/seed.js"
+  },
+  "keywords": [
+    "restaurant",
+    "pos",
+    "ordering",
+    "express",
+    "sqlite"
+  ],
+  "author": "Mizu",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.8.4",
+    "sqlite3": "^5.1.7"
+  }
+}

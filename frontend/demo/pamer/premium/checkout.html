@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — BookVerse Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+</head>
+<body>
+  <div class="top-bar"><div class="container"><span>🚚 Gratis ongkir untuk pembelian di atas Rp150.000</span></div></div>
+  
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo"><img src="assets/icons/favicon.png" alt="BookVerse" class="logo-img"></a>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle">🔆</button>
+        <a href="cart.html" class="nav-action"><span class="action-icon">🛒</span><span class="action-badge" id="cartBadge">0</span></a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-header page-header-sm"><div class="container"><h1>Checkout</h1><p class="breadcrumb"><a href="./">Beranda</a> / <a href="cart.html">Keranjang</a> / Checkout</p></div></main>
+
+  <section class="section checkout-page">
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__body">
+      <div class="checkout-steps">
+        <div class="step active" data-step="1"><span>1</span> Informasi</div>
+        <div class="step" data-step="2"><span>2</span> Pengiriman</div>
+        <div class="step" data-step="3"><span>3</span> Konfirmasi</div>
+      </div>
+      
+      <div class="checkout-grid">
+        <div class="checkout-form">
+          <!-- Step 1: Informasi Kontak -->
+          <div class="checkout-step-content active" id="step1">
+            <h3>Informasi Kontak</h3>
+            <div class="form-group">
+              <label>Nama Lengkap <span class="required">*</span></label>
+              <input type="text" id="chkNama" placeholder="Nama lengkap" required>
+            </div>
+            <div class="form-group">
+              <label>Nomor WhatsApp <span class="required">*</span></label>
+              <input type="tel" id="chkWA" placeholder="0838-3237-5981" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="chkEmail" placeholder="email@kamu.com">
+            </div>
+            <button class="btn btn-primary" onclick="goToStep(2)">Lanjut ke Pengiriman</button>
+          </div>
+          
+          <!-- Step 2: Alamat & Pengiriman -->
+          <div class="checkout-step-content" id="step2">
+            <h3>Alamat & Pengiriman</h3>
+            <div class="form-group">
+              <label>Alamat Lengkap <span class="required">*</span></label>
+              <textarea id="chkAlamat" rows="3" placeholder="Jl. Nama Jalan No. xx, RT/RW, Kelurahan, Kecamatan" required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Provinsi <span class="required">*</span></label>
+                <input type="text" id="chkProvinsi" placeholder="Jawa Barat" required>
+              </div>
+              <div class="form-group">
+                <label>Kota <span class="required">*</span></label>
+                <input type="text" id="chkKota" placeholder="Bandung" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Kode Pos <span class="required">*</span></label>
+              <input type="text" id="chkKodepos" placeholder="40111" required>
+            </div>
+            <div class="form-group">
+              <label>Ekspedisi <span class="required">*</span></label>
+              <div class="kurir-options">
+                <label class="kurir-option">
+                  <input type="radio" name="kurir" value="jne" checked onchange="updateCheckoutSummary()">
+                  <span>JNE Reguler — Rp15.000 (2-3 hari)</span>
+                </label>
+                <label class="kurir-option">
+                  <input type="radio" name="kurir" value="jnt" onchange="updateCheckoutSummary()">
+                  <span>J&T Express — Rp14.000 (2-3 hari)</span>
+                </label>
+                <label class="kurir-option">
+                  <input type="radio" name="kurir" value="sicepat" onchange="updateCheckoutSummary()">
+                  <span>SiCepat — Rp12.000 (2-3 hari)</span>
+                </label>
+                <label class="kurir-option">
+                  <input type="radio" name="kurir" value="anteraja" onchange="updateCheckoutSummary()">
+                  <span>AnterAja — Rp14.000 (1-2 hari)</span>
+                </label>
+              </div>
+            </div>
+            <div class="form-row">
+              <button class="btn btn-outline" onclick="goToStep(1)">Kembali</button>
+              <button class="btn btn-primary" onclick="goToStep(3)">Lanjut ke Pembayaran</button>
+            </div>
+          </div>
+          
+          <!-- Step 3: Pembayaran & Konfirmasi -->
+          <div class="checkout-step-content" id="step3">
+            <h3>Pembayaran & Konfirmasi</h3>
+            <div class="form-group">
+              <label>Metode Pembayaran <span class="required">*</span></label>
+              <div class="payment-options">
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="transfer" checked>
+                  <span>Transfer Bank (BCA / Mandiri / BNI)</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="cod">
+                  <span>Bayar di Tempat (COD)</span>
+                </label>
+              </div>
+              <p class="form-note">💡 Pembayaran dilakukan setelah pesanan dikonfirmasi oleh admin.</p>
+            </div>
+            <div class="form-group">
+              <label>Catatan Pesanan (Opsional)</label>
+              <textarea id="chkCatatan" rows="2" placeholder="Contoh: Tolong dibungkus kado, kirim di jam kantor..."></textarea>
+            </div>
+            <div class="form-row">
+              <button class="btn btn-outline" onclick="goToStep(2)">Kembali</button>
+              <button class="btn btn-primary" id="placeOrderBtn" onclick="placeOrder()">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="checkout-summary">
+          <h3>Ringkasan Pesanan</h3>
+          <div id="checkoutItems"></div>
+          <div class="summary-divider"></div>
+          <div class="summary-row"><span>Subtotal Produk</span><span id="chkSubtotal">Rp0</span></div>
+          <div class="summary-row"><span>Ongkir</span><span id="chkOngkir">Rp0</span></div>
+          <div class="summary-row total"><span>Total</span><span id="chkTotal">Rp0</span></div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="container"><div class="footer-bottom"><p>© 2024 BookVerse Store. Dibuat oleh <a href="#">Yuki Mizu</a>.</p></div></div></footer>
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

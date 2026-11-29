@@ -1,0 +1,15 @@
+{
+    "name": "Yukimizu",
+    "short_name": "Yukimizu",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "description": "Jasa Pembuatan Website Profesional",
+    "icons": [
+        {
+            "src": "/assets/images/favicon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

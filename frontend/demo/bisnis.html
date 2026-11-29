@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilih Gaya Website Multipage — Contoh Demo Yuki</title>
+  <meta name="description" content="Contoh website multipage buatan Yuki: firma konsultasi, provider server lokal, company profile korporat, portofolio usaha VPS, dan toko alat musik. Semuanya bisa dipesan dan disesuaikan." />
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/assets/icons/favicon.png" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <style>
+    .gaya-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+    @media (max-width: 860px) { .gaya-grid { grid-template-columns: 1fr; } }
+    .gaya-card { display: flex; flex-direction: column; }
+    .gaya-shot {
+      display: block; margin: -2.1rem -1.9rem 1.6rem; padding-top: 56%;
+      position: relative; overflow: hidden; background: var(--surface-2, #111);
+      border-bottom: 1px solid var(--line);
+    }
+    .gaya-shot img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      transition: transform 0.6s var(--ease);
+    }
+    .gaya-card:hover .gaya-shot img { transform: scale(1.03); }
+    .gaya-card .service-num {
+      top: 1rem; right: 1rem; padding: 0.22rem 0.6rem; border-radius: 999px;
+      background: rgba(8, 9, 11, 0.72); color: var(--text); letter-spacing: 0.12em;
+    }
+    .gaya-swatch { display: flex; gap: 0.4rem; margin: 0.9rem 0 1.2rem; }
+    .gaya-swatch span { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line); }
+    .gaya-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--faint); margin-bottom: 1.2rem; }
+    .gaya-card .btn { margin-top: auto; }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progressBar" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a href="/index.html" class="logo-navbar"><img src="/assets/icons/favicon.png" alt="Yuki Logo" class="logo-img" loading="lazy" decoding="async"></a>
+      <ul class="nav-links">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/about.html" class="nav-link">Tentang</a></li>
+        <li><a href="/service.html" class="nav-link">Layanan</a></li>
+        <li><a href="/portofolio.html" class="nav-link">Portofolio</a></li>
+        <li><a href="/faq.html" class="nav-link">FAQ</a></li>
+        <li><a href="/contact.html" class="nav-link">Kontak</a></li>
+      </ul>
+      <a href="https://wa.me/6283832375981" target="_blank" rel="noopener" class="btn btn-primary btn-nav">Hire Me</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema">
+        <span class="icon-moon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        <span class="icon-sun" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="/index.html" class="mobile-link">Home</a></li>
+      <li><a href="/about.html" class="mobile-link">Tentang</a></li>
+      <li><a href="/service.html" class="mobile-link">Layanan</a></li>
+      <li><a href="/portofolio.html" class="mobile-link">Portfolio</a></li>
+      <li><a href="/faq.html" class="mobile-link">FAQ</a></li>
+      <li><a href="/contact.html" class="mobile-link">Kontak</a></li>
+    </ul>
+    <a href="https://wa.me/6283832375981" target="_blank" rel="noopener" class="btn btn-primary mobile-cta">Hire Me</a>
+    <button class="theme-toggle" id="themeToggleMobile" aria-label="Ganti tema" style="margin-top: 1rem;">
+      <span class="icon-moon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+      <span class="icon-sun" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span>
+      <span style="margin-left: 0.5rem; font-size: 0.9rem;">Ganti Tema</span>
+    </button>
+  </div>
+
+  <main>
+    <section class="page-header">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="container page-header-inner">
+        <span class="label mono">Contoh Multipage <span class="label-sep">/</span> Pilih Gaya</span>
+        <h1 class="section-title reveal fx-melt" style="--d:.08s">Banyak Halaman, Tetap <em>Satu Suara</em></h1>
+        <p class="section-sub reveal" style="--d:.16s">Ini contoh website dengan beberapa halaman — katalog, detail layanan, profil perusahaan, sampai kontak. Susunan section-nya beda-beda tiap gaya. Klik salah satu untuk melihat versi jadinya, atau lanjut ke <a href="/demo/premium.html">contoh premium</a> dan <a href="/demo/starter.html">contoh satu halaman</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="gaya">
+      <div class="container">
+        <div class="gaya-grid">
+          <article class="service-card gaya-card reveal">
+            <a href="/demo/agency/" target="_blank" rel="noopener" class="gaya-shot" aria-label="Buka contoh Arsip Firma Cahaya Kerja">
+              <img src="/demo/agency/assets/images/a-herobg.jpg" alt="Tampilan depan website firma Cahaya Kerja" loading="lazy" decoding="async">
+            </a>
+            <span class="service-num mono">01</span>
+            <h3 style="margin-bottom: 0.4rem;">Arsip Firma</h3>
+            <p class="gaya-meta mono">Cahaya Kerja — konsultasi &amp; sistem</p>
+            <p style="margin-bottom: 0.9rem;">Enam halaman bergaya lembar arsip: brief tiga baris di beranda dengan strip angka (tahun berdiri, pekerjaan ditutup, bidang, kota), indeks lima bidang kerja dalam baris, rel empat babak cara kerja, arsip pekerjaan yang ditipis jadi tiga lembar, tiga nama yang ditemui di meeting pertama, tiga kebiasaan kenapa kami dipakai, catatan meja bernomor romawi, lalu jabat tangan. Katalog sengaja tipis dan baru muncul setelah cara kerja. Kertas krem dengan cap tembaga dan cap petrol.</p>
+            <div class="gaya-swatch" aria-hidden="true">
+              <span style="background:#F2EEE5"></span><span style="background:#B06B31"></span><span style="background:#2F5D57"></span><span style="background:#17130E"></span>
+            </div>
+            <a href="/demo/agency/" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%; font-size:0.9rem; padding:0.7rem 1rem;">Lihat Website</a>
+          </article>
+
+          <article class="service-card gaya-card reveal" style="--d:.08s">
+            <a href="/demo/hostly/" target="_blank" rel="noopener" class="gaya-shot" aria-label="Buka contoh Papan Operasi NusaCloud">
+              <img src="/demo/hostly/assets/images/h-herobg.jpg" alt="Tampilan depan website provider NusaCloud" loading="lazy" decoding="async">
+            </a>
+            <span class="service-num mono">02</span>
+            <h3 style="margin-bottom: 0.4rem;">Papan Operasi Server</h3>
+            <p class="gaya-meta mono">NusaCloud — VPS &amp; cloud lokal</p>
+            <p style="margin-bottom: 0.9rem;">Enam halaman provider server lokal yang dibuka papan operasi: cap laporan bulanan, dinding kondisi layanan, enam lapis infrastruktur yang dipegang sendiri, empat hal yang tidak ditawar, rak paket, matriks perbandingan sejajar, rel pemindahan empat tapak, janji layanan yang bisa ditagih, lalu slip ulasan. Daftar paket sengaja tidak jadi bintang utama — baru muncul setelah cara kerja dijelaskan. Beton terang dengan lampu kuning dan hijau normal, dipiting navbar serta footer gelap.</p>
+            <div class="gaya-swatch" aria-hidden="true">
+              <span style="background:#D6DAD3"></span><span style="background:#F2A413"></span><span style="background:#2F6B4F"></span><span style="background:#14181A"></span>
+            </div>
+            <a href="/demo/hostly/" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%; font-size:0.9rem; padding:0.7rem 1rem;">Lihat Website</a>
+          </article>
+
+          <article class="service-card gaya-card reveal" style="--d:.16s">
+            <a href="/demo/company/" target="_blank" rel="noopener" class="gaya-shot" aria-label="Buka contoh Company Profile Karya Nusantara">
+              <img src="/demo/company/assets/images/hero.jpg" alt="Tampilan depan website konsultan Karya Nusantara" loading="lazy" decoding="async">
+            </a>
+            <span class="service-num mono">03</span>
+            <h3 style="margin-bottom: 0.4rem;">Company Profile</h3>
+            <p class="gaya-meta mono">Karya Nusantara — konsultan &amp; solusi</p>
+            <p style="margin-bottom: 0.9rem;">Enam halaman untuk perusahaan: beranda, daftar layanan, detail layanan, profil, klien, dan kontak. Nuansa korporat biru-navy, tipografi tegas, section sektor dan keunggulan. Cocok untuk PT, agency, atau firma konsultan yang butuh tampil resmi.</p>
+            <div class="gaya-swatch" aria-hidden="true">
+              <span style="background:#0C1B2E"></span><span style="background:#1F6FEB"></span><span style="background:#0EA5A0"></span><span style="background:#EEF2F7"></span>
+            </div>
+            <a href="/demo/company/" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%; font-size:0.9rem; padding:0.7rem 1rem;">Lihat Website</a>
+          </article>
+
+          <article class="service-card gaya-card reveal" style="--d:.24s">
+            <a href="/demo/vps/" target="_blank" rel="noopener" class="gaya-shot" aria-label="Buka contoh Portofolio VPS TunnelByte">
+              <img src="/demo/vps/assets/images/hero.jpg" alt="Tampilan depan website usaha VPS TunnelByte" loading="lazy" decoding="async">
+            </a>
+            <span class="service-num mono">04</span>
+            <h3 style="margin-bottom: 0.4rem;">Portofolio VPS</h3>
+            <p class="gaya-meta mono">TunnelByte — server &amp; tunnel</p>
+            <p style="margin-bottom: 0.9rem;">Kisah pribadi yang tumbuh jadi usaha: dari ngoprek tunnel, menjelajah Linux, sampai punya server sendiri. Tema gelap ala terminal, tipografi monospace, aksen hijau-neon, lengkap dengan daftar paket dan spesifikasinya. Cocok untuk sysadmin, developer, atau usaha server kecil.</p>
+            <div class="gaya-swatch" aria-hidden="true">
+              <span style="background:#05070D"></span><span style="background:#3FD68C"></span><span style="background:#4CC2FF"></span><span style="background:#0B1119"></span>
+            </div>
+            <a href="/demo/vps/" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%; font-size:0.9rem; padding:0.7rem 1rem;">Lihat Website</a>
+          </article>
+
+          <article class="service-card gaya-card reveal" style="--d:.32s">
+            <a href="/demo/business/" target="_blank" rel="noopener" class="gaya-shot" aria-label="Buka contoh Toko Multi-Halaman Melody">
+              <img src="/demo/business/assets/images/showroombg.jpg" alt="Tampilan depan website toko alat musik Melody" loading="lazy" decoding="async">
+            </a>
+            <span class="service-num mono">05</span>
+            <h3 style="margin-bottom: 0.4rem;">Toko Multi-Halaman</h3>
+            <p class="gaya-meta mono">Melody — alat musik &amp; audio</p>
+            <p style="margin-bottom: 0.9rem;">Enam halaman untuk usaha yang punya banyak barang: beranda dengan hero besar, baris kategori, deretan unggulan, alasan memilih, merek yang dijual, ulasan singkat, sampai band ajakan. Katalog jadi bintang utama. Terang, bersih, aksen oranye hangat. Cocok untuk toko alat musik, elektronik, atau ritel dengan daftar produk panjang.</p>
+            <div class="gaya-swatch" aria-hidden="true">
+              <span style="background:#F8F9FA"></span><span style="background:#F4A261"></span><span style="background:#E76F51"></span><span style="background:#1A1A2E"></span>
+            </div>
+            <a href="/demo/business/" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%; font-size:0.9rem; padding:0.7rem 1rem;">Lihat Website</a>
+          </article>
+
+        </div>
+
+        <div class="reveal" style="--d:.05s; margin-top: 3rem; padding: 1.5rem 2rem; border-radius: var(--radius-sm); border: 1px dashed rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.05); display: flex; gap: 1.2rem; align-items: flex-start;">
+          <div style="color: var(--accent-2); flex-shrink: 0; margin-top: 0.2rem;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </div>
+          <div>
+            <h4 style="font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem;">Suka salah satu gayanya?</h4>
+            <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin: 0;">Sebutkan nomornya saat menghubungi saya. Warna, teks, foto, halaman, dan daftar produk pada contoh ini memang dibuat agar bisa diganti-ganti mengikuti bisnis Anda — jadi gayanya tetap sama, isinya milik bisnis Anda. Mau versi satu halaman? <a href="/demo/starter.html">Lihat contoh gaya satu halaman</a>. Butuh yang lebih dalam? <a href="/demo/premium.html">Lihat contoh premium</a>, atau kembali ke <a href="/demo/">daftar semua contoh website</a>.</p>
+            <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.1rem;">
+              <a href="https://wa.me/6283832375981" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:0.9rem; padding:0.7rem 1.2rem;">Pesan via WhatsApp</a>
+              <a href="/service.html" class="btn btn-ghost" style="font-size:0.9rem; padding:0.7rem 1.2rem;">Lihat paket harga</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/index.html" class="nav-logo">Yuki<span class="logo-dot">.</span></a>
+          <p>Web Developer &amp; Designer — Bandung, Indonesia.</p>
+        </div>
+        <ul class="footer-nav">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/about.html">Tentang</a></li>
+          <li><a href="/service.html">Layanan</a></li>
+          <li><a href="/portofolio.html">Portfolio</a></li>
+          <li><a href="/contact.html">Kontak</a></li>
+        </ul>
+        <div class="socials">
+          <a href="mailto:yukimizustore@gmail.com" class="social-link" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> Yuki. Dibangun dari nol dengan HTML, CSS &amp; JavaScript.</p>
+        <a href="/service.html" class="to-top mono">Kembali ke layanan &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/script.js" defer></script>
+</body>
+</html>

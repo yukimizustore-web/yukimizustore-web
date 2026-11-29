@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id" data-app="customer">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../assets/js/customer-theme.js"></script>
+  <title data-site-title="Checkout — {name}" data-site-text="checkout.pageTitle">Checkout — Mizu Café</title>
+  <meta name="description" content="Lengkapi data pesananmu dan periksa sebelum dikirim." data-site-text="checkout.pageDescription">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/customer.css">
+  <link rel="stylesheet" href="../assets/css/customer-premium.css">
+  <script src="../assets/js/site.js"></script>
+  <link rel="stylesheet" href="../assets/css/gaya.css" />
+  <script src="../assets/js/gaya-init.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar" aria-label="Navigasi utama" data-site-text-aria-label="nav.mainLabel">
+    <div class="container">
+      <a href="index.html" class="navbar-brand" data-site="brand">Mizu <em>Café</em></a>
+      <ul class="navbar-nav">
+        <li><a href="menu.html"><span class="nav-link-text" data-site-text="nav.menuLink">Menu</span></a></li>
+        <li><a href="cart.html" class="cart-btn active" aria-label="Keranjang belanja" data-site-text-aria-label="nav.cartLabel">
+          <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container container--narrow">
+      <!-- Back link -->
+      <a href="cart.html" class="back-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span data-site-text="checkout.backLink">Kembali ke Pesanan</span>
+      </a>
+
+      <!-- Header -->
+      <header class="page-header">
+        <p class="section-eyebrow" data-site-text="checkout.eyebrow">Checkout · Langkah 1 dari 2</p>
+        <h1 data-site-text="checkout.title">Checkout</h1>
+        <p class="page-header-meta" data-site-text="checkout.subtitle">Lengkapi data di bawah, lalu periksa kembali pesananmu.</p>
+      </header>
+
+      <!-- ===== STEP 1: FORM ===== -->
+      <div id="checkout-form-step" class="checkout-layout">
+        <form id="checkout-form" novalidate>
+          <!-- Informasi customer -->
+          <section class="form-section">
+            <h2 class="form-section-title" data-site-text="checkout.youTitle">Informasi Kamu</h2>
+
+            <div class="form-group">
+              <label class="form-label" for="customer_name" data-site-text="checkout.nameLabel">Nama</label>
+              <input type="text" id="customer_name" name="customer_name" class="form-input"
+                     placeholder="Nama kamu" data-site-text-placeholder="checkout.namePlaceholder" autocomplete="name">
+              <span class="form-error" id="customer_name-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="customer_phone" data-site-text="checkout.phoneLabel">Nomor WhatsApp</label>
+              <input type="tel" id="customer_phone" name="customer_phone" class="form-input"
+                     placeholder="08xxxxxxxxxx" data-site-text-placeholder="checkout.phonePlaceholder" autocomplete="tel">
+              <span class="form-error" id="customer_phone-error" role="alert"></span>
+            </div>
+          </section>
+
+          <!-- Tipe pesanan -->
+          <section class="form-section">
+            <h2 class="form-section-title" data-site-text="checkout.typeTitle">Tipe Pesanan</h2>
+
+            <div class="form-group" id="order-type-group" role="radiogroup" aria-label="Tipe pesanan" data-site-text-aria-label="checkout.typeGroupLabel">
+              <div class="radio-card-grid">
+                <label class="radio-card">
+                  <input type="radio" name="order_type" value="dine_in">
+                  <span class="radio-card-box">
+                    <span class="radio-card-title" data-site-text="checkout.dineIn">Makan di tempat</span>
+                    <span class="radio-card-desc" data-site-text="checkout.dineInDesc">Pesanan diantar ke mejamu</span>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="order_type" value="takeaway">
+                  <span class="radio-card-box">
+                    <span class="radio-card-title" data-site-text="checkout.takeaway">Bawa pulang</span>
+                    <span class="radio-card-desc" data-site-text="checkout.takeawayDesc">Ambil di kasir setelah siap</span>
+                  </span>
+                </label>
+              </div>
+              <span class="form-error" role="alert"></span>
+            </div>
+
+            <div class="form-group" id="table-field" hidden>
+              <label class="form-label" for="table_number" data-site-text="checkout.tableLabel">Nomor Meja</label>
+              <input type="text" id="table_number" name="table_number" class="form-input"
+                     placeholder="Contoh: 07" data-site-text-placeholder="checkout.tablePlaceholder" inputmode="numeric">
+              <span class="form-error" id="table_number-error" role="alert"></span>
+            </div>
+          </section>
+
+          <!-- Catatan -->
+          <section class="form-section">
+            <h2 class="form-section-title"><span data-site-text="checkout.noteTitle">Catatan</span> <span class="form-optional" data-site-text="checkout.noteOptional">(opsional)</span></h2>
+            <div class="form-group">
+              <label class="form-label" for="customer_note" data-site-text="checkout.noteLabel">Ada permintaan khusus?</label>
+              <textarea id="customer_note" name="customer_note" class="form-input form-textarea" rows="3"
+                        placeholder="Contoh: tanpa es, saus dipisah, atau lainnya..." data-site-text-placeholder="checkout.notePlaceholder"></textarea>
+            </div>
+          </section>
+
+          <!-- Pembayaran -->
+          <section class="form-section">
+            <h2 class="form-section-title" data-site-text="checkout.paymentTitle">Pembayaran</h2>
+
+            <div class="form-group" id="payment-group" role="radiogroup" aria-label="Metode pembayaran" data-site-text-aria-label="checkout.paymentGroupLabel">
+              <div class="radio-card-grid">
+                <label class="radio-card">
+                  <input type="radio" name="payment_method" value="cash">
+                  <span class="radio-card-box">
+                    <span class="radio-card-title" data-site-text="checkout.cash">Bayar di Kasir</span>
+                    <span class="radio-card-desc" id="cash-desc" data-site-text="checkout.cashDesc">Bayar setelah pesanan siap.</span>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="payment_method" value="qris">
+                  <span class="radio-card-box">
+                    <span class="radio-card-title" data-site-text="checkout.qris">QRIS / E-Wallet / Transfer Bank</span>
+                    <span class="radio-card-desc" data-site-text="checkout.qrisDesc">Bayar online melalui halaman pembayaran aman (QRIS, SeaBank, e-wallet, atau kartu bila tersedia). Nominal mengikuti total tagihan.</span>
+                  </span>
+                </label>
+              </div>
+              <span class="form-error" role="alert"></span>
+            </div>
+
+            <p class="demo-notice" data-site-text="checkout.demoNotice">Metode pembayaran ini masih dalam mode demo.</p>
+          </section>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" data-site-text="checkout.checkButton">Periksa Pesanan</button>
+        </form>
+
+        <!-- Ringkasan di sidebar -->
+        <aside class="summary-card" id="checkout-summary" aria-label="Ringkasan pesanan" data-site-text-aria-label="cart.summaryLabel">
+          <h2 class="summary-title" data-site-text="cart.summaryTitle">Ringkasan Pesanan</h2>
+          <div class="checkout-items" id="checkout-items">
+            <!-- Diisi oleh JavaScript -->
+          </div>
+          <div class="summary-row">
+            <span data-site-text="cart.subtotal">Subtotal</span>
+            <span data-summary="subtotal">Rp0</span>
+          </div>
+          <div class="summary-row">
+            <span data-site-text="cart.fee">Biaya layanan</span>
+            <span data-summary="fee">Rp0</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span data-site-text="cart.total">Total</span>
+            <span data-summary="total">Rp0</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ===== STEP 2: REVIEW ===== -->
+      <div id="review-step" class="review-step" hidden>
+        <div class="review-card">
+          <p class="section-eyebrow" data-site-text="checkout.reviewEyebrow">Langkah 2 dari 2</p>
+          <h2 data-site-text="checkout.reviewTitle">Periksa Pesananmu</h2>
+          <p class="review-subtitle" data-site-text="checkout.reviewSubtitle">Pastikan semuanya sudah sesuai sebelum melanjutkan.</p>
+
+          <div class="review-grid">
+            <div class="review-row">
+              <span class="review-label" data-site-text="checkout.reviewName">Nama</span>
+              <span class="review-value" id="review-name"></span>
+            </div>
+            <div class="review-row">
+              <span class="review-label" data-site-text="checkout.reviewPhone">WhatsApp</span>
+              <span class="review-value" id="review-phone"></span>
+            </div>
+            <div class="review-row">
+              <span class="review-label" data-site-text="checkout.reviewType">Tipe pesanan</span>
+              <span class="review-value" id="review-order-type"></span>
+            </div>
+            <div class="review-row">
+              <span class="review-label" id="review-table-label">Meja</span>
+              <span class="review-value" id="review-table"></span>
+            </div>
+            <div class="review-row">
+              <span class="review-label" data-site-text="checkout.reviewPayment">Pembayaran</span>
+              <span class="review-value" id="review-payment"></span>
+            </div>
+            <div class="review-row">
+              <span class="review-label" data-site-text="checkout.reviewNote">Catatan</span>
+              <span class="review-value" id="review-note"></span>
+            </div>
+          </div>
+
+          <div class="review-items-wrap">
+            <h3 class="review-items-title" data-site-text="checkout.itemsTitle">Item Pesanan</h3>
+            <div id="review-items">
+              <!-- Diisi oleh JavaScript -->
+            </div>
+          </div>
+
+          <div class="summary-card summary-card--flat" id="review-summary">
+            <div class="summary-row">
+              <span data-site-text="cart.subtotal">Subtotal</span>
+              <span data-summary="subtotal">Rp0</span>
+            </div>
+            <div class="summary-row">
+              <span data-site-text="cart.fee">Biaya layanan</span>
+              <span data-summary="fee">Rp0</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span data-site-text="cart.total">Total</span>
+              <span data-summary="total">Rp0</span>
+            </div>
+          </div>
+
+          <p class="submit-error" id="submit-error" role="alert" hidden></p>
+
+          <div class="review-actions">
+            <button type="button" id="review-back" class="btn btn-outline btn-lg" data-site-text="checkout.backEdit">Kembali Edit</button>
+            <button type="button" id="review-confirm" class="btn btn-primary btn-lg" data-site-text="checkout.confirmButton">Lanjutkan Pesanan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand" data-site="name">Mizu Café</span>
+        <p data-site-text="footer.copyright">&copy; 2026 Mizu Café</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/checkout.js"></script>
+  <script src="../assets/js/customer-motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Melody Music Store — Gitar, drum, keyboard, dan aksesoris dari merek terpercaya. Bisa lihat dulu di showroom.">
+  <title>Melody Music Store — Cari Alat Musik? Ke Sini Aja.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo">
+        <img src="assets/icons/favicon.png" alt="melody music store logo" class="logo-img">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="./" class="nav-link active">Beranda</a></li>
+        <li><a href="products.html" class="nav-link">Katalog</a></li>
+        <li><a href="about.html" class="nav-link">Tentang</a></li>
+        <li><a href="testimonials.html" class="nav-link">Testimoni</a></li>
+        <li><a href="contact.html" class="nav-link">Kontak</a></li>
+        <li><a href="https://wa.me/6283832375981?text=Halo%20Melody%2C%20saya%20mau%20tanya%20tentang..." target="_blank" class="btn btn-sm btn-primary">Chat WA</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero hero-home">
+    <div class="hero-bg">
+      <img src="assets/images/hsbg1.jpg" alt="Showroom Melody Music Store" loading="eager">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <h1 class="hero-title fade-in">Gitar Impianmu Ada di Sini.<br>Main Dulu, Bayar Nanti.</h1>
+      <p class="hero-subtitle fade-in">Gitar, drum, keyboard, dan aksesoris dari merek terpercaya. Bisa lihat dulu di showroom, coba suaranya, baru putuskan. Gak cocok? Gak usah beli.</p>
+      <div class="hero-cta fade-in">
+        <a href="products.html" class="btn btn-primary">Jelajahi Katalog</a>
+        <a href="contact.html" class="btn btn-secondary">Kunjungi Showroom</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section categories">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Kategori</span>
+        <h2 class="section-title">Mulai dari Sini</h2>
+      </div>
+      <div class="category-grid">
+        <a href="products.html?cat=gitar" class="category-card fade-in">
+          <div class="cat-icon">🎸</div>
+          <h3>Gitar & Bass</h3>
+          <span class="cat-count">124 item</span>
+        </a>
+        <a href="products.html?cat=drum" class="category-card fade-in">
+          <div class="cat-icon">🥁</div>
+          <h3>Drum & Perkusi</h3>
+          <span class="cat-count">45 item</span>
+        </a>
+        <a href="products.html?cat=keyboard" class="category-card fade-in">
+          <div class="cat-icon">🎹</div>
+          <h3>Keyboard & Piano</h3>
+          <span class="cat-count">67 item</span>
+        </a>
+        <a href="products.html?cat=ampli" class="category-card fade-in">
+          <div class="cat-icon">🔊</div>
+          <h3>Ampli & Sound</h3>
+          <span class="cat-count">89 item</span>
+        </a>
+        <a href="products.html?cat=aksesoris" class="category-card fade-in">
+          <div class="cat-icon">🎸</div>
+          <h3>Aksesoris</h3>
+          <span class="cat-count">200+ item</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section featured">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Produk Unggulan</span>
+        <h2 class="section-title">Yang Lagi Ramai Dicari</h2>
+      </div>
+      <div class="product-grid">
+        <article class="product-card fade-in">
+          <div class="product-img">
+            <img src="assets/images/yamahafg800.jpg" alt="Yamaha FG800" loading="lazy">
+            <span class="badge badge-ready">Ready</span>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Gitar Akustik</span>
+            <h3>Yamaha FG800</h3>
+            <p class="product-price">Rp2.500.000</p>
+            <a href="product-detail.html?id=fg800" class="btn btn-outline btn-sm">Lihat Detail</a>
+          </div>
+        </article>
+        <article class="product-card fade-in">
+          <div class="product-img">
+            <img src="assets/images/fenderplayer.jpg" alt="Fender Stratocaster" loading="lazy">
+            <span class="badge badge-ready">Ready</span>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Gitar Elektrik</span>
+            <h3>Fender Player Stratocaster</h3>
+            <p class="product-price">Rp8.900.000</p>
+            <a href="product-detail.html?id=stratocaster" class="btn btn-outline btn-sm">Lihat Detail</a>
+          </div>
+        </article>
+        <article class="product-card fade-in">
+          <div class="product-img">
+            <img src="assets/images/rolandfp30x.jpg" alt="Roland FP-30X" loading="lazy">
+            <span class="badge badge-preorder">Pre-order</span>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Digital Piano</span>
+            <h3>Roland FP-30X</h3>
+            <p class="product-price">Rp6.200.000</p>
+            <a href="product-detail.html?id=fp30x" class="btn btn-outline btn-sm">Lihat Detail</a>
+          </div>
+        </article>
+        <article class="product-card fade-in">
+          <div class="product-img">
+            <img src="assets/images/zildjiancustomset.jpg" alt="Zildjian A Custom" loading="lazy">
+            <span class="badge badge-ready">Ready</span>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Cymbal Drum</span>
+            <h3>Zildjian A Custom Set</h3>
+            <p class="product-price">Rp3.100.000</p>
+            <a href="product-detail.html?id=zildjian" class="btn btn-outline btn-sm">Lihat Detail</a>
+          </div>
+        </article>
+        <article class="product-card fade-in">
+          <div class="product-img">
+            <img src="assets/images/bossds1distortion.jpg" alt="Boss DS-1" loading="lazy">
+            <span class="badge badge-ready">Ready</span>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Efek Gitar</span>
+            <h3>Boss DS-1 Distortion</h3>
+            <p class="product-price">Rp850.000</p>
+            <a href="product-detail.html?id=ds1" class="btn btn-outline btn-sm">Lihat Detail</a>
+          </div>
+        </article>
+        <article class="product-card fade-in">
+          <div class="product-img">
+            <img src="assets/images/pearlroadshow.jpg" alt="Pearl Roadshow" loading="lazy">
+            <span class="badge badge-ready">Ready</span>
+          </div>
+          <div class="product-info">
+            <span class="product-cat">Drum Set</span>
+            <h3>Pearl Roadshow Drum Kit</h3>
+            <p class="product-price">Rp4.500.000</p>
+            <a href="product-detail.html?id=pearl" class="btn btn-outline btn-sm">Lihat Detail</a>
+          </div>
+        </article>
+      </div>
+      <div class="section-footer fade-in">
+        <a href="products.html" class="btn btn-primary">Lihat Semua Produk</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="section why">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Keunggulan</span>
+        <h2 class="section-title">Beli di Melody, Beda Rasanya</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card fade-in">
+          <div class="why-icon">🎸</div>
+          <h3>Bisa Coba Langsung</h3>
+          <p>Gak usah nebak-nebak dari foto. Datang, pegang, dengerin suaranya. Staf kami siap tuning dan jelasin fitur.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">💳</div>
+          <h3>Cicilan 0% 12 Bulan</h3>
+          <p>Bisa pakai kartu kredit dari berbagai bank. Proses cepat, gak pake ribet administrasi.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">🛡️</div>
+          <h3>Garansi Resmi Distributor</h3>
+          <p>Bukan barang abal atau gray market. Servis dan suku cadang terjamin.</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="why-icon">🔧</div>
+          <h3>After-Sales Dipegang Teguh</h3>
+          <p>Ada masalah setelah beli? Bawa balik ke sini. Kami bantu koordinasi dengan service center resmi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section class="section brands">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Merek</span>
+        <h2 class="section-title">Merek yang Kami Bawa</h2>
+      </div>
+      <div class="brands-marquee fade-in">
+        <div class="brands-track">
+          <span class="brand-logo">FENDER</span>
+          <span class="brand-logo">YAMAHA</span>
+          <span class="brand-logo">ROLAND</span>
+          <span class="brand-logo">GIBSON</span>
+          <span class="brand-logo">PEARL</span>
+          <span class="brand-logo">MAPEX</span>
+          <span class="brand-logo">ZILDJIAN</span>
+          <span class="brand-logo">BOSS</span>
+          <span class="brand-logo">MARSHALL</span>
+          <span class="brand-logo">KORG</span>
+          <span class="brand-logo">CASIO</span>
+          <span class="brand-logo">IBANEZ</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="brand-logo">FENDER</span>
+          <span class="brand-logo">YAMAHA</span>
+          <span class="brand-logo">ROLAND</span>
+          <span class="brand-logo">GIBSON</span>
+          <span class="brand-logo">PEARL</span>
+          <span class="brand-logo">MAPEX</span>
+          <span class="brand-logo">ZILDJIAN</span>
+          <span class="brand-logo">BOSS</span>
+          <span class="brand-logo">MARSHALL</span>
+          <span class="brand-logo">KORG</span>
+          <span class="brand-logo">CASIO</span>
+          <span class="brand-logo">IBANEZ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Preview -->
+  <section class="section testimonials-preview">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Testimoni</span>
+        <h2 class="section-title">Kata Mereka yang Sudah Beli</h2>
+      </div>
+      <div class="testi-carousel" id="testiCarousel">
+        <div class="testi-track">
+          <div class="testi-card fade-in">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Saya beli gitar pertama untuk anak saya di sini. Stafnya sabar banget njelasin perbedaan nylon dan steel string. Anak saya sekarang rajin latihan. Puas!"</p>
+            <div class="testi-author">
+              <img src="assets/images/andiprofil.jpg" alt="Andi" loading="lazy">
+              <div>
+                <strong>Andi</strong>
+                <span>Jakarta</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card fade-in">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Drum set yang saya cari lagi kosong, tapi mereka bantu pre-order dan update status tiap minggu. Transparan dan amanah."</p>
+            <div class="testi-author">
+              <img src="assets/images/rinaprofil.jpg" alt="Rina" loading="lazy">
+              <div>
+                <strong>Rina</strong>
+                <span>Bandung</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card fade-in">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Harganya sama dengan online, tapi di sini saya bisa coba dulu. Plus dapet tas gitar gratis. Mantap."</p>
+            <div class="testi-author">
+              <img src="assets/images/miraprofil.jpg" alt="Mira" loading="lazy">
+              <div>
+                <strong>Mira</strong>
+                <span>Tangerang</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-footer fade-in">
+        <a href="testimonials.html" class="btn btn-outline">Baca Semua Testimoni</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="cta-bg">
+      <img src="assets/images/showroombg.jpg" alt="Showroom interior" loading="lazy">
+      <div class="cta-overlay"></div>
+    </div>
+    <div class="container cta-content">
+      <h2 class="fade-in">Gak Yakin Mau Beli Apa?</h2>
+      <p class="fade-in">Datang aja ke showroom kami di Jl. Sudirman No. 45. Staf kami siap bantu pilih alat yang cocok sama kebutuhan dan budgetmu. Gratis konsultasi, kok. Gak ada kewajiban beli kalau belum yakin.</p>
+      <a href="contact.html" class="btn btn-primary fade-in">Cek Lokasi Showroom</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./" class="logo">
+            <span class="logo-icon">🎸</span>
+            <span class="logo-text">Melody</span>
+          </a>
+          <p>Alat musik berkualitas, harga yang masuk akal.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Kategori</h4>
+          <ul>
+            <li><a href="products.html?cat=gitar">Gitar & Bass</a></li>
+            <li><a href="products.html?cat=drum">Drum & Perkusi</a></li>
+            <li><a href="products.html?cat=keyboard">Keyboard & Piano</a></li>
+            <li><a href="products.html?cat=ampli">Ampli & Sound</a></li>
+            <li><a href="products.html?cat=aksesoris">Aksesoris</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Informasi</h4>
+          <ul>
+            <li><a href="about.html">Tentang Kami</a></li>
+            <li><a href="testimonials.html">Testimoni</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+            <li><a href="contact.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Kontak</h4>
+          <p>📍 Jl. Sudirman No. 45, Jakarta Pusat</p>
+          <p>📱 0838-3237-5981</p>
+          <p>💬 WA: 0838-3237-5981</p>
+          <p>📸 @melodymusicstore</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Melody Music Store. Dibuat oleh <a href="#">Yuki Mizu</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

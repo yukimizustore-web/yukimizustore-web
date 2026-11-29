@@ -1,0 +1,84 @@
+/* ============================================================
+   BAGIAN DINAMIS DARI BUILDER — gaya "Lembar Kerja"
+   Section tambahan hasil konfigurator memakai bahasa visual
+   yang sama: garis rambut, label kapital, tanpa kartu membulat.
+   ============================================================ */
+
+.yk-section {
+  padding-block: clamp(48px, 6vw, 84px);
+  border-top: 1px solid var(--latte);
+}
+
+.yk-section .section-header { max-width: 720px; margin-bottom: 34px; }
+
+.yk-section .yk-body {
+  max-width: 62ch;
+  color: rgba(38, 48, 43, 0.82);
+  font-size: 1.02rem;
+}
+
+.yk-body.yk-size-sm { font-size: 0.95rem; }
+.yk-body.yk-size-md { font-size: 1.05rem; }
+.yk-body.yk-size-lg { font-size: 1.2rem; }
+
+.yk-section.yk-align-left .section-header { margin-right: auto; text-align: left; }
+.yk-section.yk-align-left .yk-body { margin-right: 0; }
+
+/* Kartu tambahan (tipe "cards") ditata seperti lembar bernomor. */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0;
+  margin-top: 8px;
+  border-top: 2px solid var(--coffee);
+}
+
+.why-card {
+  padding: 22px 22px 26px;
+  border-bottom: 1px solid var(--latte);
+  border-right: 1px solid var(--latte);
+}
+
+.why-card:last-child { border-right: 0; }
+
+.why-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  margin: 0 0 10px;
+}
+
+.why-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgba(38, 48, 43, 0.76);
+}
+
+/* Nada latar yang bisa dipilih di dashboard. */
+.yk-section.yk-tone-soft { background-color: var(--milk); }
+
+.yk-section.yk-tone-accent {
+  background-color: var(--espresso);
+  border-top-color: rgba(248, 246, 241, 0.24);
+}
+
+.yk-section.yk-tone-accent .section-title,
+.yk-section.yk-tone-accent .section-label { color: var(--milk); }
+.yk-section.yk-tone-accent .section-label { color: rgba(248, 246, 241, 0.62); }
+.yk-section.yk-tone-accent .yk-body,
+.yk-section.yk-tone-accent .why-card p { color: rgba(248, 246, 241, 0.78); }
+.yk-section.yk-tone-accent .why-card { border-color: rgba(248, 246, 241, 0.24); }
+.yk-section.yk-tone-accent .why-grid { border-top-color: rgba(248, 246, 241, 0.6); }
+
+/* Tempat foto menu/layanan yang belum diisi. */
+.menu-img.is-empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  background-color: var(--milk);
+  border: 1px solid var(--latte);
+  color: rgba(38, 48, 43, 0.55);
+  font-size: 0.78rem;
+  font-style: italic;
+  text-align: center;
+  padding: 8px;
+}

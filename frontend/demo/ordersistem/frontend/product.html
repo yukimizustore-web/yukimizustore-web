@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Detail menu — pindah halaman</title>
+  <link rel="canonical" href="customer/product.html">
+  <!-- Halaman lama di akar belum selesai; versi yang jadi ada di customer/.
+       Query (mis. ?table=5 dari QR meja) ikut dipindahkan. -->
+  <script>
+    location.replace('customer/product.html' + location.search + location.hash);
+  </script>
+  <meta http-equiv="refresh" content="0; url=customer/product.html">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101413; color: #f4f1ea;
+           font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; padding: 24px; }
+    a { color: #e0a526; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Halaman ini sudah pindah.</p>
+    <p><a href="customer/product.html">Lanjut ke detail menu →</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RuangServer — portofolio satu orang yang mengurus server sendiri. Catatan perjalanan dari tunnel gratisan sampai infrastruktur milik sendiri, plus paket yang tersedia.">
+  <title>RuangServer — Satu Orang, Banyak Server</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%3C/svg%3E">
+</head>
+<body class="theme-console">
+
+  <div class="topline" id="navbar">
+    <div class="container topline-inner">
+      <a href="#beranda" class="brand">
+        <span class="brand-mark">RuangServer</span>
+        <span class="brand-tag">/ 1 orang</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka daftar bagian"><span></span><span></span><span></span></button>
+      <nav class="nav-list" id="navMenu">
+        <a href="#log" class="nav-link">Log</a>
+        <a href="#paket" class="nav-link">Paket</a>
+        <a href="#meter" class="nav-link">Kondisi</a>
+        <a href="#kasus" class="nav-link">Kasus</a>
+        <a href="#bench" class="nav-link">Bench</a>
+        <a href="#kontak" class="nav-link">Kontak</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="console" id="beranda">
+    <div class="console-shell fade-up">
+      <div class="console-chrome">
+        <span class="dot dot-a"></span><span class="dot dot-b"></span><span class="dot dot-c"></span>
+        <span class="chrome-title">ruang@server:~/cerita</span>
+      </div>
+      <div class="console-body">
+        <p class="cline"><span class="cl-prompt">$</span> whoami</p>
+        <p class="cline c-out">Operator tunggal. Bukan tim, bukan agensi.</p>
+        <p class="cline"><span class="cl-prompt">$</span> cat jurusan.txt</p>
+        <p class="cline c-out">Awalnya salah masuk jurusan. Yang bikin kepukul: satu server kecil yang tidak pernah mati.</p>
+        <p class="cline"><span class="cl-prompt">$</span> ls ./yang-sedang-berjalan</p>
+        <p class="cline c-out c-cols">vps-14/ · tunnel-jkt/ · backup-harian/ · tiket-tunggu(3)</p>
+        <p class="cline"><span class="cl-prompt">$</span> ./sapa --tamu</p>
+        <h1 class="console-title">Salah Masuk Jurusan,<br>Bener Lagi Ngoprek Server.</h1>
+        <p class="console-text">Dari pingin punya web sendiri, jadi tunnel gratisan, jadi Linux tiap malam, jadi RuangServer: infrastruktur kecil yang saya rawat sendiri, dengan catatan yang bisa dibaca siapa pun.</p>
+        <div class="console-actions">
+          <a class="btn btn-solid" href="https://wa.me/6283832375981?text=Halo%20RuangServer%2C%20saya%20mau%20tanya%20paket%20yang%20tersedia..." target="_blank">Chat soal paket</a>
+          <a class="btn btn-line" href="#log">Baca log perjalanan</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="console-plate fade-up">
+      <img src="assets/images/s-hero.jpg" alt="Deret rak server kecil di ruangan kerja" loading="eager">
+      <p class="plate-note">Rak di kamar belakang — empat mesin, satu UPS, satu orang yang begadang.</p>
+    </aside>
+  </header>
+
+  <section class="log" id="log">
+    <div class="container log-grid">
+      <div class="log-head">
+        <p class="sec-num">01 / log</p>
+        <h2 class="section-title">Riwayat yang Membawa Sini</h2>
+        <p class="sec-lead">Saya tulis seperti changelog perangkat lunak: versi, tahun, dan apa yang berubah. Tidak ada yang dilompati.</p>
+      </div>
+      <ol class="log-track">
+        <li class="log-entry fade-up">
+          <span class="log-ver">v0.1</span>
+          <div class="log-main">
+            <h3>Tunnel gratisan &amp; port 22</h3>
+            <p>Mahasiswa yang cuma ingin situsnya bisa diakses dari luar: ngrok, ssh tunnel, dan laptop yang tidak boleh tidur.</p>
+          </div>
+          <span class="log-year">2018</span>
+        </li>
+        <li class="log-entry fade-up">
+          <span class="log-ver">v0.6</span>
+          <div class="log-main">
+            <h3>Linux tiap malam</h3>
+            <p>VPS sewa pertama. Belajar nginx, systemd, dan bahwa backup yang belum dicoba itu bukan backup.</p>
+          </div>
+          <span class="log-year">2020</span>
+        </li>
+        <li class="log-entry fade-up">
+          <span class="log-ver">v1.4</span>
+          <div class="log-main">
+            <h3>Freelance mengurus infrastruktur</h3>
+            <p>Titip kerja di dua tim: migrasi data, penahan lonjakan traffic, dan merapikan server yang ditinggal pembuatnya.</p>
+          </div>
+          <span class="log-year">2022</span>
+        </li>
+        <li class="log-entry fade-up">
+          <span class="log-ver">v3.0</span>
+            <div class="log-main">
+            <h3>RuangServer berdiri sendiri</h3>
+            <p>Mesin milik sendiri, jaringan sendiri, dan paket yang isinya benar-benar bisa saya pegang seorang diri.</p>
+          </div>
+          <span class="log-year">2024</span>
+        </li>
+      </ol>
+      <figure class="log-figure fade-up">
+        <img src="assets/images/s-about.jpg" alt="Meja kerja dengan monitor terminal dan catatan" loading="lazy">
+        <figcaption>Meja tempat semua log ini ditulis.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="rack" id="paket">
+    <div class="container">
+      <div class="rack-head fade-up">
+        <p class="sec-num">02 / paket</p>
+        <h2 class="section-title">Yang Tersedia di Rak</h2>
+        <p class="sec-lead">Harganya bulanan, dalam rupiah, dan tidak termasuk lisensi aplikasi pihak ketiga. Kapasitas menyesuaikan mesin yang benar-benar ada — kalau penuh, saya tulis penuh.</p>
+      </div>
+
+      <div class="rack-table">
+        <article class="rack-slot fade-up">
+          <span class="rack-code">01</span>
+          <div class="rack-main">
+            <h3>Satu — 1 vCPU / 1 GB</h3>
+            <p class="menu-desc">Untuk web pribadi, dashboard kecil, atau bot yang harus hidup 24 jam. NVMe 20 GB, bandwidth 1 TB.</p>
+          </div>
+          <span class="menu-price">Rp65.000/bln</span>
+        </article>
+        <article class="rack-slot fade-up">
+          <span class="rack-code">02</span>
+          <div class="rack-main">
+            <h3>Dua — 2 vCPU / 4 GB</h3>
+            <p class="menu-desc">Toko kecil dengan tim back office. NVMe 40 GB, backup harian 7 hari, port dedicated kalau perlu.</p>
+          </div>
+          <span class="menu-price">Rp180.000/bln</span>
+        </article>
+        <article class="rack-slot fade-up">
+          <span class="rack-code">03</span>
+          <div class="rack-main">
+            <h3>Tiga — 4 vCPU / 8 GB</h3>
+            <p class="menu-desc">Aplikasi internal dan database bersama. NVMe 80 GB, snapshot jam-jaman, pendampingan setup.</p>
+          </div>
+          <span class="menu-price">Rp390.000/bln</span>
+        </article>
+        <article class="rack-slot fade-up">
+          <span class="rack-code">04</span>
+          <div class="rack-main">
+            <h3>Tunnel Only</h3>
+            <p class="menu-desc">Kalau Anda sudah punya server dan cuma butuh jalur aman dari kantor ke produksi. Konfigurasi + dokumentasi.</p>
+          </div>
+          <span class="menu-price">Rp150.000 sekali</span>
+        </article>
+        <article class="rack-slot fade-up">
+          <span class="rack-code">05</span>
+          <div class="rack-main">
+            <h3>Rawat Harian</h3>
+            <p class="menu-desc">Pemantauan, patch bulanan, dan respons kalau ada yang mati. Kuat sampai tiga mesin per pelanggan.</p>
+          </div>
+          <span class="menu-price">Rp250.000/bln</span>
+        </article>
+        <article class="rack-slot fade-up">
+          <span class="rack-code">06</span>
+          <div class="rack-main">
+            <h3>Migrasi Sekali Jalan</h3>
+            <p class="menu-desc">Pindah dari provider lama tanpa downtime panjang: replikasi, uji, lalu potong DNS di jam sepi.</p>
+          </div>
+          <span class="menu-price">Mulai Rp900.000</span>
+        </article>
+      </div>
+
+      <p class="rack-foot">Kapasitas berubah mengikuti mesin yang ada. Chat untuk mengecek slot bulan ini.</p>
+    </div>
+  </section>
+
+  <section class="meterboard" id="meter">
+    <div class="container meter-grid">
+      <div class="meter-head fade-up">
+        <p class="sec-num">03 / kondisi</p>
+        <h2 class="section-title">Angka yang Saya Pegang</h2>
+        <p class="sec-lead">Diukur dari panel pemantau sendiri, angka tiga puluh hari terakhir.</p>
+      </div>
+      <ul class="meter-list">
+        <li class="meter fade-up">
+          <div class="meter-top"><span class="meter-name">Uptime mesin</span><span class="meter-value">99,94%</span></div>
+          <div class="meter-bar"><span class="meter-fill" style="width: 99%"></span></div>
+          <p class="meter-note">Dua jeda terjadwal untuk pembaruan kernel.</p>
+        </li>
+        <li class="meter fade-up">
+          <div class="meter-top"><span class="meter-name">Latensi rata-rata Jakarta</span><span class="meter-value">18 ms</span></div>
+          <div class="meter-bar"><span class="meter-fill" style="width: 34%"></span></div>
+          <p class="meter-note">Dari tiga titik uji di Jam 2 siang.</p>
+        </li>
+        <li class="meter fade-up">
+          <div class="meter-top"><span class="meter-name">Tiket ditutup &lt; 12 jam</span><span class="meter-value">86%</span></div>
+          <div class="meter-bar"><span class="meter-fill" style="width: 86%"></span></div>
+          <p class="meter-note">Sisanya kasus butuh pemulihan data besar.</p>
+        </li>
+        <li class="meter fade-up">
+          <div class="meter-top"><span class="meter-name">Backup teruji restore</span><span class="meter-value">12/12</span></div>
+          <div class="meter-bar"><span class="meter-fill" style="width: 100%"></span></div>
+          <p class="meter-note">Setiap bulan satu cadangan benar-benar dikembalikan.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="caselog" id="kasus">
+    <div class="container">
+      <div class="case-head fade-up">
+        <p class="sec-num">04 / kasus</p>
+        <h2 class="section-title">Tiga Perkara yang Pernah Saya Bereskan</h2>
+      </div>
+
+      <article class="case-entry fade-up">
+        <header class="case-top">
+          <span class="case-id">#INC-014</span>
+          <h3>Database produksi mengunci tiap pagi</h3>
+          <span class="case-pill">Selesai</span>
+        </header>
+        <div class="case-grid">
+          <div class="case-col">
+            <p class="case-label">Sebelum</p>
+            <p>Laporan harian jalan di mesin yang sama dengan layanan. Jam 06.00 koneksi habis, user pertama malah nemu halaman error.</p>
+          </div>
+          <div class="case-col">
+            <p class="case-label">Sesudah</p>
+            <p>Laporan dipindah ke replika baca, penjadwalan digeser ke 03.00, dan koneksi diberi batas per layanan.</p>
+          </div>
+        </div>
+        <div class="case-shot"><img src="assets/images/s-1.jpg" alt="Grafik pemantauan basis data" loading="lazy"></div>
+      </article>
+
+      <article class="case-entry fade-up">
+        <header class="case-top">
+          <span class="case-id">#INC-027</span>
+          <h3>Pindahan server tanpa mematikan toko</h3>
+          <span class="case-pill">Selesai</span>
+        </header>
+        <div class="case-grid">
+          <div class="case-col">
+            <p class="case-label">Sebelum</p>
+            <p>Provider lama menaikkan harga dua kali lipat. Rencana migrasi sebelumnya: "mati semalam, pagi nyala".</p>
+          </div>
+          <div class="case-col">
+            <p class="case-label">Sesudah</p>
+            <p>Replikasi jalan dua minggu lebih dulu, potong DNS di jam 01.00, tim siaga 40 menit. Transaksi tidak ada yang hilang.</p>
+          </div>
+        </div>
+        <div class="case-shot"><img src="assets/images/s-2.jpg" alt="Terminal menampilkan proses replikasi data" loading="lazy"></div>
+      </article>
+
+      <article class="case-entry fade-up">
+        <header class="case-top">
+          <span class="case-id">#INC-041</span>
+          <h3>Server yang ditinggal pembuatnya</h3>
+          <span class="case-pill">Selesai</span>
+        </header>
+        <div class="case-grid">
+          <div class="case-col">
+            <p class="case-label">Sebelum</p>
+            <p>Tidak ada dokumen, kredensial berpindah-pindah lewat chat, dan satu-satunya orang yang paham sudah tidak di perusahaan.</p>
+          </div>
+          <div class="case-col">
+            <p class="case-label">Sesudah</p>
+            <p>Peta layanan dibuat ulang, kredensial dipindah ke pengelola sandi, dan prosedur pemulihan ditulis satu halaman.</p>
+          </div>
+        </div>
+        <div class="case-shot"><img src="assets/images/s-3.jpg" alt="Dokumentasi infrastruktur tertulis di atas meja" loading="lazy"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="bench" id="bench">
+    <div class="container">
+      <div class="bench-head fade-up">
+        <p class="sec-num">05 / bench</p>
+        <h2 class="section-title">Isi Meja Kerja</h2>
+        <p class="sec-lead">Alat yang dipakai rutin. Yang lain pernah dicoba, tapi tidak saya pegang ke klien.</p>
+      </div>
+      <dl class="tool-list">
+        <div class="tool fade-up"><dt>nginx + certbot</dt><dd>Front door, TLS, dan redirect yang rapikan sekali lalu lupa.</dd></div>
+        <div class="tool fade-up"><dt>systemd + journald</dt><dd>Supervisi layanan; log disimpan 14 hari supaya bisa dibandingkan.</dd></div>
+        <div class="tool fade-up"><dt>Docker Compose</dt><dd>Untuk aplikasi kecil. Bukan kluster, karena yang mengurus satu orang.</dd></div>
+        <div class="tool fade-up"><dt>restic + Backblaze</dt><dd>Cadangan terenkripsi, diuji restore tiap bulan.</dd></div>
+        <div class="tool fade-up"><dt>Uptime Kuma</dt><dd>Papan status dan pemberitahuan ke ponsel.</dd></div>
+        <div class="tool fade-up"><dt>WireGuard</dt><dd>Jalur aman antar mesin dan ke kantor klien.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="workbench fade-up">
+    <div class="container">
+      <ul class="wall-grid">
+        <li class="wall-cell"><img src="assets/images/s-a1.jpg" alt="Monitor terminal di malam hari" loading="lazy"></li>
+        <li class="wall-cell"><img src="assets/images/s-a2.jpg" alt="Kabel jaringan pada switch" loading="lazy"></li>
+        <li class="wall-cell"><img src="assets/images/s-a3.jpg" alt="Catatan tangan skema jaringan" loading="lazy"></li>
+        <li class="wall-cell"><img src="assets/images/s-a4.jpg" alt="Rak mesin dengan label" loading="lazy"></li>
+        <li class="wall-cell"><img src="assets/images/s-a5.jpg" alt="Papan pemantauan status layanan" loading="lazy"></li>
+        <li class="wall-cell"><img src="assets/images/s-a6.jpg" alt="Laptop terbuka di meja kerja kecil" loading="lazy"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="guestbook" id="suara">
+    <div class="container guest-inner">
+      <p class="sec-num guest-num fade-up">06 / suara</p>
+      <ul class="guest-list">
+        <li class="guest-entry fade-up">
+          <span class="guest-mark">AR</span>
+          <div class="guest-body">
+            <p class="guest-quote">Yang saya butuh bukan perusahaan besar, tapi orang yang angkat telepon jam 11 malam. RuangServer itu.</p>
+            <p class="guest-meta">Ardi — pemilik toko online, 4.000 pesanan/bulan</p>
+          </div>
+        </li>
+        <li class="guest-entry fade-up">
+          <span class="guest-mark">SN</span>
+          <div class="guest-body">
+            <p class="guest-quote">Migrasi paling sepi yang pernah kami alami. Tim baru sadar pindah server dari label DNS yang berubah.</p>
+            <p class="guest-meta">Sinta — lead developer, layanan booking</p>
+          </div>
+        </li>
+        <li class="guest-entry fade-up">
+          <span class="guest-mark">BK</span>
+          <div class="guest-body">
+            <p class="guest-quote">Dokumen pemulihannya satu halaman dan benar-benar jalan. Kami sudah tiga kali kehilangan orang IT.</p>
+            <p class="guest-meta">Bagas — operasional klinik</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="peering" id="kontak">
+    <div class="container peering-grid">
+      <div class="peering-copy fade-up">
+        <p class="sec-num">07 / kontak</p>
+        <h2 class="section-title">Kirim Kondisinya, Bukan cuma "Halo"</h2>
+        <p class="sec-lead">Ceritakan apa yang berjalan, apa yang macet, dan kapan harus selesai. Balasan biasanya kurang dari satu hari kerja, berisi pertanyaan — bukan brosur.</p>
+        <ul class="peering-list">
+          <li><a href="https://wa.me/6283832375981?text=Halo%20RuangServer%2C%20kondisi%20server%20saya..." target="_blank"><span>WhatsApp</span>0838-3237-5981</a></li>
+          <li><a href="mailto:halo@ruangserver.id"><span>Surel</span>halo@ruangserver.id</a></li>
+          <li><a href="https://github.com/ruangserver" target="_blank"><span>GitHub</span>/ruangserver</a></li>
+          <li><span class="peering-static"><span>Jam jaga</span>Senin–Sabtu, 09.00–24.00 WIB</span></li>
+        </ul>
+      </div>
+
+      <form class="peering-form fade-up" id="contactForm" action="mailto:halo@ruangserver.id" method="post" enctype="text/plain">
+        <p class="form-head">form --baru</p>
+        <label class="tfield"><span>nama</span><input type="text" id="nama" name="nama" placeholder="siapa yang menghubungi" required></label>
+        <label class="tfield"><span>kontak</span><input type="text" id="email" name="email" placeholder="nomor WA atau surel" required></label>
+        <label class="tfield"><span>situasi</span><textarea id="pesan" name="pesan" rows="4" placeholder="contoh: dua VPS lama, satu sering penuh disk, belum ada backup" required></textarea></label>
+        <label class="tfield"><span>butuh_sebelum</span><input type="text" id="target" name="target" placeholder="tanggal atau kondisi, mis. akhir bulan"></label>
+        <button class="btn btn-solid btn-block" type="submit">Kirim lewat WhatsApp</button>
+        <p class="form-foot">Isian akan dipindah ke percakapan WhatsApp — tidak ada pesan yang menguap.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <p class="footer-brand">RuangServer<span> — satu orang, banyak server.</span></p>
+      <nav class="footer-nav">
+        <a href="#log">Log</a>
+        <a href="#paket">Paket</a>
+        <a href="#kasus">Kasus</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <p class="footer-legal">© 2026 RuangServer · Digarap oleh <a href="#" target="_blank">Yuki Mizu</a></p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/6283832375981?text=Halo%20RuangServer%2C%20saya%20mau%20tanya..." target="_blank" aria-label="Chat WhatsApp">WA</a>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

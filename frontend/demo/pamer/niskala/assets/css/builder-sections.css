@@ -1,0 +1,92 @@
+/* ============================================
+   builder-sections.css — niskala
+   Gaya untuk section tambahan yang disisipkan builder lewat
+   "Tambah section" (.yk-section, .section-header, .section-label,
+   .section-title, .yk-body, .why-grid, .why-card).
+   Semua warna memakai token peran dari style.css supaya ikut saat
+   warna merek diganti, di mode gelap maupun mode terang.
+   ============================================ */
+
+.yk-section {
+  padding-block: clamp(3.4rem, 7vw, 6.2rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.yk-section .container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.yk-section .section-header { display: grid; gap: 0.7rem; }
+
+.yk-section .section-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.yk-section .section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.yk-section .yk-body { max-width: 72ch; color: var(--meta); }
+
+.yk-section .yk-size-sm { font-size: 0.93rem; }
+.yk-section .yk-size-md { font-size: 1.02rem; }
+.yk-section .yk-size-lg { font-size: 1.2rem; line-height: 1.52; }
+
+.yk-align-center .container { justify-items: center; text-align: center; }
+.yk-align-left .container { justify-items: start; }
+.yk-align-right .container { justify-items: end; text-align: right; }
+
+.yk-tone-soft { background: color-mix(in srgb, var(--surface) 52%, transparent); }
+.yk-tone-accent { background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: clamp(0.85rem, 2vw, 1.4rem);
+  width: 100%;
+}
+
+.why-card {
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+  padding: clamp(1.25rem, 2.6vw, 1.9rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  border-top: 2px solid color-mix(in srgb, var(--accent) 45%, var(--rule));
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  text-align: left;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease), transform 0.45s var(--ease);
+}
+
+.yk-tone-soft .why-card { background: var(--bg); }
+
+.why-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--rule));
+  background: var(--surface-2);
+  transform: translateY(-4px);
+}
+
+.why-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+}
+
+.why-card p { margin: 0; color: var(--muted); font-size: 0.94rem; }

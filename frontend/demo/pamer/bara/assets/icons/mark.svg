@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bara">
+  <defs>
+    <linearGradient id="bara" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#c4703a"/>
+      <stop offset="1" stop-color="#e0a458"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="32" cy="32" rx="21" ry="27" fill="none" stroke="url(#bara)" stroke-width="2.2"/>
+  <path d="M32 6c7 8-4 12 1 18 4 4 12 1 12 10 0 9-7 14-13 14s-13-5-13-14c0-7 4-10 4-15 0-6-6-8-1-13Z" fill="url(#bara)" opacity=".92" transform="translate(0 1)"/>
+  <path d="M32 58C24 47 40 41 32 30" fill="none" stroke="#0f0e0c" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+</svg>

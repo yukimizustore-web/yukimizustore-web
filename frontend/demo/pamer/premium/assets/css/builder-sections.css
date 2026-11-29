@@ -1,0 +1,95 @@
+/* ============================================================
+   PREMIUM (Katalog Buku) — gaya untuk section tambahan yang
+   disisipkan builder: .yk-section > .container > .section-header
+   (.section-label, .section-title), .yk-body, .why-grid > .why-card.
+   Semua warna memakai token peran style.css sehingga ikut warna user
+   dan ikut mode gelap/terang.
+   ============================================================ */
+
+.yk-section {
+  padding: 100px 0;
+  position: relative;
+}
+
+.yk-section > .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.yk-section .section-header { margin-bottom: 40px; }
+.yk-section .yk-body { max-width: 68ch; margin: 0 auto; color: var(--text-soft); }
+
+/* Perataan */
+.yk-align-left > .container { align-items: flex-start; }
+.yk-align-left .section-header,
+.yk-align-left .yk-body { text-align: left; margin-left: 0; }
+.yk-align-right > .container { align-items: flex-end; }
+.yk-align-right .section-header,
+.yk-align-right .yk-body { text-align: right; margin-right: 0; }
+
+/* Ukuran paragraf */
+.yk-section .yk-size-sm { font-size: 0.95rem; }
+.yk-section .yk-size-md { font-size: 1.08rem; }
+.yk-section .yk-size-lg { font-size: 1.28rem; line-height: 1.6; }
+
+/* Latar section */
+.yk-tone-soft { background: var(--page-veil); }
+.yk-tone-accent { background: var(--surface-ink); }
+
+.yk-tone-accent .section-label { color: var(--accent-2); }
+.yk-tone-accent .section-title {
+  background: linear-gradient(135deg, var(--on-dark) 0%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.yk-tone-accent .yk-body { color: color-mix(in srgb, var(--on-dark) 78%, transparent); }
+
+/* Grid kartu */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.why-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent-2);
+  border-radius: var(--radius);
+  padding: 28px;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo);
+}
+
+.why-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+}
+
+.why-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.why-card p { color: var(--text-soft); font-size: 0.98rem; line-height: 1.7; }
+
+.yk-tone-accent .why-card {
+  background: color-mix(in srgb, var(--surface) 10%, var(--surface-ink));
+  border-color: var(--hairline);
+}
+.yk-tone-accent .why-card h3 { color: var(--on-dark); }
+.yk-tone-accent .why-card p { color: color-mix(in srgb, var(--on-dark) 76%, transparent); }
+
+@media (max-width: 768px) {
+  .yk-section { padding: 64px 0; }
+  .yk-section .section-header { margin-bottom: 28px; }
+}

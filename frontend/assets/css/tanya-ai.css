@@ -1,0 +1,134 @@
+/* ============================================================
+   TANYA AI — gelembung mengambang + panel percakapan
+   Dipakai 6 halaman utama (index, about, service, portofolio, faq, contact).
+   Kartu percakapan WAJIB OPAK: token situs (--surface, --line) sengaja bening
+   untuk kartu halaman, tapi teks chat yang tembus ke konten di belakangnya
+   jadi tidak terbaca. Maka lapisan ini punya token warnanya sendiri.
+   Tumpukan: WA float lama = z-index 90 di kanan-bawah, maka gelembung AI
+   ditaruh di KIRI-bawah agar tidak pernah tumpang tindih.
+   ============================================================ */
+:root {
+  --ai-bulat: 58px;
+  --ai-jarak: 2rem;
+  --ai-wadah: #10141a;
+  --ai-wadah-2: #1a2028;
+  --ai-yuki-wadah: #1d242e;
+  --ai-yuki-teks: #eef1f5;
+  --ai-garis: rgba(255, 255, 255, 0.14);
+  --ai-garis-kuat: rgba(255, 255, 255, 0.26);
+  --ai-catat: #9aa3b1;
+}
+
+.ai-bulat {
+  position: fixed; left: var(--ai-jarak); bottom: var(--ai-jarak);
+  width: var(--ai-bulat); height: var(--ai-bulat);
+  border-radius: 50%; border: 1px solid var(--ai-garis-kuat);
+  background: var(--ai-wadah-2); color: var(--accent-2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 91;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s;
+}
+.ai-bulat:hover { transform: translateY(-4px) scale(1.04); border-color: var(--accent); box-shadow: 0 14px 34px rgba(16, 185, 129, 0.35); }
+.ai-bulat:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+.ai-bulat svg { width: 24px; height: 24px; }
+.ai-bulat .ai-lencana {
+  position: absolute; top: -3px; right: -3px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--accent); border: 2px solid var(--bg);
+}
+.ai-bulat[data-status="mati"] .ai-lencana { background: #6b7280; }
+
+.ai-panel {
+  position: fixed; left: var(--ai-jarak); bottom: calc(var(--ai-jarak) + var(--ai-bulat) + 14px);
+  width: min(368px, calc(100vw - 2 * var(--ai-jarak)));
+  height: min(520px, calc(100vh - var(--ai-jarak) - var(--ai-bulat) - 42px));
+  display: flex; flex-direction: column;
+  background: var(--ai-wadah); border: 1px solid var(--ai-garis-kuat);
+  border-radius: 16px; z-index: 92; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  opacity: 0; visibility: hidden; transform: translateY(12px) scale(0.98);
+  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease), visibility 0.22s;
+}
+.ai-panel[data-buka="ya"] { opacity: 1; visibility: visible; transform: none; }
+
+.ai-kepala {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.85rem 1rem; border-bottom: 1px solid var(--ai-garis);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.10), transparent);
+}
+.ai-judul { font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 0; }
+.ai-setatus { font-size: 0.72rem; color: var(--muted); margin: 2px 0 0; }
+.ai-aksi-kepala { margin-left: auto; display: flex; gap: 0.35rem; }
+.ai-kecil {
+  background: none; border: 1px solid var(--ai-garis); color: var(--muted);
+  border-radius: 8px; padding: 0.3rem 0.55rem; font-size: 0.72rem; cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.ai-kecil:hover { color: var(--text); border-color: var(--line-strong); }
+
+.ai-badan { flex: 1; overflow-y: auto; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.ai-baris { display: flex; }
+.ai-baris.ai-pengunjung { justify-content: flex-end; }
+.ai-gelembung {
+  max-width: 86%; padding: 0.6rem 0.8rem; border-radius: 12px;
+  font-size: 0.85rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+}
+.ai-pengunjung .ai-gelembung { background: var(--accent); color: #06110d; border-bottom-right-radius: 4px; }
+.ai-yuki .ai-gelembung { background: var(--ai-yuki-wadah); border: 1px solid var(--ai-garis); color: var(--ai-yuki-teks); border-bottom-left-radius: 4px; }
+.ai-yuki .ai-gelembung[data-galat="ya"] { border-color: rgba(239, 68, 68, 0.5); }
+
+.ai-saran { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 1rem 0.6rem; }
+.ai-saran button {
+  border: 1px dashed var(--ai-garis-kuat); background: none; color: var(--muted);
+  border-radius: 999px; padding: 0.32rem 0.7rem; font-size: 0.74rem; cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.ai-saran button:hover { color: var(--accent-2); border-color: var(--accent); }
+
+.ai-kaki { display: flex; gap: 0.5rem; padding: 0.75rem 1rem; border-top: 1px solid var(--ai-garis); }
+.ai-masuk {
+  flex: 1; background: var(--ai-wadah-2); border: 1px solid var(--ai-garis);
+  color: var(--text); border-radius: 10px; padding: 0.6rem 0.75rem; font-size: 0.84rem; font-family: inherit;
+}
+.ai-masuk::placeholder { color: var(--ai-catat); }
+.ai-masuk:focus { outline: none; border-color: var(--accent); }
+.ai-kirim {
+  border: 0; background: var(--accent); color: #06110d; border-radius: 10px;
+  padding: 0 0.95rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; font-family: inherit;
+  transition: background 0.25s;
+}
+.ai-kirim:hover { background: var(--accent-2); }
+.ai-kirim[disabled] { opacity: 0.55; cursor: progress; }
+.ai-note { font-size: 0.68rem; color: var(--ai-catat); padding: 0 1rem 0.7rem; line-height: 1.5; }
+
+.ai-tik { display: inline-flex; gap: 4px; align-items: center; }
+.ai-tik i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); animation: ai-denyut 1.1s ease-in-out infinite; }
+.ai-tik i:nth-child(2) { animation-delay: 0.18s; }
+.ai-tik i:nth-child(3) { animation-delay: 0.36s; }
+@keyframes ai-denyut { 0%, 100% { opacity: 0.25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+
+/* Tema terang: kartu putih opak, gelembung model sedikit berabu agar tetap
+   ada lapisan, dan teks kecil memakai warna yang lolos kontras 4,5:1. */
+body[data-theme="light"] {
+  --ai-wadah: #ffffff;
+  --ai-wadah-2: #eef2f7;
+  --ai-yuki-wadah: #eaeef4;
+  --ai-yuki-teks: #10202f;
+  --ai-garis: rgba(15, 23, 42, 0.14);
+  --ai-garis-kuat: rgba(15, 23, 42, 0.26);
+  --ai-catat: #4e5a6b;
+}
+body[data-theme="light"] .ai-panel { box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22); }
+/* Hijau terang (--accent-2) hanya 2,26:1 di atas wadah terang, jadi ikon tombol
+   bulat memakai --accent yang hijau gelap. */
+body[data-theme="light"] .ai-bulat { color: var(--accent); box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16); }
+
+@media (max-width: 640px) {
+  :root { --ai-jarak: 1.15rem; --ai-bulat: 52px; }
+  .ai-panel { left: 1.15rem; right: 1.15rem; width: auto; height: min(72vh, 520px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-bulat, .ai-panel, .ai-kecil, .ai-saran button, .ai-kirim { transition: none; }
+  .ai-tik i { animation: none; opacity: 0.8; }
+}

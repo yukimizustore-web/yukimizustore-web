@@ -1,0 +1,6 @@
+✅ SQLite terhubung: C:\Users\Hype GLK\Downloads\ProjectWeb\demo\ordersistem\backend\database\mizu.db
+✅ Schema database siap.
+✅ Migrasi waiter selesai tanpa kehilangan data (47 pesanan, 5 pembayaran, 6 akun).
+🚀 Mizu Café berjalan di http://localhost:5000
+   API: http://localhost:5000/api/health
+   Frontend: http://localhost:5000/customer/index.html

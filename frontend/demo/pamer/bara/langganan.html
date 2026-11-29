@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Langganan Kopi — Bara Roastery</title>
+  <meta name="description" content="Langganan biji sangrai segar per bulan: paket Tunggal, Penjelajah, dan Kantor. Susun paket sendiri, ubah tingkat sangrai dan gilingan, jeda kapan pun lewat WhatsApp.">
+  <link rel="canonical" href="langganan.html">
+  <meta name="theme-color" content="#0f0e0c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bara Roastery">
+  <meta property="og:title" content="Langganan Kopi — Bara Roastery">
+  <meta property="og:description" content="Langganan biji sangrai segar per bulan: paket Tunggal, Penjelajah, dan Kantor. Susun paket sendiri, ubah tingkat sangrai dan gilingan, jeda kapan pun lewat WhatsApp.">
+  <meta property="og:url" content="https://bara-roastery.example.com/langganan.html">
+  <meta property="og:image" content="https://bara-roastery.example.com/assets/images/journal-roastdate.jpg">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Langganan Kopi — Bara Roastery">
+  <meta name="twitter:description" content="Langganan biji sangrai segar per bulan: paket Tunggal, Penjelajah, dan Kantor. Susun paket sendiri, ubah tingkat sangrai dan gilingan, jeda kapan pun lewat WhatsApp.">
+  <meta name="twitter:image" content="https://bara-roastery.example.com/assets/images/journal-roastdate.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Epilogue:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Epilogue:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/mark.svg">
+  <script>
+    /* Tema dibaca sebelum paint supaya tidak berkedip. */
+    try { if (localStorage.getItem("bara-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://bara-roastery.example.com/#brand",
+    "name": "Bara Roastery",
+    "description": "Micro-roastery yang menyangrai single origin Nusantara dalam lot kecil.",
+    "url": "https://bara-roastery.example.com/",
+    "logo": "https://bara-roastery.example.com/assets/images/hero-roast.jpg",
+    "contactPoint": { "@type": "ContactPoint", "telephone": "+62-838-3237-5981", "contactType": "customer support", "areaServed": "ID", "availableLanguage": ["id"] }
+  }
+  </script>
+</head>
+<body>
+  <div class="progress" id="progressBar"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="./">
+      <img src="assets/icons/mark.svg" alt="Lambang Bara Roastery">
+      <span class="brand-name">Bara</span>
+      <span class="brand-sub mono">Roastery</span>
+    </a>
+    <nav class="nav-links" id="navMenu" aria-label="Menu utama"></nav>
+    <div class="nav-tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Ganti tema terang atau gelap">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" type="button" data-open-cart aria-label="Buka keranjang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1.2 12.2H7.2L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn burger" type="button" id="navBurger" aria-expanded="false" aria-controls="drawer" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <nav id="drawerMenu" aria-label="Menu seluler"></nav>
+    <div class="drawer-foot">
+      <a class="btn" href="katalog.html">Belanja Biji</a>
+      <a class="btn btn-ghost" data-wa-message="Halo Bara, saya mau tanya soal biji kopi." href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20tanya%20soal%20biji%20kopi." target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </div>
+
+  <section class="page-hero" id="top">
+    <div class="wrap">
+      <p class="breadcrumb mono"><a href="./">Beranda</a> <span>/</span> <span>Langganan</span></p>
+      <p class="eyebrow mono">Tanggal kirim tetap, lot boleh berganti</p>
+      <h1 class="h-xl rv">Langganan yang tidak mengikat.</h1>
+      <p class="lead rv" style="--d:.1s;margin-top:1.4rem">Pilih paket, tentukan gaya sangrai dan gilingan, tentukan mulai. Semua perubahan cukup lewat satu pesan WhatsApp — tanpa formulir pencabutan langganan.</p>
+      <div class="chip-row rv" style="--d:.18s;margin-top:1.8rem"><span class="chip">Jeda kapan pun</span><span class="chip">Ganti lot tiap siklus</span><span class="chip is-accent">Bebas ongkir Bandung</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="paket">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Tiga ukuran</p>
+          <h2 class="h-lg">Paket bulanan</h2>
+        </div>
+      </div>
+      <div class="plan-grid">
+        <article class="plan rv">
+          <p class="mono" style="color:var(--muted)">Untuk satu orang</p>
+          <h3>Tunggal</h3>
+          <div class="plan-price"><span class="amount" data-plan="tunggal">Rp230.000</span><span class="per">/ bulan</span></div>
+          <ul>
+            <li>2 kantong × 200 g</li>
+            <li>Lot berbeda tiap pengiriman</li>
+            <li>Kartu catatan seduh</li>
+            <li>Jeda atau batal kapan pun</li>
+          </ul>
+          <a class="btn btn-ghost" href="#susun">Susun paket</a>
+        </article>
+        <article class="plan is-featured rv" style="--d:.08s">
+          <span class="plan-flag mono">Paling dipilih</span>
+          <p class="mono" style="color:var(--muted)">Untuk dua orang atau rumah</p>
+          <h3>Penjelajah</h3>
+          <div class="plan-price"><span class="amount" data-plan="penjelajah">Rp440.000</span><span class="per">/ bulan</span></div>
+          <ul>
+            <li>4 kantong × 200 g</li>
+            <li>Boleh kunci satu lot langganan</li>
+            <li>Diskon 10% alat seduh</li>
+            <li>Undangan cupping bulanan</li>
+          </ul>
+          <a class="btn" href="#susun">Susun paket</a>
+        </article>
+        <article class="plan rv" style="--d:.16s">
+          <p class="mono" style="color:var(--muted)">Untuk meja bersama</p>
+          <h3>Kantor</h3>
+          <div class="plan-price"><span class="amount" data-plan="kantor">Rp820.000</span><span class="per">/ bulan</span></div>
+          <ul>
+            <li>8 kantong × 200 g</li>
+            <li>Faktur &amp; rekap pemakaian</li>
+            <li>Satu penanggung jawab akun</li>
+            <li>Kalibrasi gilingan gratis</li>
+          </ul>
+          <a class="btn btn-ghost" href="#susun">Susun paket</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="susun">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Perakit paket</p>
+          <h2 class="h-lg">Susun sendiri, kirim lewat WhatsApp</h2>
+          <p class="lead" style="margin-top:.8rem">Pilihan di bawah mengubah ringkasan dan isi pesan. Kami yang menyiapkan pengirimannya.</p>
+        </div>
+      </div>
+      <div class="builder rv" id="subBuilder">
+        <div>
+          <div class="builder-field">
+            <span class="mono">Paket</span>
+            <div class="option-row" data-group="plan">
+              <button type="button" class="option" data-value="tunggal" aria-pressed="false">Tunggal · 2 × 200 g</button>
+              <button type="button" class="option" data-value="penjelajah" aria-pressed="true">Penjelajah · 4 × 200 g</button>
+              <button type="button" class="option" data-value="kantor" aria-pressed="false">Kantor · 8 × 200 g</button>
+            </div>
+          </div>
+          <div class="builder-field">
+            <span class="mono">Karakter sangrai</span>
+            <div class="option-row" data-group="roast">
+              <button type="button" class="option" aria-pressed="true">Nusantara campur</button>
+              <button type="button" class="option" aria-pressed="false">Terang, asam buah</button>
+              <button type="button" class="option" aria-pressed="false">Medium, manis karamel</button>
+              <button type="button" class="option" aria-pressed="false">Gelap, untuk susu</button>
+            </div>
+          </div>
+          <div class="builder-field">
+            <span class="mono">Gilingan</span>
+            <div class="option-row" data-group="grind">
+              <button type="button" class="option" aria-pressed="true">Biji utuh</button>
+              <button type="button" class="option" aria-pressed="false">Medium-halus (V60)</button>
+              <button type="button" class="option" aria-pressed="false">Halus (espresso)</button>
+              <button type="button" class="option" aria-pressed="false">Kasar (tubruk)</button>
+            </div>
+          </div>
+          <div class="builder-field">
+            <span class="mono">Mulai</span>
+            <div class="option-row" data-group="start">
+              <button type="button" class="option" aria-pressed="true">Minggu depan</button>
+              <button type="button" class="option" aria-pressed="false">Tanggal 1 bulan depan</button>
+              <button type="button" class="option" aria-pressed="false">Nanti, saya kabari</button>
+            </div>
+          </div>
+        </div>
+        <div class="builder-summary" id="subSummary"></div>
+        <div style="grid-column:1/-1">
+          <a class="btn btn-block" id="subSend" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20mulai%20langganan." target="_blank" rel="noopener">Kirim susunan ke WhatsApp</a>
+          <p style="color:var(--muted);font-size:.78rem;margin-top:.9rem">Belum ada pembayaran otomatis. Setelah pesan masuk, kami konfirmasi lot, ongkir, dan cara transfer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ritme-kirim" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Matematika dapur</p>
+          <h2 class="h-lg">Ritme kirim yang mengikuti konsumsi</h2>
+          <p class="lead" style="margin-top:.8rem">Langganan yang paling enak bukan yang paling banyak, tapi yang habis pas sebelum kiriman berikutnya tiba. Taksir dulu konsumsi mingguanmu, baru pilih ritme.</p>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>Profil rumah / meja</th><th>Perkiraan pemakaian</th><th>Ritme yang pas</th></tr></thead>
+          <tbody>
+            <tr><td>Satu orang, satu cangkir sehari</td><td>Sekitar 100–120 g biji per minggu</td><td>2 kantong × 200 g tiap dua minggu; sisanya simpan utuh, jangan digiling</td></tr>
+            <tr><td>Dua orang, dua seduh sehari</td><td>Sekitar 250 g per minggu</td><td>4 kantong × 200 g tiap bulan, giling bergantian per kantong</td></tr>
+            <tr><td>Kantor kecil, mesin tubruk pagi</td><td>0,5–1 kg per minggu</td><td>Paket Kantor dua minggu sekali; kunci satu lot supaya rasa tidak berpindah-pindah</td></tr>
+            <tr><td>Kedai kecil yang tambah menu manual brew</td><td>Dikonsumsi harian, fluktuatif</td><td>Mulai dari dua kiriman bulan, kalibrasi setelah empat minggu berjalan</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:2rem">Patungannya sederhana: 15 g biji untuk satu cangkir. Kalikan jumlah cangkir sehari, kalikan tujuh, dan kamu punya angka mingguan. Dari situ gampang memutuskan apakah naik atau turun satu ukuran paket.</p>
+    </div>
+  </section>
+
+  <section class="section" id="aturan">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Biar sama jelas</p>
+          <h2 class="h-lg">Aturan main langganan</h2>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>Hal</th><th>Ketentuan</th></tr></thead>
+          <tbody>
+            <tr><td>Tagihan</td><td>Satu kali per siklus lewat transfer. Tidak ada penarikan kartu otomatis.</td></tr>
+            <tr><td>Jeda</td><td>Kapan pun lewat chat, berlaku untuk pengiriman berikutnya.</td></tr>
+            <tr><td>Batal</td><td>Tanpa biaya. Sisa siklus berjalan tetap dikirim.</td></tr>
+            <tr><td>Ganti lot</td><td>Bebas tiap siklus. Lot yang dikunci bisa habis jika kebun berhenti panen.</td></tr>
+            <tr><td>Ongkir</td><td>Gratis Bandung dan belanja Rp400.000 ke seluruh Jawa.</td></tr>
+            <tr><td>Kendala kirim</td><td> paket tertahan lebih dari 4 hari kerja, kami kirim ulang lot yang sama.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="sebelum-berlangganan" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Cek dulu empat hal</p>
+          <h2 class="h-lg">Sebelum berlangganan, pastikan ini</h2>
+          <p class="lead" style="margin-top:.8rem">Langganan itu komitmen kecil yang membosankan kalau tidak disiapkan. Empat checklist ini yang membedakan "keren tiga bulan pertama" dan "terus dipakai bertahun-tahun".</p>
+        </div>
+      </div>
+      <div class="ethos-item rv"><span class="num mono">01</span><div><h3 class="h-sm">Tempat penyimpanan sudah ada</h3><p>Satu toples tertutup atau kantong zip di lemari sejuk sudah cukup. Kalau biji tiba dan berakhir di rak terbuka dekat jendela, kesegaran yang kami kirim akan habis sebelum sempat kamu seduh.</p></div></div>
+      <div class="ethos-item rv" style="--d:.08s"><span class="num mono">02</span><div><h3 class="h-sm">Kamu tahu cara menggiling</h3><p>Punya gilingan sendiri atau bersedia beli yang manual? Kalau tidak, pilih gilingan jadi dan habiskan satu kantong dalam seminggu. Bubuk yang disimpan tiga minggu rasanya akan membuatmu berhenti langganan.</p></div></div>
+      <div class="ethos-item rv" style="--d:.16s"><span class="num mono">03</span><div><h3 class="h-sm">Preferensi sangrai sudah terucap</h3><p>Tulis di chat: suka asam buah, manis karamel, atau pekat untuk susu. Kami tidak bisa membaca lidahmu dari nomor pesanan, dan tiga lot pertama adalah masa kalibrasi selera.</p></div></div>
+      <div class="ethos-item rv" style="--d:.24s"><span class="num mono">04</span><div><h3 class="h-sm">Siapa yang seduh, siapa yang habiskan</h3><p>Untuk rumah dan kantor, tentukan satu orang yang memegang gilingan. Paket kantor paling sering berhenti bukan karena rasanya buruk, tapi karena tidak ada yang merasa memiliki jadwalnya.</p></div></div>
+      <p style="margin-top:2rem"><a class="link-arrow" href="grosir.html">Untuk kebutuhan lebih besar, lihat halaman grosir <span class="arrow">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="section" id="tanya">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow mono">Sebelum bertanya di chat</p>
+        <h2 class="h-lg">Pertanyaan yang sering masuk</h2>
+        <p class="lead" style="margin-top:1.2rem">Kalau belum terjawab, tulis saja ke kami. Dijawab manusia, bukan bot.</p>
+        <p style="margin-top:2rem"><a class="btn btn-ghost" href="faq.html">Semua FAQ</a></p>
+      </div>
+      <div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Bisa kirim ke luar Jawa tiap bulan?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Bisa. Untuk luar Jawa, kami sarankan paket Penjelajah supaya ongkir sebanding dengan isinya. Biji tetap sampai dalam 2–4 hari kerja.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Saya mau lot yang itu-itu saja, boleh?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Boleh, selama stok kebunnya ada. Kami tandai akun Anda agar lot tersebut tidak berpindah.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Kalau rasanya tidak cocok?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Kirim foto kartu lot dan ceritakan apa yang kurang. Kami ganti lot berikutnya tanpa biaya, dan itu masukan untuk profil sangrai.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Ada minimum masa langganan?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Tidak ada. Banyak orang berhenti setelah tiga bulan karena kopinya sudah habis di meja — itu bukan keluhan bagi kami.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>  <div class="scrim" id="scrim"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Keranjang belanja">
+    <div class="cart-head">
+      <p class="mono">Keranjang</p>
+      <button class="icon-btn" type="button" data-close-cart aria-label="Tutup keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span class="mono">Total</span><span class="amount" id="cartTotal">Rp0</span></div>
+      <a class="btn btn-block" id="cartCheckout" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">Selesaikan lewat WhatsApp</a>
+      <p style="color:var(--muted);font-size:.76rem">Kami susun pesannya otomatis, Anda tinggal kirim. Ongkir dan pembayaran dikonfirmasi di chat.</p>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <img src="assets/icons/mark.svg" alt="Lambang Bara Roastery">
+            <span class="brand-name">Bara</span>
+            <span class="brand-sub mono">Roastery</span>
+          </a>
+          <p>Micro-roastery di Bandung. Menyangrai single origin Nusantara dalam lot kecil, dengan tanggal sangrai yang bisa dipercaya.</p>
+          <p style="margin-top:1.2rem"><a class="js-wa-source link-arrow" href="https://wa.me/6283832375981?text=Halo%20Bara." target="_blank" rel="noopener">+62 838-3237-5981 <span class="arrow">→</span></a></p>
+        </div>
+        <div>
+          <h4>Jelajah</h4>
+          <nav class="footer-links" id="footerLinks" aria-label="Tautan footer"></nav>
+        </div>
+        <div>
+          <h4>Belanja</h4>
+          <div class="footer-links">
+            <a href="katalog.html">Semua katalog</a>
+            <a href="katalog.html?cat=kopi">Biji single origin</a>
+            <a href="katalog.html?cat=alat">Alat seduh</a>
+            <a href="katalog.html?cat=koleksi">Koleksi &amp; apparel</a>
+            <a href="langganan.html">Langganan bulanan</a>
+          </div>
+        </div>
+        <div>
+          <h4>Kedai &amp; studio</h4>
+          <div class="footer-links">
+            <a href="kontak.html">Jl. Cikutra Tengah 12, Bandung</a>
+            <a href="kontak.html">Selasa–Minggu, 07.00–19.00</a>
+            <a href="cerita.html">Cara kami bekerja</a>
+            <a href="faq.html">Pertanyaan umum</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Bara Roastery · Sangrai per lot, dikirim segar.</p>
+        <a class="to-top" href="#top">Kembali ke atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20tanya%20kopi." target="_blank" rel="noopener" aria-label="Chat WhatsApp Bara Roastery">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2A9.94 9.94 0 0 0 2.1 11.94c0 1.75.46 3.46 1.33 4.97L2 22l5.23-1.37a9.9 9.9 0 0 0 4.81 1.22h.01a9.94 9.94 0 0 0 9.94-9.94A9.94 9.94 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.45-.72-2.93-1.15-4.75-4.2-4.89-4.4-.14-.2-1.16-1.55-1.16-2.96s.73-2.1 1-2.39c.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.59.82 2.03.89 2.17.07.15.12.32.02.51-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.35 1.45.29.15.46.13.63-.07.17-.2.73-.85.92-1.14.2-.3.39-.24.66-.15.26.1 1.69.8 1.98.94.29.15.48.22.55.34.07.13.07.73-.17 1.4Z"/></svg>
+  </a>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

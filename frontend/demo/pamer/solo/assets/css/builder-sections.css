@@ -1,0 +1,76 @@
+/* ============================================================
+   BAGIAN DINAMIS DARI BUILDER — gaya "Panel Pribadi"
+   Section tambahan dari konfigurator ikut bahasa terminal:
+   garis rambut, mono untuk label, tanpa membulat.
+   ============================================================ */
+
+.yk-section {
+  padding-block: clamp(48px, 6vw, 84px);
+  border-top: 1px solid var(--latte);
+}
+
+.yk-section .section-header { max-width: 700px; margin-bottom: 32px; }
+
+.yk-section .yk-body {
+  max-width: 62ch;
+  color: var(--coffee);
+  font-size: 1.02rem;
+}
+
+.yk-body.yk-size-sm { font-size: 0.94rem; }
+.yk-body.yk-size-md { font-size: 1.04rem; }
+.yk-body.yk-size-lg { font-size: 1.2rem; }
+
+.yk-section.yk-align-left .section-header { margin-right: auto; text-align: left; }
+.yk-section.yk-align-left .yk-body { margin-right: 0; }
+
+/* Kartu tambahan (tipe "cards") jadi baris log, bukan kartu membulat. */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.why-card {
+  border: 1px solid var(--latte);
+  border-radius: 4px;
+  background-color: var(--milk);
+  padding: 20px;
+}
+
+.why-card h3 {
+  font-size: 1.06rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+  color: var(--white);
+}
+
+.why-card p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--coffee);
+}
+
+/* Nada latar yang bisa dipilih di dashboard. */
+.yk-section.yk-tone-soft { background-color: var(--milk); }
+
+.yk-section.yk-tone-accent { background-color: var(--espresso); }
+.yk-section.yk-tone-accent .section-title { color: var(--white); }
+.yk-section.yk-tone-accent .yk-body { color: rgba(231, 241, 248, 0.78); }
+.yk-section.yk-tone-accent .why-card { background-color: rgba(17, 26, 36, 0.8); }
+
+/* Tempat foto bila sebuah item masih kosong (gaya menu berfoto). */
+.menu-img.is-empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--latte);
+  background-color: var(--milk);
+  color: var(--coffee);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-style: italic;
+  text-align: center;
+  padding: 8px;
+}

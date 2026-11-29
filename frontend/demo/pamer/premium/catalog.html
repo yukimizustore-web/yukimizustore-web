@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Katalog lengkap BookVerse Store. Ribuan judul buku dengan filter dan sorting.">
+  <title>Katalog Buku — BookVerse Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap"></noscript>  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+</head>
+<body>
+  <div class="top-bar"><div class="container"><span>🚚 Gratis ongkir untuk pembelian di atas Rp150.000</span></div></div>
+  
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo"><img src="assets/icons/favicon.png" alt="BookVerse" class="logo-img"></a>
+      <div class="nav-search">
+        <input type="text" id="navSearch" placeholder="Cari judul, penulis, ISBN..." autocomplete="off">
+        <button class="search-btn">🔍</button>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle">🔆</button>
+        <a href="cart.html" class="nav-action"><span class="action-icon">🛒</span><span class="action-badge" id="cartBadge">0</span></a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-categories"><div class="container"><ul class="cat-menu" id="navMenu"><li><a href="./">Beranda</a></li><li><a href="catalog.html?cat=all" class="active">Semua Buku</a></li><li><a href="catalog.html?cat=fiksi">Fiksi</a></li><li><a href="catalog.html?cat=nonfiksi">Non-Fiksi</a></li><li><a href="catalog.html?cat=anak">Anak-Anak</a></li><li><a href="catalog.html?cat=akademik">Akademik</a></li><li><a href="catalog.html?cat=komik">Komik</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Kontak</a></li><li><a href="kurasi.html">Kurasi</a></li><li><a href="klub.html">Klub Baca</a></li><li><a href="kado.html">Paket Kado</a></li></ul></div></div>
+  </nav>
+
+  <main class="page-header page-header-sm"><div class="container"><h1>Katalog Buku</h1><p class="breadcrumb"><a href="./">Beranda</a> / Katalog</p></div></main>
+
+  <section class="section catalog-page">
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__body">
+      <div class="catalog-toolbar">
+        <div class="catalog-filters">
+          <button class="filter-chip active" data-filter="all">Semua</button>
+          <button class="filter-chip" data-filter="fiksi">Fiksi</button>
+          <button class="filter-chip" data-filter="nonfiksi">Non-Fiksi</button>
+          <button class="filter-chip" data-filter="anak">Anak-Anak</button>
+          <button class="filter-chip" data-filter="akademik">Akademik</button>
+          <button class="filter-chip" data-filter="komik">Komik</button>
+        </div>
+        <div class="catalog-sort">
+          <label>Urutkan:</label>
+          <select id="sortSelect">
+            <option value="popular">Paling Populer</option>
+            <option value="newest">Terbaru</option>
+            <option value="price-low">Harga: Rendah ke Tinggi</option>
+            <option value="price-high">Harga: Tinggi ke Rendah</option>
+            <option value="rating">Rating Tertinggi</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="book-grid" id="catalogGrid">
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+        <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+      </div>
+      
+      <div class="pagination" id="catalogPagination"></div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="katalog-bantuan" data-builder-section>
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__head">
+<div class="section-header">
+        <span class="section-label">Butuh Arah</span>
+        <h2 class="section-title">Kalau Daftar Ini Terlalu Panjang</h2>
+        <p>Penyaring di atas cukup untuk mencari kategori. Untuk memilih tanpa kriteria jelas, tiga jalur ini lebih cepat.</p>
+      </div>
+        </div>
+        <div class="bv-stage__body">
+      <div class="bentuk-grid">
+        <article class="bentuk-card">
+          <h3>Mulai dari suasana hati</h3>
+          <p>Halaman Kurasi memetakan "lagi lelah", "pengen menangis", atau "butuh teman belajar" ke judul yang benar-benar kami baca.</p>
+          <div class="section-footer"><a href="kurasi.html" class="btn btn-outline btn-sm">Buka Panduan Mood</a></div>
+        </article>
+        <article class="bentuk-card">
+          <h3>Untuk orang lain</h3>
+          <p>Susun tema dan anggaran paket kado, tim kurasi yang mengusulkan isinya lewat WhatsApp sebelum dibayar.</p>
+          <div class="section-footer"><a href="kado.html" class="btn btn-outline btn-sm">Susun Paket Kado</a></div>
+        </article>
+        <article class="bentuk-card">
+          <h3>Tanya langsung</h3>
+          <p>Sebutkan alat atau kebiasaan membaca Anda di halaman Kontak, admin menyempitkan pilihannya untuk Anda.</p>
+          <div class="section-footer"><a href="contact.html" class="btn btn-outline btn-sm">Hubungi CS</a></div>
+        </article>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="katalog-stok" data-builder-section>
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__head">
+<div class="section-header">
+        <span class="section-label">Label Stok</span>
+        <h2 class="section-title">Arti Angka di Samping Harga</h2>
+        <p>Angka itu dihitung dari rak di toko, bukan dari sistem penerbit. Karena itu bisa berubah sewaktu-waktu.</p>
+      </div>
+        </div>
+        <div class="bv-stage__body">
+      <div class="saring-tabel-wadah">
+        <table class="saring-tabel">
+          <thead>
+            <tr><th scope="col">Yang tertulis</th><th scope="col">Artinya</th><th scope="col">Yang kami lakukan</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Angka, mis. 8</td>
+              <td>Ada di rak toko, siap dikirim hari kerja berikutnya.</td>
+              <td>Dikirim dari stok yang tertera. Kalau habis sebelum sempat dikirim, kami tawarkan opsi lewat WhatsApp.</td>
+            </tr>
+            <tr>
+              <td>Label "Baru"</td>
+              <td>Baru masuk rak, belum tentu banyak.</td>
+              <td>Tetap dihitung dari stok riil; label hanya penanda kedatangan.</td>
+            </tr>
+            <tr>
+              <td>Label "Promo"</td>
+              <td>Harga dicabut dari daftar normal selama persediaan berjalan.</td>
+              <td>Harga yang tampil sudah final, tanpa kode voucher.</td>
+            </tr>
+            <tr>
+              <td>Preorder</td>
+              <td>Belum di rak; kami pesan ke penerbit setelah Anda setuju.</td>
+              <td>Perkiraan waktu datang diberitahu sebelum pembayaran, bukan sesudahnya.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="container"><div class="footer-bottom"><p>© 2024 BookVerse Store. Dibuat oleh <a href="#">Yuki Mizu</a>.</p></div></div></footer>
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

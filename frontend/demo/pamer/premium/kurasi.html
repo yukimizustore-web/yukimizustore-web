@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cara BookVerse memilih buku: tiga saringan kurasi, panduan memilih sesuai mood, dan rak pilihan bulan ini.">
+  <title>Kurasi Buku — BookVerse Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap"></noscript>  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+</head>
+<body>
+  <div class="top-bar"><div class="container"><span>🚚 Gratis ongkir untuk pembelian di atas Rp150.000</span></div></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo"><img src="assets/icons/favicon.png" alt="BookVerse" class="logo-img"></a>
+      <div class="nav-search">
+        <input type="text" id="navSearch" placeholder="Cari judul, penulis, ISBN..." autocomplete="off">
+        <button class="search-btn">🔍</button>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle">🔆</button>
+        <a href="cart.html" class="nav-action"><span class="action-icon">🛒</span><span class="action-badge" id="cartBadge">0</span></a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-categories"><div class="container"><ul class="cat-menu" id="navMenu"><li><a href="./">Beranda</a></li><li><a href="catalog.html?cat=all">Semua Buku</a></li><li><a href="catalog.html?cat=fiksi">Fiksi</a></li><li><a href="catalog.html?cat=nonfiksi">Non-Fiksi</a></li><li><a href="catalog.html?cat=anak">Anak-Anak</a></li><li><a href="catalog.html?cat=akademik">Akademik</a></li><li><a href="catalog.html?cat=komik">Komik</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Kontak</a></li><li><a href="kurasi.html" class="active">Kurasi</a></li><li><a href="klub.html">Klub Baca</a></li><li><a href="kado.html">Paket Kado</a></li></ul></div></div>
+  </nav>
+
+  <main class="page-header page-header-sm"><div class="container"><h1>Kurasi Buku</h1><p class="breadcrumb"><a href="./">Beranda</a> / Kurasi</p></div></main>
+
+  <section class="section" id="kurasi-cara" data-builder-section>
+    <div class="container">
+      <div class="bv-stage">
+        <div class="bv-stage__head">
+          <div class="section-header">
+            <span class="section-label">Proses</span>
+            <h2 class="section-title">Tiga Saringan Sebelum Buku Masuk Rak</h2>
+            <p>Kami tidak menyetor semua judul yang ditawarkan. Setiap buku melewati tiga pemeriksaan berikut sebelum tampil di katalog.</p>
+          </div>
+        </div>
+        <div class="bv-stage__body">
+          <div class="saring-grid">
+        <article class="saring-card">
+          <span class="saring-num">01</span>
+          <h3>Kelayakan baca</h3>
+          <p>Salah satu tim membaca minimal sepertiga buku lebih dulu. Untuk buku terjemahan, kami cek apakah kalimatnya masih enak dibaca atau terasa seperti diterjemahkan kata per kata.</p>
+        </article>
+        <article class="saring-card">
+          <span class="saring-num">02</span>
+          <h3>Fisik buku</h3>
+          <p>Kami pegang contoh fisiknya: jenis kertas, kejelasan cetak, dan kekuatan jilid. Buku yang mudah terlepas jilidnya tidak kami stok, seberapa pun bagusnya isinya.</p>
+        </article>
+        <article class="saring-card">
+          <span class="saring-num">03</span>
+          <h3>Sumber pasokan</h3>
+          <p>Judul hanya diambil dari penerbit atau distributor resmi. Nomor ISBN dicocokkan dengan data penerbit sebelum masuk katalog, supaya tidak ada cetakan ilegal yang lolos.</p>
+        </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kurasi-mood" data-builder-section>
+    <div class="container">
+      <div class="bv-stage">
+        <div class="bv-stage__head">
+          <div class="section-header">
+            <span class="section-label">Panduan</span>
+            <h2 class="section-title">Pilih Sesuai Suasana Hati</h2>
+            <p>Daftar ini dipakai tim kami saat ada yang bertanya "lagi butuh buku apa, ya?". Semua judul di bawah tersedia di katalog.</p>
+          </div>
+        </div>
+        <div class="bv-stage__body">
+          <div class="saring-tabel-wadah">
+        <table class="saring-tabel">
+          <thead>
+            <tr><th scope="col">Suasana hati</th><th scope="col">Yang kami tawarkan</th><th scope="col">Judul pembuka</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lelah, butuh yang ringan</td>
+              <td>Cerita hangat, bab pendek, selesai dalam dua malam</td>
+              <td><a href="product-detail.html?id=cerulean">The House in the Cerulean Sea</a></td>
+            </tr>
+            <tr>
+              <td>Pengen menangis tapi aman</td>
+              <td>Fiksi yang membahaskan penyesalan tanpa jadi muram</td>
+              <td><a href="product-detail.html?id=midnight">The Midnight Library</a></td>
+            </tr>
+            <tr>
+              <td>Ingin paham sejarah sendiri</td>
+              <td>Narasi besar yang tetap bisa dibaca tanpa latar belakang akademik</td>
+              <td><a href="product-detail.html?id=bumi">Bumi Manusia</a></td>
+            </tr>
+            <tr>
+              <td>Butuh memperbaiki kebiasaan</td>
+              <td>Non-fiksi praktis, satu gagasan per bab</td>
+              <td><a href="product-detail.html?id=atomic">Atomic Habits</a></td>
+            </tr>
+            <tr>
+              <td>Ingin menemani anak membaca</td>
+              <td>Buku tipis dengan gambar, masih bisa dibicarakan orang tua dan anak</td>
+              <td><a href="product-detail.html?id=prince">The Little Prince</a></td>
+            </tr>
+            <tr>
+              <td>Suka teka-teki</td>
+              <td>Thriller dengan akhir yang tidak ketebak dari bab pertama</td>
+              <td><a href="product-detail.html?id=silent">The Silent Patient</a></td>
+            </tr>
+          </tbody>
+        </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kurasi-rak" data-builder-section>
+    <div class="container">
+      <div class="bv-stage">
+        <div class="bv-stage__head">
+          <div class="section-header">
+            <span class="section-label">Rak Pilihan</span>
+            <h2 class="section-title">Enam Judul yang Sedang Kami Pegang</h2>
+            <p>Diubah tiap kali stok dan bacaan tim berganti. Klik untuk melihat detail, harga, dan sisa stoknya.</p>
+          </div>
+        </div>
+        <div class="bv-stage__body">
+          <div class="rak-grid">
+        <article class="rak-card">
+          <a href="product-detail.html?id=laut"><img src="assets/image/lautbercerita.jpg" alt="Sampul Laut Bercerita" loading="lazy"></a>
+          <h3><a href="product-detail.html?id=laut">Laut Bercerita</a></h3>
+          <p>Leila S. Chudori</p>
+        </article>
+        <article class="rak-card">
+          <a href="product-detail.html?id=filosofi"><img src="assets/image/filosofiteras.jpg" alt="Sampul Filosofi Teras" loading="lazy"></a>
+          <h3><a href="product-detail.html?id=filosofi">Filosofi Teras</a></h3>
+          <p>Henry Manampiring</p>
+        </article>
+        <article class="rak-card">
+          <a href="product-detail.html?id=educated"><img src="assets/image/educated.jpg" alt="Sampul Educated" loading="lazy"></a>
+          <h3><a href="product-detail.html?id=educated">Educated</a></h3>
+          <p>Tara Westover</p>
+        </article>
+        <article class="rak-card">
+          <a href="product-detail.html?id=hailmary"><img src="assets/image/projecthailmary.jpg" alt="Sampul Project Hail Mary" loading="lazy"></a>
+          <h3><a href="product-detail.html?id=hailmary">Project Hail Mary</a></h3>
+          <p>Andy Weir</p>
+        </article>
+        <article class="rak-card">
+          <a href="product-detail.html?id=sapiens"><img src="assets/image/sapiens.jpg" alt="Sampul Sapiens" loading="lazy"></a>
+          <h3><a href="product-detail.html?id=sapiens">Sapiens</a></h3>
+          <p>Yuval Noah Harari</p>
+        </article>
+        <article class="rak-card">
+          <a href="product-detail.html?id=thinking"><img src="assets/image/thinking.jpg" alt="Sampul Thinking, Fast and Slow" loading="lazy"></a>
+          <h3><a href="product-detail.html?id=thinking">Thinking, Fast and Slow</a></h3>
+          <p>Daniel Kahneman</p>
+        </article>
+          </div>
+          <div class="section-footer">
+            <a href="catalog.html?cat=all" class="btn btn-outline">Lihat Semua Judul</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kurasi-batas" data-builder-section>
+    <div class="container">
+      <div class="bv-stage">
+        <div class="bv-stage__head">
+          <span class="section-label">Batas Kami</span>
+          <h2 class="section-title">Yang Tidak Kami Jual</h2>
+          <p>Sebagian permintaan pelanggan justru kami tolak. Daftar ini pendek, tapi kami pegang supaya katalog tetap bisa dipercaya.</p>
+        </div>
+        <div class="bv-stage__body">
+        <ul class="batas-list">
+          <li><strong>Cetakan ilegal dan fotokopian.</strong> Termasuk buku "copyan" yang dijual jauh di bawah harga penerbit.</li>
+          <li><strong>Buku tanpa ISBN aktif.</strong> Kalau judulnya mandiri, kami minta data penerbitnya lebih dulu.</li>
+          <li><strong>Paket instan tanpa isi.</strong> Buku motivasi yang isinya ringkasan dari judul lain tidak kami stok.</li>
+          <li><strong>Buku anak tanpa cek fisik.</strong> Untuk kategori anak, kami pegang dulu bukunya sebelum menawarkan.</li>
+        </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="container"><div class="footer-bottom"><p>© 2024 BookVerse Store. Dibuat oleh <a href="#">Yuki Mizu</a>.</p></div></div></footer>
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

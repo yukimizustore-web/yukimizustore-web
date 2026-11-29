@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layanan Website &amp; Custom System — Yuki Web Developer &amp; Designer</title>
+  <meta name="description" content="Paket Website Development (Starter, Business, Premium) untuk berbagai jenis website, dan layanan terpisah Custom System Development untuk sistem pemesanan, kasir, inventaris, dan dashboard khusus." />
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0c'/%3E%3Crect x='1' y='1' width='62' height='62' rx='13' fill='none' stroke='%2310b981' stroke-opacity='.4'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%2310b981' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/tanya-ai.css" />
+</head>
+<body>
+  <div class="progress" id="progressBar" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a href="index.html" class="logo-navbar"><img src="assets/icons/favicon.png" alt="Yuki Logo" class="logo-img" loading="lazy" decoding="async"></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">Tentang</a></li>
+        <li><a href="service.html" class="nav-link">Layanan</a></li>
+        <li><a href="portofolio.html" class="nav-link">Portofolio</a></li>
+        <li><a href="faq.html" class="nav-link">FAQ</a></li>
+        <li><a href="contact.html" class="nav-link">Kontak</a></li>
+      </ul>
+      <a href="https://wa.me/6283832375981" target="_blank" rel="noopener" class="btn btn-primary btn-nav">Hire Me</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema">
+        <span class="icon-moon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+        <span class="icon-sun" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html" class="mobile-link">Home</a></li>
+      <li><a href="about.html" class="mobile-link">Tentang</a></li>
+      <li><a href="service.html" class="mobile-link">Layanan</a></li>
+      <li><a href="portofolio.html" class="mobile-link">Portfolio</a></li>
+      <li><a href="faq.html" class="mobile-link">FAQ</a></li>
+      <li><a href="contact.html" class="mobile-link">Kontak</a></li>
+    </ul>
+    <a href="https://wa.me/6283832375981" target="_blank" rel="noopener" class="btn btn-primary mobile-cta">Hire Me</a>
+    <button class="theme-toggle" id="themeToggleMobile" aria-label="Ganti tema" style="margin-top: 1rem;">
+      <span class="icon-moon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+      <span class="icon-sun" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span>
+      <span style="margin-left: 0.5rem; font-size: 0.9rem;">Ganti Tema</span>
+    </button>
+  </div>
+
+  <main>
+    <!-- 01 · Hero Layanan -->
+    <section class="page-header">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="container page-header-inner">
+        <span class="label mono reveal">Layanan</span>
+        <h1 class="section-title reveal fx-shake" style="--d:.08s">Solusi Digital untuk <em>Bisnis dan Kebutuhanmu</em></h1>
+        <p class="section-sub reveal" style="--d:.16s">Mulai dari website sederhana untuk memperkenalkan bisnis hingga sistem digital khusus untuk membantu operasional. Pilih solusi yang sesuai dengan kebutuhanmu.</p>
+        <div class="svc-quick reveal" style="--d:.24s">
+          <a href="#website" class="use-chip mono">Website Development</a>
+          <a href="#sistem" class="use-chip mono">Custom System Development</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Website Development -->
+    <section class="section section-alt" id="website">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="label mono">02 <span class="label-sep">/</span> Paket Website</span>
+          <h2 class="section-title">Website Development</h2>
+          <p class="section-sub">Website yang dirancang mengikuti kebutuhan, karakter, dan tujuan bisnismu.</p>
+        </div>
+
+        <div class="info-banner reveal">
+          <div class="info-banner-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </div>
+          <div>
+            <h4>Semua paket dibangun dari nol, bukan dari template instan</h4>
+            <p>Setiap halaman saya koding sendiri (HTML, CSS, JavaScript murni) supaya ringan dan tampilannya tidak pasaran. Starter, Business, dan Premium bukan pilihan bidang bisnis — ketiganya bisa dipakai untuk company profile, portofolio, katalog produk, website restoran, landing page, dan kebutuhan website informatif lainnya. Yang membedakan adalah kompleksitas desain, struktur halaman, kedalaman konten, fitur, dan ruang lingkup pengerjaan.</p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <span class="service-num mono">01</span>
+            <div class="service-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m7 9 2 2-2 2M12 13h4"/></svg>
+            </div>
+            <h3>Starter Website</h3>
+            <p class="pkg-price">Rp300.000 – Rp600.000</p>
+            <p class="pkg-desc">Cocok untuk individu dan bisnis yang membutuhkan kehadiran online sederhana, informatif, dan profesional.</p>
+            <ul class="service-list">
+              <li>Landing Page</li>
+              <li>Responsive Design</li>
+              <li>Informasi bisnis atau profil pribadi</li>
+              <li>WhatsApp Contact Button</li>
+              <li>Google Maps Embed jika relevan</li>
+              <li>Struktur konten sederhana</li>
+              <li>Revisi minor selama pengerjaan</li>
+            </ul>
+            <div class="cocok-block">
+              <span class="cocok-label mono">Contoh penggunaan</span>
+              <ul class="cocok-list">
+                <li>Landing Page UMKM</li>
+                <li>Company Profile Sederhana</li>
+                <li>Personal Portfolio</li>
+                <li>Website Restoran Sederhana</li>
+                <li>Katalog Produk Sederhana</li>
+              </ul>
+            </div>
+            <p class="pkg-month">Bulan pertama sudah termasuk domain, hosting, dan pemeliharaan. Mulai bulan kedua <strong>Rp150.000/bulan</strong>.</p>
+            <a href="demo/starter.html" target="_blank" rel="noopener" class="btn btn-ghost pkg-cta">Lihat Beberapa Contoh Website</a>
+          </article>
+
+          <article class="service-card reveal" style="--d:.12s">
+            <span class="service-num mono">02</span>
+            <div class="service-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 8h8M8 12h5"/></svg>
+            </div>
+            <h3>Business Website</h3>
+            <p class="pkg-price">Rp1.000.000 – Rp2.500.000</p>
+            <p class="pkg-desc">Untuk bisnis dan profesional yang membutuhkan website lebih lengkap dengan beberapa halaman dan penyajian informasi yang lebih mendalam.</p>
+            <ul class="service-list">
+              <li>Multipage Website (2–5 halaman, sesuai kesepakatan proyek)</li>
+              <li>Responsive Design</li>
+              <li>Galeri Produk atau Portofolio</li>
+              <li>Form Kontak Fungsional</li>
+              <li>SEO Basic</li>
+              <li>Testimoni dan FAQ</li>
+              <li>Navigasi ant halaman</li>
+              <li>Animasi dan interaksi UI</li>
+              <li>Revisi sesuai batas paket</li>
+            </ul>
+            <div class="cocok-block">
+              <span class="cocok-label mono">Contoh penggunaan</span>
+              <ul class="cocok-list">
+                <li>Company Profile Perusahaan</li>
+                <li>Personal Portfolio Profesional</li>
+                <li>Product Catalog</li>
+                <li>Restaurant Website</li>
+                <li>Website Agensi atau Jasa</li>
+                <li>Website Bisnis Multi-Page</li>
+              </ul>
+            </div>
+            <p class="pkg-month">Bulan pertama sudah termasuk domain, hosting, dan pemeliharaan. Mulai bulan kedua <strong>Rp350.000/bulan</strong>.</p>
+            <a href="demo/bisnis.html" target="_blank" rel="noopener" class="btn btn-ghost pkg-cta">Lihat Beberapa Contoh Demo</a>
+          </article>
+
+          <article class="service-card reveal" style="--d:.24s">
+            <span class="service-num mono">03</span>
+            <div class="service-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 9.5 8.5 3 9.2l4.5 4L6.2 20 12 16.4 17.8 20l-1.3-6.8 4.5-4-6.5-.7Z"/></svg>
+            </div>
+            <h3>Premium Website</h3>
+            <p class="pkg-price">Rp3.000.000 – Rp6.000.000</p>
+            <p class="pkg-desc">Untuk kebutuhan website dengan desain lebih eksklusif, struktur halaman yang lebih mendalam, serta pengalaman pengguna yang dirancang secara lebih matang.</p>
+            <p class="pkg-diff">Bukan sekadar Business Website yang ditambah jumlah halaman. Layout, ritme konten, dan interaksi tiap halaman dirancang lebih detail sejak awal.</p>
+            <ul class="service-list">
+              <li>Desain UI/UX lebih mendalam</li>
+              <li>Struktur Multi-Page yang lebih kompleks</li>
+              <li>Halaman detail khusus</li>
+              <li>Galeri dan portofolio interaktif</li>
+              <li>Kategori dan filter konten</li>
+              <li>Animasi dan interaksi lebih lanjut</li>
+              <li>SEO yang lebih komprehensif</li>
+              <li>Optimasi performa</li>
+              <li>Integrasi layanan eksternal jika diperlukan</li>
+              <li>Formulir konsultasi atau permintaan penawaran</li>
+              <li>Prioritas pengerjaan dan support sesuai kesepakatan</li>
+            </ul>
+            <div class="cocok-block">
+              <span class="cocok-label mono">Contoh penggunaan</span>
+              <ul class="cocok-list">
+                <li>Premium Corporate Company Profile</li>
+                <li>Company Profile Perusahaan Besar</li>
+                <li>Premium Personal Portfolio</li>
+                <li>Advanced Product Catalog</li>
+                <li>Premium Restaurant Website</li>
+                <li>Website Agensi Profesional</li>
+                <li>Website bisnis dengan banyak halaman dan konten khusus</li>
+              </ul>
+            </div>
+            <p class="pkg-month">Biaya bulanan untuk Premium ditentukan setelah struktur halaman dan kebutuhan kontennya disepakati.</p>
+            <div class="pkg-cta-row">
+              <a href="demo/premium.html" target="_blank" rel="noopener" class="btn btn-ghost pkg-cta">Lihat 4 Contoh Website Premium</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="trust-badge reveal" style="--d:.3s">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Termasuk perbaikan <em>bug</em> selama pengerjaan dan panduan pemakaian setelah website online.</span>
+        </div>
+        <p class="reveal" style="--d:.35s; text-align: center; color: var(--faint); font-size: 0.85rem; margin-top: 1.5rem; max-width: 650px; margin-inline: auto;">
+          * Harga di atas adalah rentang awal. Angka final mengikuti kompleksitas desain, jumlah halaman, dan isi konten yang diminta.
+        </p>
+      </div>
+    </section>
+
+    <!-- 03 · Custom System Development -->
+    <section class="section" id="sistem">
+      <div class="container">
+        <div class="sys-shell reveal">
+          <div class="sys-inner">
+            <span class="sys-tag">Layanan terpisah dari paket website</span>
+            <div class="section-head" style="margin-bottom: 1.2rem;">
+              <span class="label mono">03 <span class="label-sep">/</span> Layanan Khusus</span>
+              <h2 class="section-title fx-float">Custom System Development</h2>
+              <p class="section-sub">Bukan sekadar website informatif. Saya mengembangkan sistem digital dengan alur kerja, pengelolaan data, dan fitur yang disesuaikan dengan kebutuhan operasional bisnismu.</p>
+            </div>
+
+            <div class="sys-grid">
+              <div class="sys-item reveal">
+                <span class="sys-num mono">01</span>
+                <div class="sys-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+                <h3>Order Management System</h3>
+                <p>Sistem pemesanan, pengelolaan pesanan, dan pemantauan status transaksi.</p>
+              </div>
+              <div class="sys-item reveal" style="--d:.06s">
+                <span class="sys-num mono">02</span>
+                <div class="sys-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h4M6 14h2"/><path d="M15 10h3M15 14h3"/><path d="M2 18h20"/></svg></div>
+                <h3>POS / Cashier System</h3>
+                <p>Sistem kasir, manajemen produk, transaksi, dan laporan penjualan.</p>
+              </div>
+              <div class="sys-item reveal" style="--d:.12s">
+                <span class="sys-num mono">03</span>
+                <div class="sys-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></div>
+                <h3>Booking Management System</h3>
+                <p>Sistem reservasi, jadwal, dan pengelolaan pemesanan layanan.</p>
+              </div>
+              <div class="sys-item reveal" style="--d:.18s">
+                <span class="sys-num mono">04</span>
+                <div class="sys-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><path d="M3 8h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 12h6"/></svg></div>
+                <h3>Inventory Management System</h3>
+                <p>Sistem pengelolaan stok, produk, dan data inventaris.</p>
+              </div>
+              <div class="sys-item reveal" style="--d:.24s">
+                <span class="sys-num mono">05</span>
+                <div class="sys-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="6" rx="1.5"/><rect x="3" y="12" width="8" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/></svg></div>
+                <h3>Custom Dashboard</h3>
+                <p>Dashboard khusus untuk memantau dan mengelola aktivitas bisnis.</p>
+              </div>
+              <div class="sys-item reveal" style="--d:.3s">
+                <span class="sys-num mono">06</span>
+                <div class="sys-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></div>
+                <h3>AI Chatbot WhatsApp &amp; Discord</h3>
+                <p>Asisten AI pintar 24/7 yang menjawab pertanyaan pelanggan, cek pesanan, dan integrasi data bisnis langsung di chat.</p>
+              </div>
+              <div class="sys-item reveal" style="--d:.36s">
+                <span class="sys-num mono">07</span>
+                <div class="sys-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+                <h3>Aplikasi Sistem Kustom</h3>
+                <p>Otomasi alur kerja, portal internal, dan sistem digital khusus yang dibangun presisi sesuai model operasional bisnismu.</p>
+              </div>
+            </div>
+
+            <div class="sys-foot">
+              <div>
+                <span class="sys-price-label mono">Estimasi biaya</span>
+                <span class="sys-price-main">Mulai Rp3.000.000</span>
+                <span class="sys-price-note">Acuan awal untuk sistem sederhana. Praktisnya kebanyakan proyek berada di rentang Rp3.000.000 – Rp8.000.000, dan harga final ditetapkan setelah konsultasi dan analisis kebutuhan.</span>
+              </div>
+              <ul class="sys-scope">
+                <li>Tidak semua fitur otomatis tersedia di setiap proyek. Ruang lingkup, estimasi pengerjaan, dan biaya ditentukan per sistem.</li>
+                <li>Fitur inti (alur pesanan, data, dan laporan) disepakati lebih dulu dalam bentuk daftar kebutuhan sebelum coding dimulai.</li>
+                <li>Bukti transaksi, nota, dan laporan penjualan bisa disesuaikan dengan cara kerja yang sudah berjalan di tempatmu.</li>
+              </ul>
+            </div>
+
+            <div class="sys-cta">
+              <a href="https://wa.me/6283832375981?text=Halo%20Yuki%2C%20saya%20ingin%20konsultasi%20Custom%20System%20untuk%20bisnis%20saya" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Konsultasikan Sistem yang Kamu Butuhkan</a>
+              <a href="/demo/custom-system.html" class="btn btn-ghost btn-lg">Lihat Contoh Sistem</a>
+              <span class="sys-cta-note">Ceritakan alur kerjamu dulu, nanti kita lihat masuk ke skala berapa.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Contoh Penggunaan -->
+    <section class="section section-alt" id="contoh">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="label mono">04 <span class="label-sep">/</span> Contoh Penggunaan</span>
+          <h2 class="section-title">Bidang yang Bisa Dikerjakan</h2>
+          <p class="section-sub">Ketiga paket website di atas bisa dipakai untuk bidang-bidang ini. Yang berubah cuma seberapa dalam struktur dan fiturnya.</p>
+        </div>
+
+        <div class="use-grid">
+          <div class="use-card reveal">
+            <h3>Company Profile</h3>
+            <p>Profil perusahaan atau UMKM: siapa kamu, apa yang dikerjakan, dan kenapa orang harus percaya.</p>
+            <div class="use-chips"><span class="use-chip mono on">Starter</span><span class="use-chip mono on">Business</span><span class="use-chip mono on">Premium</span></div>
+          </div>
+          <div class="use-card reveal" style="--d:.06s">
+            <h3>Portfolio</h3>
+            <p>Karya personal atau tim, lengkap dengan halaman detail proyek untuk cerita di balik tiap pekerjaan.</p>
+            <div class="use-chips"><span class="use-chip mono on">Starter</span><span class="use-chip mono on">Business</span><span class="use-chip mono on">Premium</span></div>
+          </div>
+          <div class="use-card reveal" style="--d:.12s">
+            <h3>Restaurant</h3>
+            <p>Tampilan resto: menu, suasana, lokasi, dan tombol pesan lewat WhatsApp. Kalau butuh kasir dan pesanan meja, itu masuk Custom System.</p>
+            <div class="use-chips"><span class="use-chip mono on">Starter</span><span class="use-chip mono on">Business</span><span class="use-chip mono on">Premium</span><a href="#sistem" class="use-chip mono">Order &amp; kasir</a></div>
+          </div>
+          <div class="use-card reveal" style="--d:.18s">
+            <h3>Product Catalog</h3>
+            <p>Daftar produk dengan foto, kategori, dan harga. Filter dan halaman detail per produk lebih pas di Business atau Premium.</p>
+            <div class="use-chips"><span class="use-chip mono">Starter</span><span class="use-chip mono on">Business</span><span class="use-chip mono on">Premium</span></div>
+          </div>
+          <div class="use-card reveal" style="--d:.24s">
+            <h3>Business Website</h3>
+            <p>Website beberapa halaman untuk layanan, tim, proses kerja, dan kontak bisnis.</p>
+            <div class="use-chips"><span class="use-chip mono">Starter</span><span class="use-chip mono on">Business</span><span class="use-chip mono on">Premium</span></div>
+          </div>
+          <div class="use-card reveal" style="--d:.3s">
+            <h3>Landing Page</h3>
+            <p>Satu halaman fokus untuk kampanye, produk tunggal, atau penawaran tertentu dengan tombol langsung ke WhatsApp.</p>
+            <div class="use-chips"><span class="use-chip mono on">Starter</span><span class="use-chip mono on">Business</span><span class="use-chip mono">Premium</span></div>
+          </div>
+        </div>
+
+        <div class="demo-strip reveal" style="--d:.36s">
+          <a href="demo/" target="_blank" rel="noopener" class="btn btn-ghost">Semua Contoh Website</a>
+          <a href="demo/starter.html" target="_blank" rel="noopener" class="btn btn-ghost">Contoh Website Satu Halaman</a>
+          <a href="demo/bisnis.html" target="_blank" rel="noopener" class="btn btn-ghost">Contoh Website Multi-Halaman</a>
+          <a href="demo/premium.html" target="_blank" rel="noopener" class="btn btn-ghost">Contoh Website Premium</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Alur Pengerjaan -->
+    <section class="section" id="alur">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="label mono">05 <span class="label-sep">/</span> Alur Pengerjaan</span>
+          <h2 class="section-title">Dari Obrolan Pertama sampai Serah Terima</h2>
+          <p class="section-sub">Alur yang sama dipakai untuk website maupun sistem. Bedanya, proyek Custom System menambah satu tahap pengujian sebelum online.</p>
+        </div>
+
+        <div class="alur-grid reveal" style="--d:.1s">
+          <div class="alur-item">
+            <div class="alur-step"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <span class="alur-label">Konsultasi</span>
+            <span class="alur-desc">Ngobrolin kebutuhan dan target pengujung</span>
+          </div>
+          <div class="alur-item">
+            <div class="alur-step"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
+            <span class="alur-label">Ruang Lingkup</span>
+            <span class="alur-desc">Daftar pekerjaan dan penawaran disepakati</span>
+          </div>
+          <div class="alur-item">
+            <div class="alur-step"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <span class="alur-label">Desain &amp; Build</span>
+            <span class="alur-desc">Tampilan dan sistem dibangun dari nol</span>
+          </div>
+          <div class="alur-item">
+            <div class="alur-step"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+            <span class="alur-label">Review</span>
+            <span class="alur-desc">Kamu cek hasil dan minta revisi</span>
+          </div>
+          <div class="alur-item">
+            <div class="alur-step"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 10.5 21 3"/><path d="M16 3h5v5"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></div>
+            <span class="alur-label">Deployment</span>
+            <span class="alur-desc">Naik ke domain dan hosting, lalu serah terima</span>
+          </div>
+        </div>
+
+        <div class="alur-note reveal" style="--d:.2s">
+          <p><strong class="mono">Khusus Custom System</strong> — sebelum deployment ada tahap <strong>pengujian sistem</strong>: alur order atau kasir dijalankan berulang, data dan laporan dicek kecocokannya, lalu kamu ikut mencoba sebagai pengguna asli. Website biasa melewati review tampilan; sistem butuh dipastikan alur datanya benar dulu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Website, Domain, Hosting, dan Maintenance -->
+    <section class="section section-alt" id="biaya">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="label mono">06 <span class="label-sep">/</span> Yang Perlu Diketahui</span>
+          <h2 class="section-title">Website, Domain, Hosting, dan <em>Maintenance</em></h2>
+          <p class="section-sub">Banyak yang masih bingung dengan tiga hal ini. Tenang, saya jelasin pakai bahasa yang simpel aja.</p>
+        </div>
+
+        <div class="edu-grid reveal" style="--d:.1s">
+          <div class="edu-card">
+            <div class="edu-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m7 9 2 2-2 2M12 13h4"/></svg></div>
+            <h3>Website</h3>
+            <p>Ini adalah tampilan, isi, dan sistem yang kamu lihat di browser. Semua halaman, warna, tombol, dan tulisan yang dibuat oleh developer.</p>
+          </div>
+          <div class="edu-arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+          <div class="edu-card">
+            <div class="edu-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
+            <h3>Domain</h3>
+            <p>Alamat website-mu di internet. Contohnya <strong>namabisnis.com</strong> atau <strong>tokoku.id</strong>. Tanpa ini, orang nggak bisa ketik alamat untuk buka website-mu.</p>
+          </div>
+          <div class="edu-arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+          <div class="edu-card">
+            <div class="edu-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+            <h3>Hosting</h3>
+            <p>Tempat penyimpanan website-mu di internet. Seperti sewa rumah digital buat website-mu tinggal, biar bisa diakses 24 jam sehari.</p>
+          </div>
+        </div>
+
+        <div class="info-banner reveal" style="--d:.18s">
+          <div class="info-banner-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h4>Intinya gini</h4>
+            <p><strong>Website</strong> itu rumah yang dibangun. <strong>Domain</strong> itu alamat rumahnya. <strong>Hosting</strong> itu tanah dan lokasi rumah tersebut. Ketiganya punya fungsi berbeda, tapi saling melengkapi kalau mau website-mu bisa diakses orang lewat internet.</p>
+          </div>
+        </div>
+
+        <div class="fee-card reveal" style="--d:.22s">
+          <div class="fee-row">
+            <span class="fee-name">Starter Website</span>
+            <span class="fee-price">Rp150.000/bulan</span>
+            <span class="fee-sub">Mulai bulan kedua. Sudah termasuk domain, hosting, dan pemeliharaan website.</span>
+          </div>
+          <div class="fee-row">
+            <span class="fee-name">Business Website</span>
+            <span class="fee-price">Rp350.000/bulan</span>
+            <span class="fee-sub">Mulai bulan kedua. Sudah termasuk domain, hosting, dan pemeliharaan website.</span>
+          </div>
+          <div class="fee-row">
+            <span class="fee-name">Sistem order atau kasir sederhana</span>
+            <span class="fee-price">Rp500.000 – Rp800.000/bulan</span>
+            <span class="fee-sub">Mulai bulan kedua, menyesuaikan jumlah pelanggan dan kebutuhan operasional.</span>
+          </div>
+          <div class="fee-row">
+            <span class="fee-name">Premium Website &amp; Custom System lanjutan</span>
+            <span class="fee-price quote">Ditawarkan sesuai kebutuhan</span>
+            <span class="fee-sub">Biaya pemeliharaan disusun setelah struktur halaman atau ruang lingkup sistem disepakati.</span>
+          </div>
+        </div>
+
+        <div class="domain-note reveal" style="--d:.26s">
+          <p>Biaya bulanan itu biaya layanan domain, hosting, dan maintenance sesuai kesepakatan — bukan hanya sewa tempat.</p>
+          <p>Bulan pertama sudah termasuk domain, hosting, dan pemeliharaan. Mulai bulan kedua biaya bulanan sesuai tabel di atas.</p>
+          <p>Kalau kamu ingin memakai domain atau hosting sendiri, bisa. Proses pemindahan dan konfigurasinya kita sepakati dulu supaya tidak ada bagian yang tertinggal. Kalau hosting kamu pegang sendiri mulai bulan kedua, tidak ada tagihan dari saya — tetapi website saya cabut dari hosting saya, jadi status online-nya berhenti sampai kamu pasang sendiri.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · FAQ -->
+    <section class="section" id="faq-layanan">
+      <div class="container container-narrow">
+        <div class="section-head reveal">
+          <span class="label mono">07 <span class="label-sep">/</span> Pertanyaan Umum</span>
+          <h2 class="section-title">Yang sering ditanyain soal paket dan sistem</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              <span>Apa beda paket Starter, Business, dan Premium?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Bedanya ada di kompleksitas desain, struktur halaman, kedalaman konten, fitur, dan ruang lingkup pengerjaan. Starter satu halaman yang informatif. Business beberapa halaman dengan galeri, form, dan FAQ. Premium untuk struktur yang lebih besar dengan desain, halaman detail, filter, dan optimasi yang dirancang lebih matang.</p></div></div>
+          </div>
+          <div class="faq-item reveal" style="--d:.06s">
+            <button class="faq-q" aria-expanded="false">
+              <span>Apakah ketiga paket bisa dipakai untuk company profile?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Bisa. Company profile sederhana cukup satu halaman lewat Starter. Kalau butuh halaman profil, layanan, tim, dan kontak terpisah, masuk ke Business. Untuk perusahaan berskala besar dengan banyak halaman dan konten khusus, Premium lebih pas.</p></div></div>
+          </div>
+          <div class="faq-item reveal" style="--d:.12s">
+            <button class="faq-q" aria-expanded="false">
+              <span>Saya mau bikin website portfolio, bisa?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Bisa. Portofolio dengan beberapa karya sudah muat di Starter atau Business. Kalau tiap proyek butuh halaman detail sendiri lengkap dengan galeri dan cerita prosesnya, Premium lebih sesuai.</p></div></div>
+          </div>
+          <div class="faq-item reveal" style="--d:.18s">
+            <button class="faq-q" aria-expanded="false">
+              <span>Apakah bisa membuat katalog produk?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Bisa. Untuk daftar produk sederhana, Starter sudah cukup. Katalog dengan kategori, filter, dan halaman detail produk lebih pas di Business atau Premium. Perlu dicatat, katalog di sini masih menampilkan produk — pembayaran dan pengelolaan pesanan termasuk layanan Custom System.</p></div></div>
+          </div>
+          <div class="faq-item reveal" style="--d:.24s">
+            <button class="faq-q" aria-expanded="false">
+              <span>Website restoran termasuk paket website?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Ya, kalau isinya tampilan resto: menu, galeri suasana, lokasi, dan tombol pemesanan lewat WhatsApp. Tapi kalau kamu butuh pesanan masuk ke dapur, kasir, meja, dan laporan penjualan, itu sudah ranah Custom System Development.</p></div></div>
+          </div>
+          <div class="faq-item reveal" style="--d:.30s">
+            <button class="faq-q" aria-expanded="false">
+              <span>Apa perbedaan website biasa dengan Custom System?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Website biasa menampilkan informasi untuk pengunjung. Custom System mengolah data dan menjalankan alur kerja: pesanan dicatat, stok berkurang, laporan terbentuk. Karena itu Custom System punya tahap pengujian sebelum online dan pembicaraannya dimulai dari cara kerja di tempatmu.</p></div></div>
+          </div>
+          <div class="faq-item reveal" style="--d:.36s">
+            <button class="faq-q" aria-expanded="false">
+              <span>Apakah bisa membuat sistem pemesanan?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Bisa, lewat Custom System Development. Mulai dari sistem order sederhana sampai yang terhubung dengan kasir dan laporan. Fiturnya ditentukan setelah kebutuhan dianalisis, jadi tidak semua sistem dibuat sama besar.</p></div></div>
+          </div>
+          <div class="faq-item reveal" style="--d:.42s">
+            <button class="faq-q" aria-expanded="false">
+              <span>Apakah domain dan hosting sudah termasuk?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Sudah, untuk bulan pertama — termasuk pemeliharaan website. Mulai bulan kedua ada biaya bulanan sesuai paket: Rp150.000 untuk Starter, Rp350.000 untuk Business, dan Rp500.000–Rp800.000 untuk sistem order atau kasir sederhana.</p></div></div>
+          </div>
+          <div class="faq-item reveal" style="--d:.48s">
+            <button class="faq-q" aria-expanded="false">
+              <span>Bagaimana kalau saya sudah punya domain sendiri?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Tetap bisa. Domain milikmu saya arahkan ke hosting yang saya pakai, atau website dipasang di hosting kamu. Untuk kasus kedua, proses pemindahan dan konfigurasinya kita sepakati lebih dulu supaya tidak ada yang tertinggal di tengah jalan.</p></div></div>
+          </div>
+          <div class="faq-item reveal" style="--d:.54s">
+            <button class="faq-q" aria-expanded="false">
+              <span>Apakah ada maintenance setelah website online?</span>
+              <span class="faq-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Ada. Selama biaya bulanan berjalan, website tetap di-hosting-kan dan saya rawat. Untuk Premium dan Custom System, cakupan maintenance disusun sesuai kebutuhan proyek dan disepakati sebelum pengerjaan.</p></div></div>
+          </div>
+        </div>
+
+        <div class="reveal" style="--d:.6s; text-align: center; margin-top: 2.5rem;">
+          <a href="contact.html" class="btn btn-ghost">Masih ada yang mau ditanyakan?</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a href="https://wa.me/6283832375981" target="_blank" rel="noopener" class="wa-float" aria-label="Chat WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">Yuki<span class="logo-dot">.</span></a>
+          <p>Web Developer &amp; Designer — Bandung, Indonesia.</p>
+        </div>
+        <ul class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">Tentang</a></li>
+          <li><a href="service.html">Layanan</a></li>
+          <li><a href="portofolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Kontak</a></li>
+        </ul>
+        <div class="socials">
+          <a href="#" class="social-link" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+          <a href="#" class="social-link" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="mailto:yukimizustore@gmail.com" class="social-link" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> Yuki. Dibangun dari nol dengan HTML, CSS &amp; JavaScript.</p>
+        <a href="#" class="to-top mono" id="toTop">Kembali ke atas &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js" defer></script>
+  <script src="assets/js/tanya-ai.js" defer></script>
+</body>
+</html>

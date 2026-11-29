@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id" data-app="kasir">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-site-title="{posName} — Pengaturan">Mizu POS — Pengaturan</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/kasir.css" />
+  <script>
+    // Konfigurasi halaman internal untuk auth-guard.js. Pemeriksaan ini
+    // hanya untuk UX; otorisasi sebenarnya ditegakkan di backend.
+    window.MIZU_PAGE = { roles: ['admin'], home: '/kasir/index.html' };
+  </script>
+  <script src="../assets/js/auth-guard.js"></script>
+  <script src="../assets/js/pos-theme.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <link rel="stylesheet" href="../assets/css/gaya.css" />
+  <script src="../assets/js/gaya-init.js"></script>
+</head>
+<body class="kasir-body">
+  <!-- Bentuk ambient yang bergeser mengikuti gulir; pengganti foto hero -->
+  <canvas id="posAmbient" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+            <line x1="6" y1="2" x2="6" y2="4"></line>
+            <line x1="10" y1="2" x2="10" y2="4"></line>
+            <line x1="14" y1="2" x2="14" y2="4"></line>
+          </svg>
+        </span>
+        <span class="brand-text" data-site="first">Mizu<small>POS SYSTEM</small></span>
+      </div>
+
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <div data-site-text="staff.nav.operasional" class="side-label">Operasional</div>
+        <a class="nav-item" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span data-site-text="staff.nav.dashboard" class="nav-text">Dashboard</span>
+        </a>
+        <a class="nav-item" href="index.html#pesanan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1Z"></path>
+            <path d="M8 8h8"></path><path d="M8 12h8"></path><path d="M8 16h5"></path>
+          </svg>
+          <span data-site-text="staff.nav.pesanan" class="nav-text">Pesanan</span>
+        </a>
+
+        <div data-site-text="staff.nav.manajemen" class="side-label">Manajemen</div>
+        <a class="nav-item" href="products.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+            <path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path>
+          </svg>
+          <span data-site-text="staff.nav.produk" class="nav-text">Produk</span>
+        </a>
+        <a class="nav-item" href="tables.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="11" rx="1"></rect><path d="M7 19h10"></path><path d="M12 15v4"></path>
+          </svg>
+          <span data-site-text="staff.nav.meja" class="nav-text">Meja</span>
+        </a>
+        <a class="nav-item" href="../kitchen/index.html" data-nav-roles="admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11h18"></path><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"></path>
+            <path d="M4 11v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"></path><path d="M9 7V4"></path>
+          </svg>
+          <span data-site-text="staff.nav.dapur" class="nav-text">Dapur</span>
+        </a>
+        <a class="nav-item" href="history.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path>
+          </svg>
+          <span data-site-text="staff.nav.riwayat" class="nav-text">Riwayat</span>
+        </a>
+        <a class="nav-item active" href="settings.html" aria-current="page" data-nav-roles="admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="4" y1="21" y2="14"></line><line x1="4" x2="4" y1="10" y2="3"></line>
+            <line x1="12" x2="12" y1="21" y2="12"></line><line x1="12" x2="12" y1="8" y2="3"></line>
+            <line x1="20" x2="20" y1="21" y2="16"></line><line x1="20" x2="20" y1="12" y2="3"></line>
+            <line x1="2" x2="6" y1="14" y2="14"></line><line x1="10" x2="14" y1="8" y2="8"></line>
+            <line x1="18" x2="22" y1="16" y2="16"></line>
+          </svg>
+          <span data-site-text="staff.nav.pengaturan" class="nav-text">Pengaturan</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ===== Main ===== -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 data-site-text="staff.aturanSistem.pengaturanSistem">Pengaturan Sistem</h1>
+          <p data-site-text="staff.aturanSistem.konfigurasiRestoranMetodePemesanan">Konfigurasi restoran, metode pemesanan, dan preferensi kerja kasir.</p>
+        </div>
+        <div class="topbar-right">
+          <span class="conn" id="conn" role="status" aria-live="polite">
+            <span class="conn-dot" id="conn-dot"></span>
+            <span id="conn-text">Online</span>
+          </span>
+          <div class="clock">
+            <div class="clock-time" id="clock-time">--:--:--</div>
+            <div class="clock-date" id="clock-date">—</div>
+          </div>
+          <div class="role-chip">
+            <span class="role-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span class="role-meta">
+              <span class="r1" id="user-name">—</span>
+              <span class="r2" id="user-role">—</span>
+            </span>
+            <button type="button" class="btn-logout" id="btn-logout" title="Keluar" aria-label="Keluar dari sesi ini" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <form id="settings-form" class="settings-layout" novalidate>
+          <!-- Bagian 1: Profil Restoran (Backend) -->
+          <section class="card settings-card">
+            <div class="card-head">
+              <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Restoran & Kontak
+              </h2>
+              <span data-site-text="staff.aturanSistem.bersamaSemuaKasir" class="badge badge-info">Bersama (Semua Kasir)</span>
+            </div>
+            <p data-site-text="staff.aturanSistem.pengaturanIniTersimpanDi" class="section-desc">Pengaturan ini tersimpan di server dan berlaku untuk seluruh perangkat kasir serta struk pelanggan.</p>
+
+            <div class="form-grid">
+              <label class="form-field">
+                <span data-site-text="staff.aturanSistem.namaRestoranKafe" class="form-label">Nama Restoran / Kafe *</span>
+                <input type="text" id="set-restaurant-name" name="restaurant_name" class="field" required maxlength="100" />
+              </label>
+
+              <label class="form-field">
+                <span data-site-text="staff.aturanSistem.nomorTelepon" class="form-label">Nomor Telepon</span>
+                <input type="tel" id="set-restaurant-phone" name="restaurant_phone" class="field" placeholder="08xxxxxxxxxx" maxlength="30" />
+              </label>
+
+              <label class="form-field full-width">
+                <span data-site-text="staff.aturanSistem.alamatLengkap" class="form-label">Alamat Lengkap</span>
+                <input type="text" id="set-restaurant-address" name="restaurant_address" class="field" placeholder="Jl. Contoh No. 123, Kota" maxlength="250" />
+              </label>
+
+              <label class="form-field full-width">
+                <span data-site-text="staff.aturanSistem.jamOperasional" class="form-label">Jam Operasional</span>
+                <input type="text" id="set-opening-hours" name="opening_hours" class="field" placeholder="10.00 — 22.00" maxlength="100" />
+              </label>
+            </div>
+          </section>
+
+          <!-- Bagian 2: Tipe Pesanan (Backend) -->
+          <section class="card settings-card">
+            <div class="card-head">
+              <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+                Metode Pemesanan
+              </h2>
+              <span data-site-text="staff.aturanSistem.bersamaSemuaKasir" class="badge badge-info">Bersama (Semua Kasir)</span>
+            </div>
+            <p data-site-text="staff.aturanSistem.aktifkanAtauNonaktifkanSaluran" class="section-desc">Aktifkan atau nonaktifkan saluran pemesanan yang tersedia untuk pelanggan.</p>
+
+            <div class="toggle-list">
+              <label class="toggle-item">
+                <div class="toggle-info">
+                  <span data-site-text="staff.aturanSistem.dineInMakanDi" class="toggle-title">Dine In (Makan di Tempat)</span>
+                  <span data-site-text="staff.aturanSistem.pelangganDapatMemesanUntuk" class="toggle-desc">Pelanggan dapat memesan untuk nomor meja tertentu.</span>
+                </div>
+                <input type="checkbox" id="set-dine-in" name="order_dine_in_enabled" class="switch" />
+              </label>
+
+              <label class="toggle-item">
+                <div class="toggle-info">
+                  <span data-site-text="staff.aturanSistem.takeAwayBungkusBawa" class="toggle-title">Take Away (Bungkus / Bawa Pulang)</span>
+                  <span data-site-text="staff.aturanSistem.pelangganMengambilPesananDi" class="toggle-desc">Pelanggan mengambil pesanan di konter kasir tanpa meja.</span>
+                </div>
+                <input type="checkbox" id="set-takeaway" name="order_takeaway_enabled" class="switch" />
+              </label>
+
+              <label class="toggle-item">
+                <div class="toggle-info">
+                  <span data-site-text="staff.aturanSistem.deliveryPesanAntar" class="toggle-title">Delivery (Pesan Antar)</span>
+                  <span data-site-text="staff.aturanSistem.pemesananDenganAlamatTujuan" class="toggle-desc">Pemesanan dengan alamat tujuan antar (opsional).</span>
+                </div>
+                <input type="checkbox" id="set-delivery" name="order_delivery_enabled" class="switch" />
+              </label>
+            </div>
+          </section>
+
+          <!-- Bagian 3: Notifikasi & Suara (Local Storage) -->
+          <section class="card settings-card">
+            <div class="card-head">
+              <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                Notifikasi Kasir
+              </h2>
+              <span data-site-text="staff.aturanSistem.lokalPerangkatIni" class="badge badge-neutral">Lokal Perangkat Ini</span>
+            </div>
+            <p data-site-text="staff.aturanSistem.pengaturanIniKhususUntuk" class="section-desc">Pengaturan ini khusus untuk browser di komputer/tablet kasir ini saja.</p>
+
+            <div class="toggle-list">
+              <label class="toggle-item">
+                <div class="toggle-info">
+                  <span data-site-text="staff.aturanSistem.notifikasiPesananBaru" class="toggle-title">Notifikasi Pesanan Baru</span>
+                  <span data-site-text="staff.aturanSistem.munculkanToastHighlightLayar" class="toggle-desc">Munculkan toast & highlight layar saat ada pesanan baru masuk via Socket.IO.</span>
+                </div>
+                <input type="checkbox" id="pref-notify-order" class="switch" checked />
+              </label>
+
+              <label class="toggle-item">
+                <div class="toggle-info">
+                  <span data-site-text="staff.aturanSistem.suaraNotifikasiAudioChime" class="toggle-title">Suara Notifikasi (Audio Chime)</span>
+                  <span data-site-text="staff.aturanSistem.bunyikanNadaSingkatSaat" class="toggle-desc">Bunyikan nada singkat saat pesanan baru tiba. Default nonaktif.</span>
+                </div>
+                <input type="checkbox" id="pref-notify-sound" class="switch" />
+              </label>
+
+              <div class="toggle-extra">
+                <button type="button" class="btn-pos" id="btn-test-sound">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  Tes Suara Notifikasi
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bagian 4: Tampilan & UI (Local Storage) -->
+          <section class="card settings-card">
+            <div class="card-head">
+              <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line>
+                </svg>
+                Tampilan Layar
+              </h2>
+              <span data-site-text="staff.aturanSistem.lokalPerangkatIni" class="badge badge-neutral">Lokal Perangkat Ini</span>
+            </div>
+            <p data-site-text="staff.aturanSistem.aturKepadatanAntarmukaTabel" class="section-desc">Atur kepadatan antarmuka tabel pesanan agar nyaman di monitor atau tablet Anda.</p>
+
+            <div class="form-grid">
+              <label class="form-field">
+                <span data-site-text="staff.aturanSistem.kerapatanTampilanDensity" class="form-label">Kerapatan Tampilan (Density)</span>
+                <select id="pref-density" class="field">
+                  <option value="comfortable">Comfortable (Standar, touch-friendly)</option>
+                  <option value="compact">Compact (Padat, muat lebih banyak baris)</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Bagian 5: Informasi Pembayaran (Status Jujur dari Server) -->
+          <section class="card settings-card">
+            <div class="card-head">
+              <h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line>
+                </svg>
+                Status Integrasi Pembayaran
+              </h2>
+              <span data-site-text="staff.aturanSistem.statusServer" class="badge badge-info">Status Server</span>
+            </div>
+
+            <div class="payment-status-grid">
+              <div class="payment-status-item">
+                <div class="psi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                  </svg>
+                </div>
+                <div class="psi-details">
+                  <div data-site-text="staff.aturanSistem.bayarDiKasirTunai" class="psi-title">Bayar di Kasir (Tunai / EDC Manual)</div>
+                  <div data-site-text="staff.aturanSistem.kasirMenerimaPembayaranLangsung" class="psi-sub">Kasir menerima pembayaran langsung dan menandai "Paid" di sistem POS.</div>
+                </div>
+                <div class="psi-badge"><span data-site-text="staff.aturanSistem.aktif" class="badge badge-success">Aktif</span></div>
+              </div>
+
+              <div class="payment-status-item">
+                <div class="psi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                </div>
+                <div class="psi-details">
+                  <div data-site-text="staff.aturanSistem.qrisOtomatis" class="psi-title">QRIS Otomatis</div>
+                  <div class="psi-sub" id="qris-desc">Memeriksa status mode pembayaran dari konfigurasi backend...</div>
+                </div>
+                <div class="psi-badge" id="qris-badge"><span class="badge badge-neutral">—</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Action bar -->
+          <div class="settings-actions">
+            <button type="submit" class="btn-pos btn-pos-primary btn-save-settings" id="btn-save">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              Simpan Semua Pengaturan
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/pos-nav.js"></script>
+  <script src="../assets/js/pos-motion.js"></script>
+  <script src="../assets/js/kasir-settings.js"></script>
+</body>
+</html>

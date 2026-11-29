@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jurnal Bara — Catatan Sangrai & Seduh</title>
+  <meta name="description" content="Tulisan tim Bara Roastery soal tanggal sangrai, air seduh, meja cupping, dan apa yang kami pelajari dari tiap lot.">
+  <link rel="canonical" href="jurnal.html">
+  <meta name="theme-color" content="#0f0e0c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bara Roastery">
+  <meta property="og:title" content="Jurnal Bara — Catatan Sangrai & Seduh">
+  <meta property="og:description" content="Tulisan tim Bara Roastery soal tanggal sangrai, air seduh, meja cupping, dan apa yang kami pelajari dari tiap lot.">
+  <meta property="og:url" content="https://bara-roastery.example.com/jurnal.html">
+  <meta property="og:image" content="https://bara-roastery.example.com/assets/images/journal-water.jpg">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jurnal Bara — Catatan Sangrai & Seduh">
+  <meta name="twitter:description" content="Tulisan tim Bara Roastery soal tanggal sangrai, air seduh, meja cupping, dan apa yang kami pelajari dari tiap lot.">
+  <meta name="twitter:image" content="https://bara-roastery.example.com/assets/images/journal-water.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Epilogue:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Epilogue:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/mark.svg">
+  <script>
+    /* Tema dibaca sebelum paint supaya tidak berkedip. */
+    try { if (localStorage.getItem("bara-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://bara-roastery.example.com/#brand",
+    "name": "Bara Roastery",
+    "description": "Micro-roastery yang menyangrai single origin Nusantara dalam lot kecil.",
+    "url": "https://bara-roastery.example.com/",
+    "logo": "https://bara-roastery.example.com/assets/images/hero-roast.jpg",
+    "contactPoint": { "@type": "ContactPoint", "telephone": "+62-838-3237-5981", "contactType": "customer support", "areaServed": "ID", "availableLanguage": ["id"] }
+  }
+  </script>
+</head>
+<body>
+  <div class="progress" id="progressBar"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="./">
+      <img src="assets/icons/mark.svg" alt="Lambang Bara Roastery">
+      <span class="brand-name">Bara</span>
+      <span class="brand-sub mono">Roastery</span>
+    </a>
+    <nav class="nav-links" id="navMenu" aria-label="Menu utama"></nav>
+    <div class="nav-tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Ganti tema terang atau gelap">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" type="button" data-open-cart aria-label="Buka keranjang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1.2 12.2H7.2L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn burger" type="button" id="navBurger" aria-expanded="false" aria-controls="drawer" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <nav id="drawerMenu" aria-label="Menu seluler"></nav>
+    <div class="drawer-foot">
+      <a class="btn" href="katalog.html">Belanja Biji</a>
+      <a class="btn btn-ghost" data-wa-message="Halo Bara, saya mau tanya soal biji kopi." href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20tanya%20soal%20biji%20kopi." target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </div>
+
+  <section class="page-hero" id="top">
+    <div class="wrap">
+      <p class="breadcrumb mono"><a href="./">Beranda</a> <span>/</span> <span>Jurnal</span></p>
+      <p class="eyebrow mono">Ditulis sambil menunggu tray mendingin</p>
+      <h1 class="h-xl rv">Jurnal Bara</h1>
+      <p class="lead rv" style="--d:.1s;margin-top:1.4rem">Catatan pendek dari studio: apa yang kami ubah pada profil sangrai, kenapa air bikin kopi berubah rasa, dan apa yang terjadi di meja cupping hari Senin.</p>
+      <div class="chip-row rv" style="--d:.18s;margin-top:1.8rem"><span class="chip">3 tulisan</span><span class="chip">Seduh</span><span class="chip">Sangrai</span><span class="chip">Air</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid-3" id="journalGrid"></div>
+      <p class="lead" style="margin-top:3rem">Punya topik yang ingin dibedah? Tulis lewat chat — kalau cukup menarik, kami sediakan mejanya.</p>
+      <p style="margin-top:1.2rem"><a class="btn btn-ghost" data-wa-message="Halo Bara, saya mau usul topik untuk jurnal: …" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20usul%20topik%20untuk%20jurnal." target="_blank" rel="noopener">Usulkan topik</a></p>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="membaca-jurnal" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Cara memakainya</p>
+          <h2 class="h-lg">Jurnal ini bukan buku resep</h2>
+          <p class="lead" style="margin-top:.8rem">Tulisan di halaman ini adalah hasil pengamatan pada satu lot, di satu dapur, dengan satu air. Manfaatnya baru muncul kalau kamu membawanya ke kondisi sendiri.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3 class="h-md">Catat tanggal sangrai saat mencoba</h3>
+          <p style="margin-top:.9rem;color:var(--muted)">Angka di artikel selalu menempel pada umur kopi tertentu. Tulis tanggal sangrai di kertas, jalankan percobaan pada hari yang sama seperti kami, dan hasilnya akan jauh lebih mirip. Tanpa catatan itu, kamu menguji dua kopi berbeda.</p>
+        </div>
+        <div>
+          <h3 class="h-md">Ubah satu variabel saja tiap seduh</h3>
+          <p style="margin-top:.9rem;color:var(--muted)">Kalau gilingan, suhu, dan rasio digeser bersamaan, tidak ada yang bisa disalahkan atau dipuji. Ubah satu hal saja, lalu ulangi tiga kali seduhan di hari yang sama supaya bedanya bukan sekadar mood. Sisanya tunggu akhir pekan berikutnya.</p>
+        </div>
+      </div>
+      <p style="margin-top:2rem">Boleh tidak setuju. Kopi rumahmu punya air, alat, dan lidah yang tidak kami punya. Artikel di sini sebaiknya dibaca sebagai catatan tetangga: menarik untuk ditiru, tidak wajib dipercaya. Kalau satu tulisan membuatmu mengubah satu kebiasaan kecil, itu sudah lebih dari cukup.</p>
+      <p style="margin-top:1.2rem"><a class="link-arrow" href="faq.html">Pertanyaan yang paling sering masuk <span class="arrow">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="section" id="catatan-pribadi" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Satu kartu per kantong</p>
+          <h2 class="h-lg">Membuat catatan cita rasa sendiri</h2>
+          <p class="lead" style="margin-top:.8rem">Kamu tidak butuh buku teks rasa. Cukup tiga baris yang ditulis sebelum cangkir habis, dan dalam sebulan selera kamu berhenti jadi misteri.</p>
+        </div>
+      </div>
+      <div class="brew-steps rv">
+        <div class="brew-step"><span class="step-time">Aroma</span><h3>Hirup sebelum seduh</h3><p>Giling, tuang air, lalu dekatkan hidung. Pilih satu kata saja: manis, panggang, buah, atau bunga. Jangan mencari kata yang benar, cukup yang jujur.</p></div>
+        <div class="brew-step"><span class="step-time">Rasa</span><h3>Seruput saat hangat</h3><p>Rasa paling jujur keluar di suhu 60–70°C, bukan saat panas mengepul. Tanya dua hal: apa yang menonjol, dan apa yang hilang ketika sudah dingin.</p></div>
+        <div class="brew-step"><span class="step-time">Sisa</span><h3>Telan, lalu hitung</h3><p>Setelah ditelan, berapa lama rasanya tinggal di mulut? Panjang dan enak berarti lot bekerja dengan baik; pendek dan kering biasanya tanda ekstraksi belum pas atau airmu terlalu lunak.</p></div>
+      </div>
+      <p style="margin-top:2.4rem">Contoh baris catatan untuk satu kantong, ditulis dengan skor bebas 1 sampai 10:</p>
+      <div class="brew-spec rv" style="margin-top:1.2rem">
+        <div><span class="k mono">Lot</span><span class="v">24-A</span></div>
+        <div><span class="k mono">Hari ke-</span><span class="v">8</span></div>
+        <div><span class="k mono">Skor</span><span class="v">8</span></div>
+        <div><span class="k mono">Catatan</span><span class="v">Stroberi, manis</span></div>
+        <div><span class="k mono">Besok</span><span class="v">Gilingan lebih kasar</span></div>
+      </div>
+      <p style="margin-top:2rem">Empat kata sudah cukup untuk satu seduhan. Catatan yang panjang justru jarang dibaca ulang, sementara baris pendek gampang dibandingkan dari minggu ke minggu.</p>
+    </div>
+  </section>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Keranjang belanja">
+    <div class="cart-head">
+      <p class="mono">Keranjang</p>
+      <button class="icon-btn" type="button" data-close-cart aria-label="Tutup keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span class="mono">Total</span><span class="amount" id="cartTotal">Rp0</span></div>
+      <a class="btn btn-block" id="cartCheckout" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">Selesaikan lewat WhatsApp</a>
+      <p style="color:var(--muted);font-size:.76rem">Kami susun pesannya otomatis, Anda tinggal kirim. Ongkir dan pembayaran dikonfirmasi di chat.</p>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <img src="assets/icons/mark.svg" alt="Lambang Bara Roastery">
+            <span class="brand-name">Bara</span>
+            <span class="brand-sub mono">Roastery</span>
+          </a>
+          <p>Micro-roastery di Bandung. Menyangrai single origin Nusantara dalam lot kecil, dengan tanggal sangrai yang bisa dipercaya.</p>
+          <p style="margin-top:1.2rem"><a class="js-wa-source link-arrow" href="https://wa.me/6283832375981?text=Halo%20Bara." target="_blank" rel="noopener">+62 838-3237-5981 <span class="arrow">→</span></a></p>
+        </div>
+        <div>
+          <h4>Jelajah</h4>
+          <nav class="footer-links" id="footerLinks" aria-label="Tautan footer"></nav>
+        </div>
+        <div>
+          <h4>Belanja</h4>
+          <div class="footer-links">
+            <a href="katalog.html">Semua katalog</a>
+            <a href="katalog.html?cat=kopi">Biji single origin</a>
+            <a href="katalog.html?cat=alat">Alat seduh</a>
+            <a href="katalog.html?cat=koleksi">Koleksi &amp; apparel</a>
+            <a href="langganan.html">Langganan bulanan</a>
+          </div>
+        </div>
+        <div>
+          <h4>Kedai &amp; studio</h4>
+          <div class="footer-links">
+            <a href="kontak.html">Jl. Cikutra Tengah 12, Bandung</a>
+            <a href="kontak.html">Selasa–Minggu, 07.00–19.00</a>
+            <a href="cerita.html">Cara kami bekerja</a>
+            <a href="faq.html">Pertanyaan umum</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Bara Roastery · Sangrai per lot, dikirim segar.</p>
+        <a class="to-top" href="#top">Kembali ke atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20tanya%20kopi." target="_blank" rel="noopener" aria-label="Chat WhatsApp Bara Roastery">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2A9.94 9.94 0 0 0 2.1 11.94c0 1.75.46 3.46 1.33 4.97L2 22l5.23-1.37a9.9 9.9 0 0 0 4.81 1.22h.01a9.94 9.94 0 0 0 9.94-9.94A9.94 9.94 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.45-.72-2.93-1.15-4.75-4.2-4.89-4.4-.14-.2-1.16-1.55-1.16-2.96s.73-2.1 1-2.39c.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.59.82 2.03.89 2.17.07.15.12.32.02.51-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.35 1.45.29.15.46.13.63-.07.17-.2.73-.85.92-1.14.2-.3.39-.24.66-.15.26.1 1.69.8 1.98.94.29.15.48.22.55.34.07.13.07.73-.17 1.4Z"/></svg>
+  </a>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

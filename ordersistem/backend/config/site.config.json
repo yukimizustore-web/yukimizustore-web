@@ -1,0 +1,131 @@
+{
+  "brand": {
+    "name": "Mizu Café",
+    "shortName": "Mizu",
+    "posName": "Mizu POS",
+    "kitchenName": "Mizu Kitchen",
+    "description": "Temukan menu favoritmu, pilih dari meja, lalu biarkan kami menyiapkannya untukmu.",
+    "logo": "",
+    "favicon": ""
+  },
+  "contact": {
+    "phone": "",
+    "address": "",
+    "hours": "10.00 — 22.00"
+  },
+  "content": {
+    "hero": {
+      "eyebrow": "{name} · Dine-in & Takeaway",
+      "title": "Pesan yang kamu suka,",
+      "titleAccent": "tanpa menunggu lama.",
+      "subtitle": "Temukan menu favoritmu, pilih langsung dari meja, lalu biarkan kami menyiapkannya untukmu.",
+      "buttonPrimary": "Lihat Menu",
+      "buttonSecondary": "Pesanan Saya",
+      "metaOpen": "Buka hari ini · {hours}",
+      "metaMode": "Dine-in & Takeaway",
+      "figureCaption": "Dari dapur {shortName}"
+    },
+    "featured": {
+      "eyebrow": "Signature",
+      "title": "Yang sering kembali dipesan",
+      "subtitle": "Beberapa menu yang paling sering dipilih pelanggan kami.",
+      "link": "Lihat semua menu →"
+    },
+    "categories": {
+      "eyebrow": "Kategori",
+      "title": "Sedang ingin apa?",
+      "subtitle": "Pilih sesuai suasana hati kamu hari ini."
+    },
+    "why": {
+      "eyebrow": "Mengapa {shortName}",
+      "title": "Kenapa pesan dari sini?",
+      "subtitle": "Bukan sekadar aplikasi order — ini cara baru menikmati waktu makanmu.",
+      "items": [
+        {
+          "title": "Pesan langsung dari meja",
+          "text": "Tidak perlu memanggil pelayan atau antre di kasir. Scan, pilih, selesai."
+        },
+        {
+          "title": "Menu selalu terlihat jelas",
+          "text": "Harga, ketersediaan, dan deskripsi lengkap. Tidak ada kejutan saat tagihan datang."
+        },
+        {
+          "title": "Tanpa perlu antre",
+          "text": "Pesananmu langsung masuk ke dapur. Waktu makanmu tidak terbuang untuk menunggu giliran."
+        },
+        {
+          "title": "Status pesanan terpantau",
+          "text": "Dari disiapkan sampai siap diantar — kamu selalu tahu pesananmu sudah sampai mana."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Sudah tahu mau pesan apa?",
+      "subtitle": "Yuk, lihat menunya. Tambahkan ke keranjang, dan kami siapkan untukmu.",
+      "button": "Mulai Pesan"
+    },
+    "footer": {
+      "hours": "Buka setiap hari · {hours}",
+      "copyright": "© {year} {name}"
+    }
+  },
+  "palette": {
+    "web": {
+      "light": {
+        "brand": "#3F6B50",
+        "brandDark": "#2C503A",
+        "brandSoft": "#E4ECE5",
+        "accent": "#C99B62",
+        "accentDeep": "#A97C45",
+        "accentSoft": "#ECDCC5",
+        "forest": "#14271C",
+        "forest2": "#1D3727",
+        "forest3": "#0F1E15",
+        "legacyBrand": "#4A7C59",
+        "legacyBrandDark": "#3A6347",
+        "legacyBrandLight": "#6B9E7A",
+        "legacyAccent": "#C4956A",
+        "legacyAccentLight": "#F3EBE3"
+      },
+      "dark": {
+        "brand": "#7FBE98",
+        "brandDark": "#B6E0C4",
+        "brandSoft": "#8FC9A329",
+        "accent": "#D6AC74",
+        "accentDeep": "#E3C397",
+        "accentSoft": "#EFDFC8",
+        "forest": "#09110C",
+        "forest2": "#122019",
+        "forest3": "#050B08",
+        "button": "#2F6B4A",
+        "buttonHover": "#3C8059"
+      }
+    },
+    "pos": {
+      "brand": "#0F7A55",
+      "brandDark": "#0B5A41",
+      "brandLight": "#0F8A5F",
+      "brandHoverLight": "#12A06D",
+      "brandSoft": "#E3F1E9",
+      "brandDeep": "#0A3D2E",
+      "accent": "#B8860B",
+      "accentSoft": "#F7ECD0"
+    }
+  },
+  "fonts": {
+    "web": {
+      "display": "'Fraunces', 'Lora', Georgia, 'Times New Roman', serif",
+      "body": "'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    },
+    "pos": {
+      "display": "'Lora', Georgia, 'Times New Roman', serif",
+      "body": "'Inter', 'Plus Jakarta Sans', -apple-system, sans-serif"
+    }
+  },
+  "order": {
+    "dineIn": true,
+    "takeaway": true,
+    "delivery": false,
+    "payAtCashier": true
+  }
+}

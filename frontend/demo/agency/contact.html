@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hubungi Cahaya Kerja. Isi lembar singkat dan pesan Anda terbuka di WhatsApp firma — dijawab orang yang akan mengerjakan pekerjaannya.">
+  <title>Kontak — Cahaya Kerja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo">
+        <img src="assets/icons/favicon.png" alt="Lambang Cahaya Kerja" class="logo-img">
+        <span class="logo-text">Cahaya Kerja</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="./" class="nav-link">Beranda</a></li>
+        <li><a href="products.html" class="nav-link">Layanan</a></li>
+        <li><a href="about.html" class="nav-link">Tentang</a></li>
+        <li><a href="testimonials.html" class="nav-link">Klien</a></li>
+        <li><a href="contact.html" class="nav-link active">Kontak</a></li>
+        <li><a href="https://wa.me/6283832375981?text=Halo%20Cahaya%20Kerja%2C%20saya%20mau%20konsultasi..." target="_blank" rel="noopener" class="btn btn-sm btn-primary">Chat WA</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-header page-header-sm">
+    <div class="container">
+      <h1>Hubungi Kami</h1>
+      <p class="breadcrumb"><a href="./">Beranda</a> / Kontak</p>
+    </div>
+  </main>
+
+  <section class="section contact-page">
+    <div class="container contact-grid">
+      <!-- Lembar pengantar -->
+      <div class="office-desk fade-in">
+        <span class="section-label">Lembar pengantar</span>
+        <h2>Ceritakan dulu kondisinya</h2>
+        <p>Isi lembar di bawah. Pesan Anda tersusun otomatis dan terbuka di WhatsApp firma — jadi yang menjawab orangnya langsung, bukan formulir yang hilang ke pos-el tidak bertuan.</p>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nama">Nama</label>
+              <input type="text" id="nama" name="nama" placeholder="Nama lengkap" required>
+            </div>
+            <div class="form-group">
+              <label for="telepon">Nomor yang bisa dihubungi</label>
+              <input type="tel" id="telepon" name="telepon" placeholder="0812-xxxx-xxxx">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Pos-el</label>
+              <input type="email" id="email" name="email" placeholder="nama@usaha.com">
+            </div>
+            <div class="form-group">
+              <label for="subjek">Perihal</label>
+              <select id="subjek" name="subjek">
+                <option value="umum">Pertanyaan Umum</option>
+                <option value="layanan">Tanya Salah Satu Layanan</option>
+                <option value="proyek">Ajukan Proyek / Pekerjaan</option>
+                <option value="kemitraan">Kerja Sama &amp; Kemitraan</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="nama-usaha">Usaha &amp; lokasinya</label>
+            <input type="text" id="nama-usaha" name="nama-usaha" placeholder="mis. rumah kain di Bandung, 4 toko, 12 karyawan">
+          </div>
+          <div class="form-group">
+            <label for="pesan">Kondisi yang ingin dibenahi</label>
+            <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis singkat: apa yang paling menghambat sekarang, dan sudah coba diatasi bagaimana." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Lewatkan ke WhatsApp</button>
+        </form>
+      </div>
+
+      <!-- Kanal & fakta kantor -->
+      <aside>
+        <div class="section-ruled fade-in">
+          <span class="section-label">Kanal kontak</span>
+          <h2 class="section-title">Cara menghubungi kami</h2>
+        </div>
+        <div class="office-facts fade-in">
+          <div class="office-fact">
+            <span class="fact-key">Kantor</span>
+            <span class="fact-val">Gedung Cahaya, Jl. Cendana Raya No. 8, Bandung 40115<small>Kunjungan dengan janji temu</small></span>
+          </div>
+          <a class="office-fact" href="https://wa.me/6283832375981?text=Halo%20Cahaya%20Kerja%2C%20saya%20mau%20konsultasi..." target="_blank" rel="noopener">
+            <span class="fact-key">WhatsApp</span>
+            <span class="fact-val">0838-3237-5981<small>Kanal tercepat, dijawab pada jam kerja</small></span>
+          </a>
+          <div class="office-fact">
+            <span class="fact-key">Telepon</span>
+            <span class="fact-val"><a href="tel:+6283832375981">+62 838-3237-5981</a></span>
+          </div>
+          <div class="office-fact">
+            <span class="fact-key">Pos-el</span>
+            <span class="fact-val">halo@cahayakerja.id<small>Untuk dokumen dan penawaran resmi</small></span>
+          </div>
+          <div class="office-fact">
+            <span class="fact-key">Waktu balas</span>
+            <span class="fact-val">Di bawah 4 jam pada hari kerja<small>Lewat itu, panggil via WhatsApp</small></span>
+          </div>
+        </div>
+
+        <div class="contact-hours fade-in">
+          <h3>Jam kerja</h3>
+          <ul>
+            <li><span>Senin–Kamis</span><span>08.00–17.00 WIB</span></li>
+            <li><span>Jumat</span><span>08.00–16.00 WIB</span></li>
+            <li><span>Sabtu</span><span>09.00–14.00 (janji temu)</span></li>
+            <li><span>Minggu &amp; libur</span><span>Tutup</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Tanya jawab</span>
+        <h2 class="section-title">Hal yang paling sering ditanyakan</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Berapa biaya untuk memulai kerja sama?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Pembicaraan awal tidak dipungut biaya. Kami bantu petakan masalah dan opsi solusinya lebih dulu. Angka penawaran menyusul setelah lingkup pekerjaannya jelas, dan kami rinci tanpa biaya yang disembunyikan.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Usaha saya masih kecil, apakah cocok pakai jasa ini?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Cocok. Sebagian klien kami justru memulai dari UMKM. Untuk skala kecil, kami biasa menyiapkan pekerjaan yang fokus pada satu masalah paling mendesak dulu, supaya hasilnya terasa sebelum anggaran bertambah.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Berapa lama satu pekerjaan biasanya selesai?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Tergantung ruang lingkup. Asesmen singkat umumnya 2–3 minggu, sementara penataan sistem bisa 2–6 bulan. Kami kerja per fase dengan titik cek, jadi Anda selalu tahu posisinya di mana.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Skema pembayarannya bagaimana?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Umumnya mengikuti tahapan: pembayaran berjalan bersama fase yang selesai dan disepakati. Untuk pendampingan berkelanjutan, tersedia skema biaya bulanan. Semuanya dibahas di awal, bukan di tengah jalan.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Bisa datang ke lokasi kami atau hanya daring?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Bisa keduanya. Untuk asesmen dan wawancara kunci kami sering datang langsung, sementara pekerjaan teknis dan rapat berkala banyak yang justru lebih efisien lewat kanal daring.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2024 Cahaya Kerja. Dibuat oleh <a href="#">Yuki Mizu</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

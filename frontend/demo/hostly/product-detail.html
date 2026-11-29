@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lembar paket NusaCloud: isi yang termasuk, batas teknis, dan cara menanyakannya ke penjaga NOC.">
+  <title>Lembar Paket — NusaCloud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗄️</text></svg>">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo">
+        <span class="logo-icon" aria-hidden="true">🗄️</span>
+        <span class="logo-text">NusaCloud</span>
+        <span class="logo-code">Lembar Paket</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka daftar halaman">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="./" class="nav-link">Beranda</a></li>
+        <li><a href="products.html" class="nav-link active">Paket</a></li>
+        <li><a href="about.html" class="nav-link">Tentang</a></li>
+        <li><a href="testimonials.html" class="nav-link">Ulasan</a></li>
+        <li><a href="contact.html" class="nav-link">Kontak</a></li>
+        <li><a href="https://wa.me/6283832375981?text=Halo%20NusaCloud%2C%20saya%20mau%20tanya%20satu%20paket..." target="_blank" rel="noopener" class="btn btn-sm btn-primary">Chat WA</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header page-header-sm">
+    <div class="container">
+      <p class="breadcrumb"><a href="./">Beranda</a> / <a href="products.html">Paket</a> / <span id="breadcrumbName">Lembar paket</span></p>
+    </div>
+  </header>
+
+  <section class="section product-detail static-detail">
+    <div class="container">
+      <div class="detail-grid">
+        <figure class="detail-gallery fade-in">
+          <div class="detail-main-img">
+            <img id="detailImage" src="assets/images/h-2.jpg" alt="Foto paket" loading="eager">
+          </div>
+          <figcaption class="feed-caption"><span>Plat paket</span><span>Lembar 03</span></figcaption>
+        </figure>
+
+        <div class="detail-info fade-in">
+          <p class="board-mark">Isi paket</p>
+          <span class="detail-cat" id="detailCat">Kategori paket</span>
+          <h1 id="detailName">Nama paket</h1>
+          <div class="detail-price-row">
+            <p class="detail-price" id="detailPrice">Harga menyesuaikan</p>
+            <span class="badge badge-ready" id="detailBadge">Tersedia</span>
+          </div>
+          <p class="detail-desc" id="detailDesc">Uraian paket akan ditampilkan di sini setelah Anda memilih satu paket dari rak.</p>
+          <div class="detail-specs">
+            <h3>Sudah Termasuk</h3>
+            <ul id="detailSpecs"></ul>
+          </div>
+          <div class="detail-actions">
+            <a id="waLink" href="https://wa.me/6283832375981?text=Halo%20NusaCloud%2C%20saya%20tertarik%20dengan%20paket%20ini..." target="_blank" rel="noopener" class="btn btn-primary btn-lg">Tanya via WhatsApp</a>
+            <a href="contact.html" class="btn btn-outline btn-lg">Konsultasi Kebutuhan</a>
+          </div>
+          <p class="detail-note">*Harga bisa menyesuaikan konfigurasi. Chat dulu untuk diskusi kebutuhan.</p>
+        </div>
+      </div>
+
+      <div class="related-section">
+        <h2 class="section-title">Paket Terkait</h2>
+        <div class="product-grid" id="relatedGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2024 NusaCloud. Disusun oleh <a href="./">Yuki Mizu</a>.</p>
+        <p>Papan kondisi diperbarui tiap tutup laporan bulanan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

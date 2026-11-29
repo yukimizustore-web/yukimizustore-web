@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedai &amp; Event — Bara Roastery</title>
+  <meta name="description" content="Kedai dan studio Bara Roastery di Jl. Cikutra Tengah 12, Bandung: suasana, jam buka, jadwal meja cupping, hal yang perlu diketahui pengunjung, dan kelas seduh pendek di akhir pekan.">
+  <link rel="canonical" href="kedai.html">
+  <meta name="theme-color" content="#0f0e0c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bara Roastery">
+  <meta property="og:title" content="Kedai &amp; Event — Bara Roastery">
+  <meta property="og:description" content="Kedai dan studio Bara Roastery di Jl. Cikutra Tengah 12, Bandung: suasana, jam buka, jadwal meja cupping, hal yang perlu diketahui pengunjung, dan kelas seduh pendek di akhir pekan.">
+  <meta property="og:url" content="https://bara-roastery.example.com/kedai.html">
+  <meta property="og:image" content="https://bara-roastery.example.com/assets/images/kedai-dalam.jpg">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kedai &amp; Event — Bara Roastery">
+  <meta name="twitter:description" content="Kedai dan studio Bara Roastery di Jl. Cikutra Tengah 12, Bandung: suasana, jam buka, jadwal meja cupping, hal yang perlu diketahui pengunjung, dan kelas seduh pendek di akhir pekan.">
+  <meta name="twitter:image" content="https://bara-roastery.example.com/assets/images/kedai-dalam.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Epilogue:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Epilogue:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/mark.svg">
+  <script>
+    /* Tema dibaca sebelum paint supaya tidak berkedip. */
+    try { if (localStorage.getItem("bara-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://bara-roastery.example.com/#brand",
+    "name": "Bara Roastery",
+    "description": "Micro-roastery yang menyangrai single origin Nusantara dalam lot kecil.",
+    "url": "https://bara-roastery.example.com/",
+    "logo": "https://bara-roastery.example.com/assets/images/hero-roast.jpg",
+    "contactPoint": { "@type": "ContactPoint", "telephone": "+62-838-3237-5981", "contactType": "customer support", "areaServed": "ID", "availableLanguage": ["id"] }
+  }
+  </script>
+</head>
+<body>
+  <div class="progress" id="progressBar"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="./">
+      <img src="assets/icons/mark.svg" alt="Lambang Bara Roastery">
+      <span class="brand-name">Bara</span>
+      <span class="brand-sub mono">Roastery</span>
+    </a>
+    <nav class="nav-links" id="navMenu" aria-label="Menu utama"></nav>
+    <div class="nav-tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Ganti tema terang atau gelap">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" type="button" data-open-cart aria-label="Buka keranjang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1.2 12.2H7.2L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn burger" type="button" id="navBurger" aria-expanded="false" aria-controls="drawer" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <nav id="drawerMenu" aria-label="Menu seluler"></nav>
+    <div class="drawer-foot">
+      <a class="btn" href="katalog.html">Belanja Biji</a>
+      <a class="btn btn-ghost" data-wa-message="Halo Bara, saya mau tanya soal biji kopi." href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20tanya%20soal%20biji%20kopi." target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </div>
+
+  <section class="page-hero" id="top">
+    <div class="wrap">
+      <p class="breadcrumb mono"><a href="./">Beranda</a> <span>/</span> <span>Kedai &amp; Event</span></p>
+      <p class="eyebrow mono">Satu meja panjang di Cikutra</p>
+      <h1 class="h-xl rv">Kedai kami bukan tempat nongkrong yang sunyi.</h1>
+      <p class="lead rv" style="--d:.1s;margin-top:1.4rem">Ada tungku di belakang, jadi pagi Senin kami hilang di balik asap. Selebihnya: meja beton, rak alat seduh yang boleh disentuh, dan secangkir kopi yang diseduh orang yang sama dengan orang yang menyangrainya.</p>
+      <div class="chip-row rv" style="--d:.18s;margin-top:1.8rem"><span class="chip">Selasa–Minggu</span><span class="chip">07.00–19.00</span><span class="chip">Cupping tiap Sabtu</span><span class="chip is-accent">Senin tutup untuk tamu</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="kedai-suasana" data-builder-section>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow mono">Di dalam</p>
+        <h2 class="h-lg">Ruangnya kecil, sengaja begitu.</h2>
+        <p class="lead" style="margin-top:1.1rem">Kami tidak menambah kursi karena meja panjang memaksa orang ngobrol dengan sebelah, dan itu bagian dari rencana. Rak di dinding berisi alat seduh yang sama dengan yang kamu bisa beli di katalog, jadi silakan tanya “boleh coba pegang?” — jawabannya selalu boleh.</p>
+        <dl class="spec-list rv" style="margin-top:2rem">
+          <div><dt>Alamat</dt><dd>Jl. Cikutra Tengah 12, Bandung</dd></div>
+          <div><dt>Jam buka</dt><dd>Selasa–Minggu, 07.00–19.00</dd></div>
+          <div><dt>Hari Senin</dt><dd>Tutup untuk tamu — sangrai lot baru dan cupping internal</dd></div>
+          <div><dt>Yang ada di ruang</dt><dd>Meja beton, 8–14 kursi, satu tungku 15 kg di belakang</dd></div>
+          <div><dt>Bayar di tempat</dt><dd>Transfer bank dan QRIS</dd></div>
+        </dl>
+        <p style="margin-top:1.6rem;color:var(--muted)">Suasananya lebih mirip ruang kerja daripada lounge. Pada jam pagi yang berbunyi biasanya tungku, bukan musik; aromanya berubah mengikuti lot yang sedang masuk drum. Kalau kamu datang untuk mengerjakan sesuatu dengan tenang, Selasa sampai Jumat sore adalah waktu yang paling ramah. Kalau datang untuk mengobrol soal rasa, Sabtu adalah harinya.</p>
+        <p style="margin-top:1.8rem"><a class="link-arrow" href="kontak.html">Peta, nomor chat, dan form singkat <span class="arrow">→</span></a></p>
+      </div>
+      <div class="split-media rv">
+        <img src="assets/images/kedai-dalam.jpg" alt="Interior kedai Bara: meja beton panjang, rak peralatan seduh di dinding, dan cahaya pagi dari jendela depan">
+        <span class="frame-tag mono">Kedai · Cikutra</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="kedai-jadwal" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Supaya tidak kagok datang</p>
+          <h2 class="h-lg">Jadwal buka &amp; sesi di meja cupping</h2>
+        </div>
+        <p style="color:var(--muted);max-width:32ch">Kursi untuk sesi berkapasitas kecil. Kalau mau pasti dapat tempat, tulis kami sehari sebelumnya lewat chat — tidak ada biaya dan tidak ada deposit.</p>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>Hari</th><th>Jam</th><th>Yang sedang terjadi</th></tr></thead>
+          <tbody>
+            <tr><td>Senin</td><td>Tutup untuk tamu</td><td>Sangrai lot baru dan cupping internal tim</td></tr>
+            <tr><td>Selasa–Jumat</td><td>07.00–19.00</td><td>Kedai buka, biji kemasan tersedia, barista sempat ngobrol</td></tr>
+            <tr><td>Sabtu</td><td>07.00–20.00</td><td>Meja cupping terbuka untuk pelanggan, gratis</td></tr>
+            <tr><td>Minggu</td><td>08.00–16.00</td><td>Kalibrasi gilingan &amp; kelas seduh pendek</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="overflow-x:auto;margin-top:2.6rem">
+        <table class="data-table">
+          <thead><tr><th>Sesi</th><th>Waktu</th><th>Kapasitas</th><th>Biaya</th></tr></thead>
+          <tbody>
+            <tr><td>Meja cupping terbuka</td><td>Sabtu, mulai 15.00</td><td>6 kursi</td><td>Gratis</td></tr>
+            <tr><td>Kelas seduh pendek</td><td>Minggu, 10.00 dan 13.00</td><td>8 orang</td><td>Rp60.000, biji dan alat disediakan</td></tr>
+            <tr><td>Kalibrasi gilingan bareng</td><td>Minggu, setelah kelas kedua</td><td>Tanpa batas tempat duduk</td><td>Gratis, bawa gilinganmu sendiri</td></tr>
+            <tr><td>Cupping bulanan untuk pelanggan langganan</td><td>Sabtu terakhir tiap bulan</td><td>Dijadwalkan lewat chat</td><td>Undangan untuk paket langganan</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:2.2rem;color:var(--muted);max-width:70ch">Semua sesi memakai air dan gilingan yang sama dengan yang kami pakai saat menguji lot baru. Alasannya sederhana: kalau hasilnya cuma enak di studio, berarti bukan kopinya yang salah — dan itu yang ingin kami dengar langsung dari measamu.</p>
+    </div>
+  </section>
+
+  <section class="section" id="kedai-etika" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Aturan tak tertulis, kali ini ditulis</p>
+          <h2 class="h-lg">Empat hal yang bikin semua orang senang</h2>
+        </div>
+      </div>
+      <p class="lead" style="margin-bottom:2.2rem">Kami tidak punya papan peraturan. Cuma empat kebiasaan yang, kalau kamu tahu dari awal, membuat kunjunganmu berjalan mulus — terutama di Sabtu yang penuh.</p>
+      <div class="ethos-item rv"><span class="num mono">01</span><div><h3 class="h-sm">Jangan datang hari Senin</h3><p>Bukan karena kami sombong, tapi karena Senin adalah hari sangrai dan kami benar-benar tidak bisa melayani tamu. Pintu tertutup, tungku menyala, dan bau asapnya belum enak dinikmati sambil ngobrol. Selasa sampai Minggu, kami ada.</p></div></div>
+      <div class="ethos-item rv" style="--d:.08s"><span class="num mono">02</span><div><h3 class="h-sm">Meja panjang berarti berbagi</h3><p>Saat penuh, kami mohon tidak menempati meja lebih dari sekitar 90 menit dan rela duduk bersebelahan dengan orang baru. Laptop silakan di hari kerja; di Sabtu dan Minggu kami lebih senang kalau kamu menutup layar dan ikut cicip.</p></div></div>
+      <div class="ethos-item rv" style="--d:.16s"><span class="num mono">03</span><div><h3 class="h-sm">Boleh titip giling biji sendiri</h3><p>Selama bijinya bersih dari kutu, gilingan kami bisa dipakai. Gratis untuk pembelian di atas 1 kg, dan Rp10.000 per kg kalau kamu tidak membeli apa pun. Yang tidak boleh cuma satu: membawa biji yang sudah langu dan membuatnya menular ke hopper kami.</p></div></div>
+      <div class="ethos-item rv" style="--d:.24s"><span class="num mono">04</span><div><h3 class="h-sm">Kalau batal sesi, tolong kabari</h3><p>Kursi cupping dan kelas Minggu terbatas, dan biasanya ada satu orang lain di chat yang menunggu tempat itu. Satu pesan singkat jauh lebih berarti daripada permintaan maaf di kunjungan berikutnya.</p></div></div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="kedai-event" data-builder-section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow mono">Dua bentuk pertemuan</p>
+          <h2 class="h-lg">Event yang kami adakan di studio</h2>
+        </div>
+        <p style="color:var(--muted);max-width:32ch">Keduanya kecil, tanpa sertifikat, dan berakhir dengan kamu tahu persis apa yang berubah di cangkirmu besok pagi.</p>
+      </div>
+      <div class="grid-2">
+        <article class="rv">
+          <div class="split-media">
+            <img src="assets/images/event-cupping.jpg" alt="Enam mangkuk cupping berjejer di meja kayu dengan sendok dan catatan rasa">
+            <span class="frame-tag mono">Cupping · Sabtu</span>
+          </div>
+          <h3 class="h-md" style="margin-top:1.6rem">Meja cupping terbuka</h3>
+          <div class="chip-row" style="margin-top:1rem"><span class="chip">6 kursi</span><span class="chip">±60 menit</span><span class="chip">Gratis</span></div>
+          <p style="margin-top:1.2rem;color:var(--muted)">Empat sampai enam lot yang sedang kami pegang, diseduh dengan rasio cangkir biasa supaya tidak ada misteri. Kamu boleh bilang “yang ini tidak saya suka”, dan itu jawaban paling berguna yang bisa kami dapat. Sesi mulai pukul 15.00 tiap Sabtu, tanpa pendaftaran resmi.</p>
+        </article>
+        <article class="rv" style="--d:.08s">
+          <h3 class="h-md">Kelas seduh pendek</h3>
+          <div class="chip-row" style="margin-top:1rem"><span class="chip">8 orang</span><span class="chip">±90 menit</span><span class="chip">Rp60.000</span></div>
+          <p style="margin-top:1.2rem;color:var(--muted)">Dua putaran tiap Minggu: 10.00 dan 13.00. Isinya fokus pada satu metode saja — biasanya V60 atau tubruk — mulai dari menimbang, mengkalibrasi gilingan, sampai membedah dua cangkir yang sengaja diseduh salah supaya kamu kenal rasa gagalnya. Alat dan biji kami sediakan; kamu cukup bawa diri dan, kalau punya, gilingan kesayanganmu.</p>
+          <p style="margin-top:1.6rem"><a class="btn btn-ghost" data-wa-message="Halo Bara, saya mau ikut meja cupping / kelas seduh di kedai. Tanggal: …" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20ikut%20event%20di%20kedai." target="_blank" rel="noopener">Amankan satu kursi</a></p>
+        </article>
+      </div>
+      <p style="margin-top:2.6rem;color:var(--muted);max-width:72ch">Untuk permintaan kelas di luar jadwal itu — misalnya tujuh orang di kantor pada hari kerja — tulis saja ke chat. Kami melihat dulu apakah hari sangrai kami memungkinkan, dan biasanya kami sanggup kalau dijadwalkan dua minggu ke depan.</p>
+    </div>
+  </section>
+
+  <section class="section" id="kedai-tanya" data-builder-section>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow mono">Sebelum mampir</p>
+        <h2 class="h-lg">Pertanyaan soal kedai</h2>
+        <p class="lead" style="margin-top:1.2rem">Alamat, jam kirim, dan form singkat ada di halaman kontak. Di sini cuma yang sering ditanyakan sambil berdiri di depan pintu.</p>
+        <p style="margin-top:2rem"><a class="link-arrow" href="kontak.html">Buka halaman kontak &amp; kedai <span class="arrow">→</span></a></p>
+      </div>
+      <div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Perlu reservasi untuk ngopi biasa?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Tidak. Hari kerja praktisnya selalu ada tempat. Di Sabtu siang datang lebih awal adalah satu-satunya “tips” yang kami punya, dan kalau penuh kamu bisa duduk di teras sambil menunggu giliran di meja cupping.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Bisa beli biji langsung di tempat?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Bisa, sepanjang lot-nya belum habis disangrai untuk pesanan grosir. Kalau yang kamu cari tertulis kosong di katalog, tanyakan dulu lewat chat — sering kali ada setengah kilogram sisa di toples studio.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Apakah ada menu susu dan makanan?<span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-a"><div><p>Menu kami pendek: espresso, susu panas, seduhan manual, dan satu-dua camilan titipan. Kami roastery yang kebagian ruang kedai, bukan kafe yang membeli biji — jadi kalau kamu cari daftar minuman panjang, tempat ini mungkin bukan jawabannya.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Keranjang belanja">
+    <div class="cart-head">
+      <p class="mono">Keranjang</p>
+      <button class="icon-btn" type="button" data-close-cart aria-label="Tutup keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span class="mono">Total</span><span class="amount" id="cartTotal">Rp0</span></div>
+      <a class="btn btn-block" id="cartCheckout" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">Selesaikan lewat WhatsApp</a>
+      <p style="color:var(--muted);font-size:.76rem">Kami susun pesannya otomatis, Anda tinggal kirim. Ongkir dan pembayaran dikonfirmasi di chat.</p>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <img src="assets/icons/mark.svg" alt="Lambang Bara Roastery">
+            <span class="brand-name">Bara</span>
+            <span class="brand-sub mono">Roastery</span>
+          </a>
+          <p>Micro-roastery di Bandung. Menyangrai single origin Nusantara dalam lot kecil, dengan tanggal sangrai yang bisa dipercaya.</p>
+          <p style="margin-top:1.2rem"><a class="js-wa-source link-arrow" href="https://wa.me/6283832375981?text=Halo%20Bara." target="_blank" rel="noopener">+62 838-3237-5981 <span class="arrow">→</span></a></p>
+        </div>
+        <div>
+          <h4>Jelajah</h4>
+          <nav class="footer-links" id="footerLinks" aria-label="Tautan footer"></nav>
+        </div>
+        <div>
+          <h4>Belanja</h4>
+          <div class="footer-links">
+            <a href="katalog.html">Semua katalog</a>
+            <a href="katalog.html?cat=kopi">Biji single origin</a>
+            <a href="katalog.html?cat=alat">Alat seduh</a>
+            <a href="katalog.html?cat=koleksi">Koleksi &amp; apparel</a>
+            <a href="langganan.html">Langganan bulanan</a>
+          </div>
+        </div>
+        <div>
+          <h4>Kedai &amp; studio</h4>
+          <div class="footer-links">
+            <a href="kontak.html">Jl. Cikutra Tengah 12, Bandung</a>
+            <a href="kontak.html">Selasa–Minggu, 07.00–19.00</a>
+            <a href="cerita.html">Cara kami bekerja</a>
+            <a href="faq.html">Pertanyaan umum</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Bara Roastery · Sangrai per lot, dikirim segar.</p>
+        <a class="to-top" href="#top">Kembali ke atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/6283832375981?text=Halo%20Bara%2C%20saya%20mau%20tanya%20kopi." target="_blank" rel="noopener" aria-label="Chat WhatsApp Bara Roastery">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2A9.94 9.94 0 0 0 2.1 11.94c0 1.75.46 3.46 1.33 4.97L2 22l5.23-1.37a9.9 9.9 0 0 0 4.81 1.22h.01a9.94 9.94 0 0 0 9.94-9.94A9.94 9.94 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.45-.72-2.93-1.15-4.75-4.2-4.89-4.4-.14-.2-1.16-1.55-1.16-2.96s.73-2.1 1-2.39c.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.59.82 2.03.89 2.17.07.15.12.32.02.51-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.35 1.45.29.15.46.13.63-.07.17-.2.73-.85.92-1.14.2-.3.39-.24.66-.15.26.1 1.69.8 1.98.94.29.15.48.22.55.34.07.13.07.73-.17 1.4Z"/></svg>
+  </a>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

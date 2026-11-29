@@ -1,0 +1,45 @@
+/* ========================================
+   BAGIAN DINAMIS DARI BUILDER
+   ======================================== */
+.menu-img.is-empty {
+  display: grid;
+  place-items: center;
+  background-color: var(--latte);
+  color: var(--coffee);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.yk-section .yk-body {
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--coffee);
+  line-height: 1.8;
+}
+
+.yk-body.yk-size-sm { font-size: 0.95rem; }
+.yk-body.yk-size-md { font-size: 1.05rem; }
+.yk-body.yk-size-lg { font-size: 1.25rem; }
+
+.yk-section.yk-align-left .section-header {
+  text-align: left;
+  margin-left: 0;
+  margin-right: auto;
+  max-width: 720px;
+}
+
+.yk-section.yk-align-left .yk-body {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.yk-section .why-grid { margin-top: 32px; }
+
+.yk-section.yk-tone-soft { background-color: var(--milk); }
+
+.yk-section.yk-tone-accent { background-color: var(--coffee); }
+.yk-section.yk-tone-accent .section-title {
+  color: var(--white);
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.25);
+}
+.yk-section.yk-tone-accent .yk-body { color: rgba(255, 255, 255, 0.9); }

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BookVerse Store — Temukan buku yang kamu cari, dan yang belum kamu tahu kamu butuhkan.">
+  <title>BookVerse Store — Perpustakaan Pribadi yang Bisa Dibeli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap"></noscript>  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <span>🚚 Gratis ongkir untuk pembelian di atas Rp150.000</span>
+      <span class="top-bar-links">
+        <a href="contact.html">Bantuan</a>
+        <a href="contact.html#faq">FAQ</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Mega Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo"><img src="assets/icons/favicon.png" alt="BookVerse" class="logo-img"></a>
+      
+      <div class="nav-search">
+        <input type="text" id="navSearch" placeholder="Cari judul, penulis, ISBN..." autocomplete="off">
+        <button class="search-btn" aria-label="Cari">🔍</button>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema">🔆</button>
+        <a href="cart.html" class="nav-action" aria-label="Keranjang">
+          <span class="action-icon">🛒</span>
+          <span class="action-badge" id="cartBadge">0</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    
+    <div class="nav-categories">
+      <div class="container">
+        <ul class="cat-menu" id="navMenu">
+          <li><a href="./">Beranda</a></li>
+          <li><a href="catalog.html?cat=all">Semua Buku</a></li>
+          <li><a href="catalog.html?cat=fiksi">Fiksi</a></li>
+          <li><a href="catalog.html?cat=nonfiksi">Non-Fiksi</a></li>
+          <li><a href="catalog.html?cat=anak">Anak-Anak</a></li>
+          <li><a href="catalog.html?cat=akademik">Akademik</a></li>
+          <li><a href="catalog.html?cat=komik">Komik & Graphic Novel</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Kontak</a></li>
+        <li><a href="kurasi.html">Kurasi</a></li><li><a href="klub.html">Klub Baca</a></li><li><a href="kado.html">Paket Kado</a></li></ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Slider -->
+  <section class="hero-slider" id="heroSlider">
+    <div class="hero-slide active">
+      <img src="assets/image/hsbg1.jpg" alt="Bookstore" loading="eager">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="hero-tag">Koleksi Baru</span>
+        <h1 class="hero-title">Buku Baru Favoritmu,<br>Tinggal Klik.</h1>
+        <p class="hero-subtitle">Ribuan judul dari fiksi, non-fiksi, anak-anak, sampai akademik. Kirim ke seluruh Indonesia.</p>
+        <div class="hero-cta">
+          <a href="catalog.html" class="btn btn-primary">Jelajahi Katalog</a>
+          <a href="catalog.html?promo=true" class="btn btn-secondary">Lihat Promo</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="assets/image/hsbg2.jpg" alt="Reading" loading="lazy">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="hero-tag">Gratis Ongkir</span>
+        <h1 class="hero-title">Gratis Ongkir<br>ke Seluruh Indonesia.</h1>
+        <p class="hero-subtitle">Minimal belanja Rp150.000. Tanpa syarat ribet.</p>
+        <div class="hero-cta">
+          <a href="catalog.html" class="btn btn-primary">Belanja Sekarang</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="assets/image/hsbg3.jpg" alt="Children books" loading="lazy">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="hero-tag">Koleksi Anak</span>
+        <h1 class="hero-title">Buku Berkualitas<br>untuk Si Kecil.</h1>
+        <p class="hero-subtitle">Dari board book sampai young adult. Terkurasi dan aman.</p>
+        <div class="hero-cta">
+          <a href="catalog.html?cat=anak" class="btn btn-primary">Lihat Koleksi</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-dots">
+      <button class="dot active" data-slide="0"></button>
+      <button class="dot" data-slide="1"></button>
+      <button class="dot" data-slide="2"></button>
+    </div>
+  </section>
+
+  <!-- Quick Categories -->
+  <section class="section quick-cats">
+    <div class="container">
+      <div class="quick-cats-scroll">
+        <a href="catalog.html?cat=fiksi" class="quick-cat"><span>📚</span> Fiksi</a>
+        <a href="catalog.html?cat=nonfiksi" class="quick-cat"><span>📖</span> Non-Fiksi</a>
+        <a href="catalog.html?cat=anak" class="quick-cat"><span>🧸</span> Anak-Anak</a>
+        <a href="catalog.html?cat=akademik" class="quick-cat"><span>🎓</span> Akademik</a>
+        <a href="catalog.html?cat=bisnis" class="quick-cat"><span>💼</span> Bisnis</a>
+        <a href="catalog.html?cat=seni" class="quick-cat"><span>🎨</span> Seni</a>
+        <a href="catalog.html?cat=sains" class="quick-cat"><span>🔬</span> Sains</a>
+        <a href="catalog.html?cat=romansa" class="quick-cat"><span>❤️</span> Romansa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Seller -->
+  <section class="section best-seller">
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__head">
+<div class="section-header">
+        <span class="section-label">Best Seller</span>
+        <h2 class="section-title">Yang Lagi Banyak Dibeli</h2>
+      </div>
+        </div>
+        <div class="bv-stage__body">
+      <div class="book-carousel" id="bestSellerCarousel">
+        <button class="carousel-btn prev" id="bsPrev">‹</button>
+        <div class="carousel-track" id="bsTrack"></div>
+        <button class="carousel-btn next" id="bsNext">›</button>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section class="section new-arrivals">
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__head">
+<div class="section-header">
+        <span class="section-label">Buku Baru</span>
+        <h2 class="section-title">Minggu Ini</h2>
+      </div>
+        </div>
+        <div class="bv-stage__body">
+      <div class="book-grid" id="newArrivalsGrid"></div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Collections -->
+  <section class="section collections">
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__head">
+<div class="section-header">
+        <span class="section-label">Kurasi</span>
+        <h2 class="section-title">Koleksi dari Tim BookVerse</h2>
+      </div>
+        </div>
+        <div class="bv-stage__body">
+      <div class="collection-grid">
+        <a href="catalog.html?cat=fiksi" class="collection-card large">
+          <img src="assets/image/fcbg1.jpg" alt="Buku untuk Malam Minggu">
+          <div class="collection-overlay">
+            <h3>Buku untuk Malam Minggu</h3>
+            <p>Fiksi ringan yang pas dibaca sambil ngopi atau teh hangat</p>
+            <span class="link-arrow">Lihat Koleksi →</span>
+          </div>
+        </a>
+        <a href="catalog.html?sort=newest" class="collection-card">
+          <img src="assets/image/fcbg2.jpg" alt="Rekomendasi Bulan Ini">
+          <div class="collection-overlay">
+            <h3>Rekomendasi Bulan Ini</h3>
+            <span class="link-arrow">Lihat →</span>
+          </div>
+        </a>
+        <a href="catalog.html?cat=anak" class="collection-card">
+          <img src="assets/image/fcbg3.jpg" alt="Koleksi Anak">
+          <div class="collection-overlay">
+            <h3>Koleksi Anak 7–10 Tahun</h3>
+            <span class="link-arrow">Lihat →</span>
+          </div>
+        </a>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Staff Picks -->
+  <section class="section staff-picks">
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__head">
+<div class="section-header">
+        <span class="section-label">Pilihan Tim</span>
+        <h2 class="section-title">Staff Picks</h2>
+      </div>
+        </div>
+        <div class="bv-stage__body">
+      <div class="staff-grid">
+        <div class="staff-card">
+          <div class="staff-book">
+            <img src="assets/image/thehouse.jpg" alt="The House in the Cerulean Sea">
+          </div>
+          <div class="staff-info">
+            <img src="assets/image/rinaprofil.jpg" alt="Rina" class="staff-avatar">
+            <blockquote>"Saya suka buku ini karena bikin hati hangat tanpa terasa manis-manis. Cocok buat hari-hari yang rasanya berat."</blockquote>
+            <cite><strong>Rina</strong> — Kurator Fiksi</cite>
+            <a href="product-detail.html?id=cerulean" class="btn btn-outline btn-sm">Lihat Buku</a>
+          </div>
+        </div>
+        <div class="staff-card">
+          <div class="staff-book">
+            <img src="assets/image/educated.jpg" alt="Educated">
+          </div>
+          <div class="staff-info">
+            <img src="assets/image/andiprofil.jpg" alt="Andi" class="staff-avatar">
+            <blockquote>"Kisah nyata yang bikin saya sadar: pendidikan itu bukan cuma soal sekolah. Buku ini saya kasih ke semua adik saya."</blockquote>
+            <cite><strong>Andi</strong> — Kurator Non-Fiksi</cite>
+            <a href="product-detail.html?id=educated" class="btn btn-outline btn-sm">Lihat Buku</a>
+          </div>
+        </div>
+        <div class="staff-card">
+          <div class="staff-book">
+            <img src="assets/image/thelittleprince.jpg" alt="The Little Prince">
+          </div>
+          <div class="staff-info">
+            <img src="assets/image/miraprofil.jpg" alt="Mira" class="staff-avatar">
+            <blockquote>"Buku anak yang sebenarnya bukan cuma untuk anak. Tiap kali baca ulang, saya nemu makna baru. Klasik yang gak pernah basi."</blockquote>
+            <cite><strong>Mira</strong> — Kurator Anak</cite>
+            <a href="product-detail.html?id=prince" class="btn btn-outline btn-sm">Lihat Buku</a>
+          </div>
+        </div>
+        <div class="staff-card">
+          <div class="staff-book">
+            <img src="assets/image/projecthailmary.jpg" alt="Project Hail Mary">
+          </div>
+          <div class="staff-info">
+            <img src="assets/image/ditoprofil.jpg" alt="Dito" class="staff-avatar">
+            <blockquote>"Saya gak suka fiksi ilmiah yang terlalu teknis. Ini beda. Lucu, tegang, dan bikin saya begadang baca."</blockquote>
+            <cite><strong>Dito</strong> — Tim Logistik</cite>
+            <a href="product-detail.html?id=hailmary" class="btn btn-outline btn-sm">Lihat Buku</a>
+          </div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promo Banner -->
+  <section class="promo-banner">
+    <div class="container">
+      <div class="promo-content">
+        <span class="promo-tag">⚡ Flash Sale</span>
+        <h2>Diskon 30% Buku Pilihan</h2>
+        <p>Stok terbatas. Diskon berlaku untuk 50 judul pilihan. Gak perlu kode voucher, harga sudah turun otomatis.</p>
+        <div class="countdown" id="countdown">
+          <div class="count-item"><span id="cdHours">02</span><label>Jam</label></div>
+          <div class="count-sep">:</div>
+          <div class="count-item"><span id="cdMinutes">15</span><label>Menit</label></div>
+          <div class="count-sep">:</div>
+          <div class="count-item"><span id="cdSeconds">43</span><label>Detik</label></div>
+        </div>
+        <a href="catalog.html?promo=true" class="btn btn-primary">Lihat Promo Sekarang</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials">
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__head">
+<div class="section-header">
+        <span class="section-label">Testimoni</span>
+        <h2 class="section-title">Kata Mereka yang Sudah Baca</h2>
+      </div>
+        </div>
+        <div class="bv-stage__body">
+      <div class="testi-grid">
+        <div class="testi-card verified">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Pengiriman cepat, buku datang dalam kondisi sempurna. Bubble wrap tebal, gak ada penyok sedikit pun. BookVerse jadi langganan saya sekarang."</p>
+          <div class="testi-author">
+            <img src="assets/image/larasatiprofil.jpg" alt="Larasati">
+            <div>
+              <strong>Larasati</strong>
+              <span>Yogyakarta — Pembeli Terverifikasi ✅</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card verified">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Saya pesan 8 buku sekaligus. Mereka kirim dalam 2 paket supaya gak terlalu berat. Detil banget. Plus dapet bookmark gratis yang lucu."</p>
+          <div class="testi-author">
+            <img src="assets/image/michaelprofil.jpg" alt="Michael">
+            <div>
+              <strong>Michael</strong>
+              <span>Surabaya — Pembeli Terverifikasi ✅</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card verified">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Pernah pesan buku yang ternyata stok habis. CS-nya langsung WA, kasih opsi refund atau ganti judul lain. Responsif dan jujur."</p>
+          <div class="testi-author">
+            <img src="assets/image/indahprofil.jpg" alt="Indah">
+            <div>
+              <strong>Indah</strong>
+              <span>Bandung — Pembeli Terverifikasi ✅</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Preview -->
+  <section class="section blog-preview">
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__head">
+<div class="section-header">
+        <span class="section-label">Blog</span>
+        <h2 class="section-title">Dari Meja Redaksi</h2>
+      </div>
+        </div>
+        <div class="bv-stage__body">
+      <div class="blog-grid">
+        <article class="blog-card featured">
+          <a href="article.html?id=1">
+            <img src="assets/image/blogbg1.jpg" alt="Cara memilih buku">
+            <div class="blog-info">
+              <span class="blog-tag">Tips Membaca</span>
+              <h3>5 Cara Memilih Buku yang Tepat untuk Mood Kamu Saat Ini</h3>
+              <p>Gak semua hari cocok baca fiksi berat. Kadang kita butuh non-fiksi ringan, atau justru sebaliknya. Ini panduan singkatnya.</p>
+              <span class="blog-meta">5 menit baca</span>
+            </div>
+          </a>
+        </article>
+        <article class="blog-card">
+          <a href="article.html?id=2">
+            <img src="assets/image/blogbg2.jpg" alt="Buku anak">
+            <div class="blog-info">
+              <span class="blog-tag">Reading List</span>
+              <h3>Reading List Agustus: Buku-buku yang Bikin Kangen Rumah</h3>
+              <span class="blog-meta">4 menit baca</span>
+            </div>
+          </a>
+        </article>
+        <article class="blog-card">
+          <a href="article.html?id=3">
+            <img src="assets/image/lautbercerita.jpg" alt="Resensi">
+            <div class="blog-info">
+              <span class="blog-tag">Resensi</span>
+              <h3>Mengapa "Laut Bercerita" Layak Dibaca Ulang</h3>
+              <span class="blog-meta">7 menit baca</span>
+            </div>
+          </a>
+        </article>
+      </div>
+      <div class="section-footer">
+        <a href="blog.html" class="btn btn-outline">Baca Semua Artikel</a>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section why-us">
+  <div class="container"><div class="bv-stage">
+        <div class="bv-stage__head">
+<div class="section-header">
+      <span class="section-label">Keunggulan</span>
+      <h2 class="section-title">Kenapa Memilih BookVerse?</h2>
+      <p>Kami bukan sekadar toko buku. Kami teman mencari buku yang tepat untukmu.</p>
+    </div>
+        </div>
+        <div class="bv-stage__body">
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">📦</div>
+        <h3>Packing Aman</h3>
+        <p>Setiap buku dikemas dengan bubble wrap dan box kardus tebal. Datang tanpa penyok.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h3>Pengiriman Cepat</h3>
+        <p>Pesanan dikirim dalam 24 jam. Gratis ongkir untuk pembelian di atas Rp150.000.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">✅</div>
+        <h3>100% Original</h3>
+        <p>Kerja sama langsung dengan penerbit resmi. Bukan bajakan atau cetakan ilegal.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💬</div>
+        <h3>CS Responsif</h3>
+        <p>Tanya stok, komplain, atau rekomendasi buku? Admin kami balas cepat via WhatsApp.</p>
+      </div>
+    </div>
+  
+        </div>
+      </div>
+    </div>
+</section>
+
+  <section class="section" id="index-layanan" data-builder-section>
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__head">
+<div class="section-header">
+        <span class="section-label">Layanan Lain</span>
+        <h2 class="section-title">Selain Belanja, Ada yang Bisa Diikuti</h2>
+        <p>Tiga halaman ini lahir dari percakapan sehari-hari di WhatsApp toko. Tidak ada yang perlu didaftarkan kecuali mau.</p>
+      </div>
+        </div>
+        <div class="bv-stage__body">
+      <div class="bentuk-grid">
+        <article class="bentuk-card">
+          <h3>Diskusi buku tiap pekan</h3>
+          <p>Satu judul, satu putaran obrolan, daring atau di ruang belakang toko. Judul yang sedang berjalan ada di halaman Klub Baca.</p>
+          <div class="section-footer"><a href="klub.html" class="btn btn-outline btn-sm">Lihat Klub Baca</a></div>
+        </article>
+        <article class="bentuk-card">
+          <h3>Kado untuk orang lain</h3>
+          <p>Sebutkan temanya dan batas anggarannya, tim kurasi yang memilihkan judulnya. Daftar usulan dikirim lewat WhatsApp untuk disetujui.</p>
+          <div class="section-footer"><a href="kado.html" class="btn btn-outline btn-sm">Susun Paket Kado</a></div>
+        </article>
+        <article class="bentuk-card">
+          <h3>Titip jual buat penulis</h3>
+          <p>Penerbit mandiri dan penulis yang sudah punya buku tercetak bisa mengajukan daftar judul. Keputusan kurasi keluar maksimal tujuh hari kerja.</p>
+          <div class="section-footer"><a href="penulis.html" class="btn btn-outline btn-sm">Baca Ketentuan</a></div>
+        </article>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="index-kemasan" data-builder-section>
+    <div class="container">
+      <div class="bv-stage">
+        <div class="bv-stage__head">
+          <span class="section-label">Setelah Checkout</span>
+          <h2 class="section-title">Apa yang Terjadi pada Pesanan Anda</h2>
+          <p>Urutan ini yang membuat kami bisa menjanjikan "pesanan dikirim dalam 24 jam" tanpa menebar nomor resi palsu.</p>
+        </div>
+        <div class="bv-stage__body">
+        <div class="bv-plate">
+        <ol class="alur-list">
+          <li><span class="alur-num">1</span><div><h3>Pesanan masuk</h3><p>Isi keranjang disusun jadi pesan WhatsApp dan masuk ke antrean CS.</p></div></li>
+          <li><span class="alur-num">2</span><div><h3>Stok diperiksa ulang</h3><p>Judul yang jumlahnya menipis kami kabari sebelum dipacking, supaya Anda bisa ganti judul atau menunggu.</p></div></li>
+          <li><span class="alur-num">3</span><div><h3>Packing</h3><p>Setiap buku dibungkus pelindung lalu masuk kardus tebal. Paket berat dipecah jadi dua kiriman.</p></div></li>
+          <li><span class="alur-num">4</span><div><h3>Resi dikirim</h3><p>Nomor resi masuk ke email dan WhatsApp Anda pada hari pengiriman yang sama.</p></div></li>
+        </ol>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./" class="logo"><img src="assets/icons/favicon.png" alt="BookVerse" class="logo-img"></a>
+          <p>Temukan buku yang kamu cari, dan yang belum kamu tahu kamu butuhkan.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Kategori</h4>
+          <ul>
+            <li><a href="catalog.html?cat=fiksi">Fiksi</a></li>
+            <li><a href="catalog.html?cat=nonfiksi">Non-Fiksi</a></li>
+            <li><a href="catalog.html?cat=anak">Anak-Anak</a></li>
+            <li><a href="catalog.html?cat=akademik">Akademik</a></li>
+            <li><a href="catalog.html?cat=komik">Komik & Graphic Novel</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Bantuan</h4>
+          <ul>
+            <li><a href="contact.html#faq">FAQ</a></li>
+            <li><a href="contact.html">Cara Belanja</a></li>
+            <li><a href="contact.html">Pengiriman</a></li>
+            <li><a href="contact.html">Return & Refund</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Kontak</h4>
+          <p>📱 WA: 0838-3237-5981</p>
+          <p>📸 @bookversestore</p>
+          <p>📧 cs@bookverse.id</p>
+          <p>📍 Jl. Pangeran Diponegoro No. 78, Jakarta Pusat</p>
+        </div>
+        <div class="footer-payment">
+          <h4>Metode Pembayaran</h4>
+          <div class="payment-icons">
+            <span>BCA</span><span>Mandiri</span><span>BNI</span><span>QRIS</span><span>Visa</span><span>Gopay</span><span>OVO</span><span>Dana</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 BookVerse Store. Dibuat oleh <a href="#">Yuki Mizu</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

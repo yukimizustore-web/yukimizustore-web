@@ -1,0 +1,326 @@
+/* ============================================
+   Mizu — Design System Tokens (Phase 1)
+   ============================================
+   Lapisan fondasi: satu sumber nilai untuk warna, tipografi,
+   jarak, radius, bayangan, motion, dan layout/breakpoint.
+
+   Aturan pakai:
+   1. File ini WAJIB dimuat sebelum global.css / customer.css /
+      kasir.css agar variabel di bawah tersedia saat :root mereka
+      dievaluasi.
+   2. Nama token memakai prefix `--mizu-`. Nama lama
+      (--color-*, --space-*, --radius-*, --shadow-*, --pos-*, --r-*)
+      tetap ada dan tetap berfungsi — jangan dihapus.
+   3. Setiap alias di stylesheet lama memakai fallback nilai literal,
+      jadi tampilan tidak berubah walaupun file ini gagal dimuat.
+   4. Nilai di bawah diambil dari desain yang sudah berjalan, bukan
+      warna/ukuran baru. Identitas visual Customer (#4A7C59, Playfair)
+      dan POS (#4F7358, DM Serif) sengaja masih terpisah; penyatuan
+      keduanya bukan bagian Phase 1.
+   5. Custom property TIDAK bisa dipakai di dalam @media. Token
+      breakpoint di bagian akhir bersifat dokumentasi + bisa dibaca
+      JavaScript; media query tetap memakai nilai literal yang sama.
+*/
+
+:root {
+  /* ============================================
+     1. Palet primitif
+     Nilai mentah yang benar-benar dipakai aplikasi.
+     ============================================ */
+
+  /* Hijau — identitas Customer (global.css / customer.css) */
+  --mizu-green-500: #6B9E7A;
+  --mizu-green-600: #4A7C59;
+  --mizu-green-700: #3A6347;
+
+  /* Olive — identitas POS (kasir.css) */
+  --mizu-olive-50: #EDF2EC;
+  --mizu-olive-600: #4F7358;
+  --mizu-olive-700: #3E5C46;
+
+  /* Sand — aksen hangat Customer */
+  --mizu-sand-50: #F3EBE3;
+  --mizu-sand-500: #C4956A;
+
+  /* Stone — netral hangat Customer */
+  --mizu-stone-50: #FAF8F5;
+  --mizu-stone-100: #F5F5F4;
+  --mizu-stone-200: #E7E5E4;
+  --mizu-stone-500: #78716C;
+  --mizu-stone-700: #44403C;
+  --mizu-stone-900: #1C1917;
+
+  /* Ink — netral dingin POS */
+  --mizu-ink-50: #F6F7F5;
+  --mizu-ink-100: #EEF0EB;
+  --mizu-ink-200: #E4E6E1;
+  --mizu-ink-500: #73766F;
+  --mizu-ink-900: #20211F;
+
+  /* Charcoal — sidebar POS */
+  --mizu-charcoal-700: #2E362F;
+  --mizu-charcoal-800: #262D27;
+  --mizu-charcoal-900: #1E241F;
+  --mizu-charcoal-text: #C3C9C0;
+  --mizu-charcoal-muted: #8A9187;
+
+  /* Status & sinyal (dipakai badge status/pembayaran di kasir.css) */
+  --mizu-amber-600: #B45309;
+  --mizu-amber-50: #FBF0DC;
+  --mizu-amber-100: #EEDCB8;
+  --mizu-orange-700: #C2410C;
+  --mizu-orange-50: #FBE9DF;
+  --mizu-orange-100: #F2D2BE;
+  --mizu-blue-700: #1D4ED8;
+  --mizu-blue-50: #E7EEFE;
+  --mizu-blue-100: #C9D8FB;
+  --mizu-teal-600: #0D9488;
+  --mizu-teal-50: #DDF5F2;
+  --mizu-teal-100: #B6E6E0;
+  --mizu-emerald-700: #15803D;
+  --mizu-emerald-50: #DDF3E4;
+  --mizu-emerald-100: #B7E3C5;
+  --mizu-red-700: #B91C1C;
+  --mizu-red-600: #B42318;
+  --mizu-red-800: #911C13;
+  --mizu-red-50: #FBE4E2;
+  --mizu-red-100: #F3C7C3;
+
+  /* Violet — status "preparing / sedang disiapkan" (Phase 3) */
+  --mizu-violet-700: #6D28D9;
+  --mizu-violet-50: #EDE9FE;
+  --mizu-violet-100: #DDD6FE;
+  --mizu-violet-400: #A78BFA; /* varian lebih terang untuk tema gelap Kitchen */
+
+  --mizu-white: #FFFFFF;
+
+  /* ============================================
+     2. Warna semantik — lapisan bersama / Customer
+     ============================================ */
+  --mizu-brand: var(--mizu-green-600);
+  --mizu-brand-hover: var(--mizu-green-700);
+  --mizu-brand-soft: var(--mizu-green-500);
+  --mizu-accent: var(--mizu-sand-500);
+  --mizu-accent-soft: var(--mizu-sand-50);
+
+  --mizu-bg: var(--mizu-stone-50);
+  --mizu-surface: var(--mizu-white);
+  --mizu-border: var(--mizu-stone-200);
+  --mizu-border-soft: var(--mizu-stone-100);
+
+  --mizu-text: var(--mizu-stone-900);
+  --mizu-text-secondary: var(--mizu-stone-700);
+  --mizu-text-muted: var(--mizu-stone-500);
+
+  --mizu-success: var(--mizu-green-600);
+  --mizu-warning: var(--mizu-amber-600);
+  --mizu-danger: var(--mizu-red-700);
+  --mizu-info: var(--mizu-blue-700);
+
+  /* ============================================
+     3. Warna semantik — POS (identitas sendiri)
+     Dipertahankan terpisah; jangan disamakan dengan
+     token Customer pada Phase 1.
+     ============================================ */
+  --mizu-pos-brand: var(--mizu-olive-600);
+  --mizu-pos-brand-hover: var(--mizu-olive-700);
+  --mizu-pos-brand-soft: var(--mizu-olive-50);
+
+  --mizu-pos-bg: var(--mizu-ink-50);
+  --mizu-pos-surface: var(--mizu-white);
+  --mizu-pos-border: var(--mizu-ink-200);
+  --mizu-pos-border-soft: var(--mizu-ink-100);
+
+  --mizu-pos-text: var(--mizu-ink-900);
+  --mizu-pos-text-muted: var(--mizu-ink-500);
+
+  --mizu-pos-success: var(--mizu-emerald-700);
+  --mizu-pos-warning: var(--mizu-amber-600);
+  --mizu-pos-danger: var(--mizu-red-600);
+  --mizu-pos-danger-hover: var(--mizu-red-800);
+  --mizu-pos-info: var(--mizu-blue-700);
+
+  --mizu-pos-sidebar-bg: var(--mizu-charcoal-900);
+  --mizu-pos-sidebar-bg-soft: var(--mizu-charcoal-800);
+  --mizu-pos-sidebar-border: var(--mizu-charcoal-700);
+  --mizu-pos-sidebar-text: var(--mizu-charcoal-text);
+  --mizu-pos-sidebar-muted: var(--mizu-charcoal-muted);
+
+  /* Netral tambahan POS yang muncul berulang di kasir.css */
+  --mizu-pos-surface-soft: #FCFCFB; /* toolbar, totals, head panel */
+  --mizu-pos-neutral: #C9CCC5;      /* border hover, switch off, separator */
+
+  /* Ring fokus POS — sama dengan .field:focus saat ini */
+  --mizu-pos-focus-ring: 0 0 0 3px rgba(79, 115, 88, 0.13);
+
+  /* ============================================
+     3b. Status pesanan — pemetaan semantik bersama (Phase 3)
+     Satu sumber kebenaran agar makna warna status konsisten
+     di Customer & Kasir (tema terang):
+       pending   = amber
+       confirmed = biru
+       preparing = ungu
+       ready     = hijau
+       served    = berry (sudah diantar ke meja, menunggu pembayaran)
+       completed = hijau tua (sukses lebih tenang)
+       cancelled = merah
+     Nilai siap-saing dengan --st-* lama di kasir.css; hanya
+     preparing yang berubah (oranye -> ungu). Kitchen memakai
+     varian gelapnya sendiri (--kd-*) karena latar belakang gelap.
+     ============================================ */
+  --mizu-status-pending-fg: var(--mizu-amber-600);
+  --mizu-status-pending-bg: var(--mizu-amber-50);
+  --mizu-status-pending-bd: var(--mizu-amber-100);
+
+  --mizu-status-confirmed-fg: var(--mizu-blue-700);
+  --mizu-status-confirmed-bg: var(--mizu-blue-50);
+  --mizu-status-confirmed-bd: var(--mizu-blue-100);
+
+  --mizu-status-preparing-fg: var(--mizu-violet-700);
+  --mizu-status-preparing-bg: var(--mizu-violet-50);
+  --mizu-status-preparing-bd: var(--mizu-violet-100);
+
+  --mizu-status-ready-fg: var(--mizu-teal-600);
+  --mizu-status-ready-bg: var(--mizu-teal-50);
+  --mizu-status-ready-bd: var(--mizu-teal-100);
+
+  /* 'served' memakai warna berry yang belum dipakai status lain, supaya
+     "sudah diantar, belum dibayar" tidak tertukar dengan 'ready' (hijau)
+     maupun 'completed'. */
+  --mizu-status-served-fg: #A84B6B;
+  --mizu-status-served-bg: #F7E9EF;
+  --mizu-status-served-bd: #E9CCD8;
+
+  --mizu-status-completed-fg: var(--mizu-emerald-700);
+  --mizu-status-completed-bg: var(--mizu-emerald-50);
+  --mizu-status-completed-bd: var(--mizu-emerald-100);
+
+  --mizu-status-cancelled-fg: var(--mizu-red-600);
+  --mizu-status-cancelled-bg: var(--mizu-red-50);
+  --mizu-status-cancelled-bd: var(--mizu-red-100);
+
+  /* ============================================
+     4. Tipografi
+     ============================================ */
+  --mizu-font-display: 'Playfair Display', Georgia, serif;
+  --mizu-font-body: 'Inter', -apple-system, sans-serif;
+  --mizu-font-pos-display: 'DM Serif Display', Georgia, serif;
+  --mizu-font-pos-body: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  --mizu-font-mono: 'Courier New', Courier, monospace;
+
+  /* Skala ukuran — dari nilai yang paling sering muncul di CSS saat ini */
+  --mizu-text-xs: 0.6875rem;   /* 11px — caption, badge kecil */
+  --mizu-text-sm: 0.75rem;     /* 12px — label, meta tabel */
+  --mizu-text-md: 0.8125rem;   /* 13px — teks padat POS */
+  --mizu-text-base: 0.875rem;  /* 14px — basis .kasir-body */
+  --mizu-text-lg: 0.9375rem;   /* 15px — basis body Customer */
+  --mizu-text-xl: 1rem;        /* 16px */
+  --mizu-text-2xl: 1.25rem;    /* 20px */
+  --mizu-text-3xl: 1.5rem;     /* 24px */
+  --mizu-text-4xl: 2rem;       /* 32px */
+  --mizu-text-display: 3.5rem; /* 56px — hero Customer */
+
+  /* Peran */
+  --mizu-text-h1: var(--mizu-text-4xl);
+  --mizu-text-h2: var(--mizu-text-3xl);
+  --mizu-text-h3: var(--mizu-text-2xl);
+  --mizu-text-label: var(--mizu-text-sm);
+  --mizu-text-caption: var(--mizu-text-xs);
+
+  /* Bobot */
+  --mizu-weight-regular: 400;
+  --mizu-weight-medium: 500;
+  --mizu-weight-semibold: 600;
+  --mizu-weight-bold: 700;
+
+  /* Line-height */
+  --mizu-leading-tight: 1.3;   /* struk, angka padat */
+  --mizu-leading-snug: 1.5;    /* basis POS */
+  --mizu-leading-normal: 1.7;  /* basis Customer */
+
+  /* ============================================
+     5. Jarak
+     ============================================ */
+  --mizu-space-1: 4px;
+  --mizu-space-2: 8px;
+  --mizu-space-3: 12px;
+  --mizu-space-4: 16px;
+  --mizu-space-5: 20px;
+  --mizu-space-6: 24px;
+  --mizu-space-8: 32px;
+  --mizu-space-12: 48px;
+  --mizu-space-18: 72px;
+  --mizu-space-24: 96px;
+
+  /* ============================================
+     6. Radius
+     ============================================ */
+  --mizu-radius-xs: 4px;
+  --mizu-radius-sm: 6px;
+  --mizu-radius-md: 10px;
+  --mizu-radius-lg: 14px;
+  --mizu-radius-full: 9999px;
+
+  /* Peran — mengikuti pemakaian nyata saat ini */
+  --mizu-radius-input: var(--mizu-radius-sm);   /* .form-input, .field */
+  --mizu-radius-button: var(--mizu-radius-sm);  /* .btn */
+  --mizu-radius-card: var(--mizu-radius-md);    /* .card, .workspace */
+  --mizu-radius-modal: var(--mizu-radius-lg);   /* .modal */
+  --mizu-radius-pill: var(--mizu-radius-full);  /* .badge, chip */
+
+  /* ============================================
+     7. Bayangan (ringan -> elevated)
+     Basis warna Customer rgba(28,25,23,...).
+     Bayangan POS rgba(32,33,31,...) tetap di kasir.css.
+     ============================================ */
+  --mizu-shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --mizu-shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.05);
+  --mizu-shadow-md: 0 4px 16px rgba(28, 25, 23, 0.07);
+  --mizu-shadow-lg: 0 8px 32px rgba(28, 25, 23, 0.09);
+
+  /* Bayangan POS — basis rgba(32,33,31,...), dipakai --sh-* di kasir.css */
+  --mizu-pos-shadow-sm: 0 1px 2px rgba(32, 33, 31, 0.05);
+  --mizu-pos-shadow-md: 0 4px 16px rgba(32, 33, 31, 0.07);
+  --mizu-pos-shadow-lg: 0 12px 40px rgba(32, 33, 31, 0.14);
+
+  /* ============================================
+     8. Motion
+     ============================================ */
+  --mizu-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --mizu-duration-fast: 150ms;
+  --mizu-duration-normal: 250ms;
+
+  /* ============================================
+     9. Layout
+     ============================================ */
+  --mizu-nav-height: 64px;      /* = --nav-height & --topbar-h */
+  --mizu-sidebar-width: 248px;  /* = --sidebar-w POS */
+  --mizu-container-max: 1200px; /* = --max-width */
+  --mizu-content-max: 1080px;   /* = --content-width */
+  --mizu-modal-max: 400px;      /* = .kasir-body .modal */
+  --mizu-receipt-width: 80mm;   /* kertas struk thermal */
+
+  /* ============================================
+     10. Breakpoint responsif
+     Tidak bisa dipakai di @media (batasan CSS).
+     Daftar literal yang saat ini benar-benar dipakai:
+       480  -> kasir.css (kartu kecil)
+       640  -> global.css, customer.css
+       760  -> kasir.css (batas mobile POS)
+       761  -> kasir.css (min-width, pasangan 760)
+       767/768 -> customer.css
+       860, 1000, 1100, 1180 -> kasir.css
+       1024 -> customer.css
+     Media query baru sebaiknya memakai nilai di bawah ini.
+     ============================================ */
+  --mizu-bp-xs: 480px;
+  --mizu-bp-sm: 640px;
+  --mizu-bp-md: 760px;
+  --mizu-bp-md-up: 761px;
+  --mizu-bp-tablet: 768px;
+  --mizu-bp-lg: 860px;
+  --mizu-bp-xl: 1000px;
+  --mizu-bp-desktop: 1024px;
+  --mizu-bp-2xl: 1100px;
+  --mizu-bp-3xl: 1180px;
+}

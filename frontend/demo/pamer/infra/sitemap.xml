@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ganti https://prasada-bina.example.com dengan domain asli sebelum situs dipasang. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://prasada-bina.example.com/index.html</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://prasada-bina.example.com/layanan.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://prasada-bina.example.com/proyek.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://prasada-bina.example.com/proyek-detail.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prasada-bina.example.com/kontak.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prasada-bina.example.com/tentang.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prasada-bina.example.com/kepemimpinan.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://prasada-bina.example.com/berkelanjutan.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://prasada-bina.example.com/investor.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://prasada-bina.example.com/karir.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://prasada-bina.example.com/berita.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://prasada-bina.example.com/artikel.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://prasada-bina.example.com/faq.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+</urlset>

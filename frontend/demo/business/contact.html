@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hubungi Melody Music Store. Showroom di Jl. Sudirman No. 45, Jakarta Pusat.">
+  <title>Kontak — Melody Music Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo">
+        <span class="logo-icon">🎸</span>
+        <span class="logo-text">Melody</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="./" class="nav-link">Beranda</a></li>
+        <li><a href="products.html" class="nav-link">Katalog</a></li>
+        <li><a href="about.html" class="nav-link">Tentang</a></li>
+        <li><a href="testimonials.html" class="nav-link">Testimoni</a></li>
+        <li><a href="contact.html" class="nav-link active">Kontak</a></li>
+        <li><a href="https://wa.me/6283832375981" target="_blank" class="btn btn-sm btn-primary">Chat WA</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-header page-header-sm">
+    <div class="container">
+      <h1>Hubungi Kami</h1>
+      <p class="breadcrumb"><a href="./">Beranda</a> / Kontak</p>
+    </div>
+  </main>
+
+  <section class="section contact-page">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info-block fade-in">
+          <h2>Showroom Melody</h2>
+          <p class="contact-lead">Datang langsung lebih asik. Bisa lihat, pegang, dan dengerin alat musiknya sebelum putuskan.</p>
+          
+          <div class="contact-methods">
+            <div class="contact-method">
+              <div class="contact-icon">📍</div>
+              <div>
+                <span class="method-label">Alamat</span>
+                <span class="method-value">Jl. Sudirman No. 45, Jakarta Pusat 10220</span>
+              </div>
+            </div>
+            <div class="contact-method">
+              <div class="contact-icon">📱</div>
+              <div>
+                <span class="method-label">Telepon</span>
+                <span class="method-value">0838-3237-5981</span>
+              </div>
+            </div>
+            <a href="https://wa.me/6283832375981" target="_blank" class="contact-method">
+              <div class="contact-icon">💬</div>
+              <div>
+                <span class="method-label">WhatsApp</span>
+                <span class="method-value">0838-3237-5981</span>
+              </div>
+            </a>
+            <div class="contact-method">
+              <div class="contact-icon">📧</div>
+              <div>
+                <span class="method-label">Email</span>
+                <span class="method-value">hello@melodymusic.id</span>
+              </div>
+            </div>
+            <div class="contact-method">
+              <div class="contact-icon">🕐</div>
+              <div>
+                <span class="method-label">Jam Operasional</span>
+                <span class="method-value">Sen–Jum: 10.00–21.00<br>Sab–Ming: 10.00–22.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.5!2d106.8!3d-6.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTInMDAuMCJTIDEwNsKwNDgnMDAuMCJF!5e0!3m2!1sid!2sid!4v1600000000000!5m2!1sid!2sid" width="100%" height="280" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper fade-in">
+          <h3>Kirim Pesan</h3>
+          <p>Isi form di bawah, kami akan balas dalam 1 x 24 jam.</p>
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label for="nama">Nama</label>
+              <input type="text" id="nama" name="nama" placeholder="Nama lengkap" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="email@kamu.com" required>
+            </div>
+            <div class="form-group">
+              <label for="telepon">Nomor Telepon</label>
+              <input type="tel" id="telepon" name="telepon" placeholder="0812-xxxx-xxxx">
+            </div>
+            <div class="form-group">
+              <label for="subjek">Subjek</label>
+              <select id="subjek" name="subjek">
+                <option value="umum">Pertanyaan Umum</option>
+                <option value="produk">Tanya Produk</option>
+                <option value="service">Servis / Garansi</option>
+                <option value="cicilan">Cicilan / Pembayaran</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pesan">Pesan</label>
+              <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesanmu di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">FAQ</span>
+        <h2 class="section-title">Pertanyaan yang Sering Muncul</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Apakah semua barang bisa dicoba di showroom?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Sebagian besar bisa, terutama gitar, keyboard, dan drum. Untuk ampli besar, kami siapkan ruang khusus testing. Efek pedal dan aksesoris bisa dilihat langsung di display.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Bisa cicilan tanpa kartu kredit?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Sementara ini cicilan 0% hanya untuk kartu kredit dari bank partner (BCA, Mandiri, BNI, CIMB). Untuk cicilan tanpa kartu kredit, kami bekerja sama dengan beberapa fintech. Chat WA untuk info terbaru.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Bagaimana garansi dan servisnya?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Semua barang bergaransi resmi distributor Indonesia. Jika ada masalah, bawa ke showroom kami atau langsung ke service center resmi merek. Kami bantu proses klaimnya.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Apakah bisa tukar tambah alat musik bekas?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Bisa, dengan syarat alat dalam kondisi layak pakai dan ada bukti pembelian sebelumnya. Nilai tukar ditentukan setelah inspeksi fisik di showroom.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span>Berapa lama pre-order biasanya?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Untuk barang yang ada di distributor Indonesia, biasanya 7–14 hari kerja. Untuk import, bisa 3–6 minggu. Kami update status via WA tiap ada perkembangan.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2024 Melody Music Store. Dibuat oleh <a href="#">Yuki Mizu</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

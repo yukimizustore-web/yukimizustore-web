@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id" data-app="customer">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../assets/js/customer-theme.js"></script>
+  <title data-site-title="Pembayaran QRIS — {name}" data-site-text="payment.pageTitle">Pembayaran QRIS — Mizu Café</title>
+  <meta name="description" content="Halaman pembayaran QRIS pesananmu di Mizu Café." data-site-desc="Halaman pembayaran QRIS pesananmu di {name}." data-site-text="payment.pageDescription">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/customer.css">
+  <link rel="stylesheet" href="../assets/css/customer-premium.css">
+  <script src="../assets/js/site.js"></script>
+  <link rel="stylesheet" href="../assets/css/gaya.css" />
+  <script src="../assets/js/gaya-init.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar" aria-label="Navigasi utama" data-site-text-aria-label="nav.mainLabel">
+    <div class="container">
+      <a href="index.html" class="navbar-brand" data-site="brand">Mizu <em>Café</em></a>
+      <ul class="navbar-nav">
+        <li><a href="menu.html"><span class="nav-link-text" data-site-text="nav.menuLink">Menu</span></a></li>
+        <li><a href="cart.html" class="cart-btn" aria-label="Keranjang belanja" data-site-text-aria-label="nav.cartLabel">
+          <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container container--narrow">
+      <div id="payment-root">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand" data-site="name">Mizu Café</span>
+        <p data-site-text="footer.copyright">&copy; 2026 Mizu Café</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/payment.js"></script>
+  <script src="../assets/js/customer-motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id" data-app="kasir">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-site-title="{posName} — Dashboard Kasir">Mizu POS — Dashboard Kasir</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/kasir.css" />
+  <script>
+    // Konfigurasi halaman internal untuk auth-guard.js. Pemeriksaan ini
+    // hanya untuk UX; otorisasi sebenarnya ditegakkan di backend.
+    window.MIZU_PAGE = { roles: ['admin', 'cashier'], home: '/kasir/index.html' };
+  </script>
+  <script src="../assets/js/auth-guard.js"></script>
+  <script src="../assets/js/pos-theme.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <link rel="stylesheet" href="../assets/css/gaya.css" />
+  <script src="../assets/js/gaya-init.js"></script>
+</head>
+<body class="kasir-body">
+  <!-- Bentuk ambient yang bergeser mengikuti gulir; pengganti foto hero -->
+  <canvas id="posAmbient" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+            <line x1="6" y1="2" x2="6" y2="4"></line>
+            <line x1="10" y1="2" x2="10" y2="4"></line>
+            <line x1="14" y1="2" x2="14" y2="4"></line>
+          </svg>
+        </span>
+        <span class="brand-text" data-site="first">Mizu<small>POS SYSTEM</small></span>
+      </div>
+
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <div data-site-text="staff.nav.operasional" class="side-label">Operasional</div>
+        <a class="nav-item active" href="index.html" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span data-site-text="staff.nav.dashboard" class="nav-text">Dashboard</span>
+        </a>
+        <a class="nav-item" href="index.html#pesanan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1Z"></path>
+            <path d="M8 8h8"></path><path d="M8 12h8"></path><path d="M8 16h5"></path>
+          </svg>
+          <span data-site-text="staff.nav.pesanan" class="nav-text">Pesanan</span>
+          <span class="nav-count" id="nav-pending" hidden>0</span>
+        </a>
+
+        <div data-site-text="staff.nav.manajemen" class="side-label">Manajemen</div>
+        <a class="nav-item" href="products.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+            <path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path>
+          </svg>
+          <span data-site-text="staff.nav.produk" class="nav-text">Produk</span>
+        </a>
+        <a class="nav-item" href="tables.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="11" rx="1"></rect><path d="M7 19h10"></path><path d="M12 15v4"></path>
+          </svg>
+          <span data-site-text="staff.nav.meja" class="nav-text">Meja</span>
+        </a>
+        <a class="nav-item" href="../kitchen/index.html" data-nav-roles="admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11h18"></path><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"></path>
+            <path d="M4 11v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"></path><path d="M9 7V4"></path>
+          </svg>
+          <span data-site-text="staff.nav.dapur" class="nav-text">Dapur</span>
+        </a>
+        <a class="nav-item" href="../admin/index.html" data-nav-roles="admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span data-site-text="staff.nav.admin" class="nav-text">Admin</span>
+        </a>
+        <a class="nav-item" href="history.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path>
+          </svg>
+          <span data-site-text="staff.nav.riwayat" class="nav-text">Riwayat</span>
+        </a>
+        <a class="nav-item" href="settings.html" data-nav-roles="admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="4" y1="21" y2="14"></line><line x1="4" x2="4" y1="10" y2="3"></line>
+            <line x1="12" x2="12" y1="21" y2="12"></line><line x1="12" x2="12" y1="8" y2="3"></line>
+            <line x1="20" x2="20" y1="21" y2="16"></line><line x1="20" x2="20" y1="12" y2="3"></line>
+            <line x1="2" x2="6" y1="14" y2="14"></line><line x1="10" x2="14" y1="8" y2="8"></line>
+            <line x1="18" x2="22" y1="16" y2="16"></line>
+          </svg>
+          <span data-site-text="staff.nav.pengaturan" class="nav-text">Pengaturan</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ===== Main ===== -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="topbar-eyebrow" data-site-tpl="{name} · Ruang Kasir">Mizu Café · Ruang Kasir</span>
+          <h1 data-site-text="staff.dasborKasir.dashboardKasir">Dashboard Kasir</h1>
+          <p data-site-text="staff.dasborKasir.selamatDatangKembaliPantau">Selamat datang kembali — pantau pesanan dan aktivitas restoran hari ini.</p>
+        </div>
+        <div class="topbar-right">
+          <span class="conn" id="conn" role="status" aria-live="polite">
+            <span class="conn-dot" id="conn-dot"></span>
+            <span id="conn-text">Online</span>
+          </span>
+          <div class="clock">
+            <div class="clock-time" id="clock-time">--:--:--</div>
+            <div class="clock-date" id="clock-date">—</div>
+          </div>
+          <button type="button" class="shift-indicator" id="btn-shift" title="Klik untuk kelola shift kasir">
+            <span class="si-dot" id="shift-dot"></span>
+            <span id="shift-text">Shift: Memuat…</span>
+          </button>
+          <div class="role-chip">
+            <span class="role-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span class="role-meta">
+              <span class="r1" id="user-name">—</span>
+              <span class="r2" id="user-role">—</span>
+            </span>
+            <button type="button" class="btn-logout" id="btn-logout" title="Keluar" aria-label="Keluar dari sesi ini" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Aksi Cepat (V8 spec §20) -->
+        <section class="quick-nav-bar" aria-label="Aksi Cepat">
+          <a class="btn-pos btn-pos-primary" href="../customer/menu.html" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            Pesanan Baru
+          </a>
+          <a class="btn-pos qn-dup" href="#pesanan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1Z"></path></svg>
+            Lihat Pesanan
+          </a>
+          <a class="btn-pos qn-dup" href="products.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path></svg>
+            Kelola Menu
+          </a>
+          <a class="btn-pos qn-dup" href="tables.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="11" rx="1"></rect><path d="M7 19h10"></path><path d="M12 15v4"></path></svg>
+            Lihat Meja
+          </a>
+          <a class="btn-pos qn-dup" href="history.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg>
+            Riwayat
+          </a>
+        </section>
+
+        <!-- Ringkasan Operasional Hari Ini (V8 spec §11) -->
+        <section class="dash-overview-grid" aria-label="Operasional Hari Ini">
+          <div class="dash-card highlight">
+            <span data-site-text="staff.dasborKasir.pendapatanHariIni" class="dc-title">Pendapatan Hari Ini</span>
+            <span class="dc-value" id="op-revenue">Rp0</span>
+            <span class="dc-sub" id="op-payment-split">QRIS: Rp0 • Tunai: Rp0</span>
+          </div>
+          <div class="dash-card">
+            <span data-site-text="staff.dasborKasir.totalPesanan" class="dc-title">Total Pesanan</span>
+            <span class="dc-value" id="op-total">0</span>
+            <span class="dc-sub" id="op-type-split">Dine In: 0 • Takeaway: 0</span>
+          </div>
+          <div class="dash-card">
+            <span data-site-text="staff.dasborKasir.dalamProsesDapur" class="dc-title">Dalam Proses Dapur</span>
+            <span class="dc-value" id="op-process">0</span>
+            <span class="dc-sub" id="op-process-split">Pending: 0 • Preparing: 0</span>
+          </div>
+          <div class="dash-card">
+            <span data-site-text="staff.dasborKasir.siapDisajikan" class="dc-title">Siap Disajikan</span>
+            <span class="dc-value" id="op-ready" style="color:var(--st-ready);">0</span>
+            <span data-site-text="staff.dasborKasir.siapAntarAmbil" class="dc-sub">Siap antar / ambil</span>
+          </div>
+          <div class="dash-card">
+            <span data-site-text="staff.dasborKasir.selesaiHariIni" class="dc-title">Selesai Hari Ini</span>
+            <span class="dc-value" id="op-completed" style="color:var(--st-completed);">0</span>
+            <span class="dc-sub" id="op-cancel-sub">Batal: 0</span>
+          </div>
+        </section>
+
+        <!-- Split Section: Jam Sibuk & Menu Terlaris (V8 spec §12, §13) -->
+        <section class="dash-split-section" aria-label="Statistik Penjualan">
+          <div class="hourly-chart-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3 style="font-size:0.92rem; font-weight:700; margin:0; display:flex; align-items:center; gap:8px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" style="color:var(--pos-primary);"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                Aktivitas Penjualan per Jam
+              </h3>
+              <span data-site-text="staff.dasborKasir.hariIniWib" style="font-size:0.75rem; color:var(--pos-muted);">Hari Ini (WIB)</span>
+            </div>
+            <div class="chart-bars" id="hourly-chart-bars">
+              <!-- Bar chart diisi oleh JavaScript -->
+            </div>
+          </div>
+
+          <div class="top-items-box">
+            <h3 style="font-size:0.92rem; font-weight:700; margin:0; display:flex; align-items:center; gap:8px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" style="color:var(--pos-primary);"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+              Menu Terlaris
+            </h3>
+            <div class="top-items-list" id="top-items-container">
+              <!-- Daftar produk terlaris diisi oleh JavaScript -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Blok rupa — hanya terisi pada rupa statis (harmoni/profesional),
+             dihitung dari data server oleh assets/js/gaya-blok.js. -->
+        <section class="gb-section">
+          <div id="gaya-blok"></div>
+        </section>
+
+        <!-- Status strip filter tab -->
+        <section class="stats-strip" aria-label="Ringkasan filter pesanan">
+          <div class="stat">
+            <span data-site-text="staff.dasborKasir.totalFilter" class="stat-label">Total Filter</span>
+            <span class="stat-value" id="stat-total">–</span>
+            <span data-site-text="staff.dasborKasir.sesuaiTabFilter" class="stat-sub">sesuai tab filter</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label"><span class="dot dot-pending"></span> Pending</span>
+            <span class="stat-value" id="stat-pending">–</span>
+            <span data-site-text="staff.dasborKasir.menungguKonfirmasi" class="stat-sub">menunggu konfirmasi</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label"><span class="dot dot-process"></span> Diproses</span>
+            <span class="stat-value" id="stat-process">–</span>
+            <span class="stat-sub">confirmed &amp; preparing</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label"><span class="dot dot-ready"></span> Siap</span>
+            <span class="stat-value" id="stat-ready">–</span>
+            <span data-site-text="staff.dasborKasir.siapDisajikan2" class="stat-sub">siap disajikan</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label"><span class="dot dot-done"></span> Selesai</span>
+            <span class="stat-value" id="stat-done">–</span>
+            <span data-site-text="staff.dasborKasir.masihDiDaftarIni" class="stat-sub">masih di daftar ini</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label"><span class="dot dot-cancel"></span> Batal</span>
+            <span class="stat-value" id="stat-cancel">–</span>
+            <span data-site-text="staff.dasborKasir.masihDiDaftarIni" class="stat-sub">masih di daftar ini</span>
+          </div>
+        </section>
+
+        <!-- Workspace pesanan -->
+        <section class="workspace" id="pesanan" aria-label="Daftar pesanan">
+          <div class="ws-head">
+            <h2>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1Z"></path>
+                <path d="M8 8h8"></path><path d="M8 12h8"></path><path d="M8 16h5"></path>
+              </svg>
+              Pesanan Masuk
+              <span class="ws-count" id="ws-count">0</span>
+            </h2>
+            <div class="quick-actions">
+              <a class="qbtn qbtn-primary" href="../customer/menu.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path><path d="M12 5v14"></path>
+                </svg>
+                Pesanan Baru
+              </a>
+              <button class="qbtn" id="btn-refresh" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                  <path d="M21 3v5h-5"></path>
+                  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                  <path d="M3 21v-5h5"></path>
+                </svg>
+                Refresh
+              </button>
+              <button
+                class="qbtn"
+                id="btn-clear-finished"
+                type="button"
+                title="Memindahkan pesanan Completed dan Cancelled ke halaman Riwayat. Data pesanan tidak dihapus."
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 6h18"></path>
+                  <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"></path>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6"></path><path d="M14 11v6"></path>
+                </svg>
+                Hapus pesanan yang sudah selesai
+              </button>
+            </div>
+          </div>
+
+          <p class="ws-hint">
+            <span data-site-text="staff.dasborKasir.tombol">Tombol</span> <strong data-site-text="staff.dasborKasir.hapusPesananYangSudah">Hapus pesanan yang sudah selesai</strong> <span data-site-text="staff.dasborKasir.hanyaMengeluarkanPesanan">hanya mengeluarkan pesanan</span>
+            <em data-site-text="staff.dasborKasir.completed">Completed</em> <span data-site-text="staff.dasborKasir.dan">dan</span> <em data-site-text="staff.dasborKasir.cancelled">Cancelled</em> <span data-site-text="staff.dasborKasir.dariDaftarAktifIni">dari daftar aktif ini. Data pesanan, item, dan pembayarannya tidak dihapus — semuanya tetap bisa dibuka di</span>
+            <a data-site-text="staff.dasborKasir.riwayat2" href="history.html">Riwayat</a>.
+          </p>
+
+          <div class="toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="field"
+                placeholder="Cari kode order, nama, atau meja…"
+                autocomplete="off"
+                aria-label="Cari pesanan"
+              />
+            </div>
+            <select id="type-filter" class="field" aria-label="Filter tipe pesanan">
+              <option value="all">Semua Tipe</option>
+              <option value="dine_in">Dine In</option>
+              <option value="takeaway">Take Away</option>
+              <option value="delivery">Delivery</option>
+            </select>
+            <select id="date-filter" class="field" aria-label="Filter tanggal">
+              <option value="all">Semua Tanggal</option>
+              <option value="today">Hari Ini</option>
+            </select>
+          </div>
+
+          <div class="status-tabs" id="status-tabs" role="tablist" aria-label="Filter status"></div>
+          <div class="tabs-border"></div>
+
+          <div id="order-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== Modal Sesi Shift Kasir (V8 spec §18–§19) ===== -->
+  <dialog class="modal" id="shift-modal" aria-labelledby="shift-modal-title">
+    <div class="modal-body" style="max-width: 480px;">
+      <h3 id="shift-modal-title">Sesi Shift Kasir</h3>
+      <div id="shift-modal-content" style="margin: 14px 0;"></div>
+      <div class="modal-actions" id="shift-modal-actions"></div>
+    </div>
+  </dialog>
+
+  <!-- ===== Modal konfirmasi "Hapus pesanan yang sudah selesai" ===== -->
+  <dialog class="modal" id="clear-modal" aria-labelledby="clear-modal-title">
+    <div class="modal-body" style="max-width: 460px;">
+      <h3 id="clear-modal-title">Hapus pesanan yang sudah selesai</h3>
+      <div id="clear-modal-content" style="margin: 14px 0;"></div>
+      <div class="modal-actions" id="clear-modal-actions"></div>
+    </div>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/pos-nav.js"></script>
+  <script src="../assets/js/pos-motion.js"></script>
+  <script src="../assets/js/gaya-blok.js"></script>
+  <script src="../assets/js/kasir.js"></script>
+</body>
+</html>

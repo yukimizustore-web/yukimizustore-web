@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak — BookVerse Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+Pro:wght@400;600&family=Inter:wght@400;500;600&display=swap"></noscript>  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+
+  <link rel="stylesheet" href="assets/css/builder-sections.css">
+</head>
+<body>
+  <div class="top-bar"><div class="container"><span>🚚 Gratis ongkir untuk pembelian di atas Rp150.000</span></div></div>
+  
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo"><img src="assets/icons/favicon.png" alt="BookVerse" class="logo-img"></a>
+      <div class="nav-search">
+        <input type="text" id="navSearch" placeholder="Cari judul, penulis, ISBN..." autocomplete="off">
+        <button class="search-btn">🔍</button>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle">🔆</button>
+                <a href="cart.html" class="nav-action"><span class="action-icon">🛒</span><span class="action-badge" id="cartBadge">0</span></a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-categories"><div class="container"><ul class="cat-menu" id="navMenu"><li><a href="./">Beranda</a></li><li><a href="catalog.html?cat=all">Semua Buku</a></li><li><a href="catalog.html?cat=fiksi">Fiksi</a></li><li><a href="catalog.html?cat=nonfiksi">Non-Fiksi</a></li><li><a href="catalog.html?cat=anak">Anak-Anak</a></li><li><a href="catalog.html?cat=akademik">Akademik</a></li><li><a href="catalog.html?cat=komik">Komik</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html" class="active">Kontak</a></li><li><a href="kurasi.html">Kurasi</a></li><li><a href="klub.html">Klub Baca</a></li><li><a href="kado.html">Paket Kado</a></li></ul></div></div>
+  </nav>
+
+  <main class="page-header page-header-sm"><div class="container"><h1>Hubungi Kami</h1><p class="breadcrumb"><a href="./">Beranda</a> / Kontak</p></div></main>
+
+  <section class="section contact-page">
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__body">
+      <div class="contact-grid">
+        <div class="contact-info-block">
+          <h2>Butuh Bantuan?</h2>
+          <p class="contact-lead">Tim kami siap bantu. Dari tanya stok buku sampai komplain pengiriman, langsung aja hubungi kami.</p>
+          
+          <div class="contact-methods">
+            <a href="https://wa.me/6283832375981" target="_blank" class="contact-method">
+              <div class="contact-icon">💬</div>
+              <div><span class="method-label">WhatsApp (Cepat)</span><span class="method-value">0838-3237-5981</span></div>
+            </a>
+            <div class="contact-method">
+              <div class="contact-icon">📧</div>
+              <div><span class="method-label">Email</span><span class="method-value">cs@bookverse.id</span></div>
+            </div>
+            <div class="contact-method">
+              <div class="contact-icon">📍</div>
+              <div><span class="method-label">Alamat</span><span class="method-value">Jl. Pangeran Diponegoro No. 78, Jakarta Pusat</span></div>
+            </div>
+            <div class="contact-method">
+              <div class="contact-icon">🕐</div>
+              <div><span class="method-label">Jam Operasional CS</span><span class="method-value">Sen–Jum: 08.00–20.00<br>Sab–Ming: 09.00–17.00</span></div>
+            </div>
+          </div>
+
+          <div class="contact-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.5!2d106.8!3d-6.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTInMDAuMCJTIDEwNsKwNDgnMDAuMCJF!5e0!3m2!1sid!2sid!4v1600000000000!5m2!1sid!2sid" width="100%" height="280" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <h3>Kirim Pesan</h3>
+          <p>Isi form di bawah, kami akan balas dalam 1 x 24 jam kerja.</p>
+          <form class="contact-form" id="contactForm">
+            <div class="form-group"><label>Nama</label><input type="text" id="nama" placeholder="Nama lengkap" required></div>
+            <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="email@kamu.com" required></div>
+            <div class="form-group"><label>Nomor Telepon</label><input type="tel" id="telepon" placeholder="0812-xxxx-xxxx"></div>
+            <div class="form-group">
+              <label>Subjek</label>
+              <select id="subjek">
+                <option>Tanya Stok Buku</option>
+                <option>Komplain Pesanan</option>
+                <option>Kerjasama / Partnership</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Pesan</label><textarea id="pesan" rows="4" placeholder="Tulis pesanmu..." required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-full">Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-section" id="faq">
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__head">
+<div class="section-header"><span class="section-label">FAQ</span><h2 class="section-title">Pertanyaan yang Sering Muncul</h2></div>
+        </div>
+        <div class="bv-stage__body">
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>Berapa lama pengiriman buku?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Untuk Jakarta dan sekitarnya 1–2 hari. Jawa 2–4 hari. Luar Jawa 4–7 hari. Kamu bisa tracking resi yang kami kirim via email dan WA.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>Apakah bisa retur jika buku cacat?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Bisa. Kalau buku datang dalam kondisi cacat produksi (sobek, halaman bolong, tinta luntur), retur gratis dalam 7 hari. Kirim foto ke WA kami, kami proses 1 x 24 jam.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>Bisa COD (bayar di tempat)?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Bisa, untuk wilayah JADETABEK dan kota besar di Jawa. Untuk luar Jawa, sementara hanya transfer dan e-wallet.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>Bagaimana cara cek status pesanan?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>Setelah checkout, kamu akan dapat nomor pesanan via email dan WA. Cukup chat WA kami dengan nomor pesananmu, kami info status terkininya.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false"><span>Apakah buku yang dijual original?</span><span class="faq-icon">+</span></button>
+          <div class="faq-answer"><p>100% original. Kami bekerja sama langsung dengan penerbit dan distributor resmi di Indonesia. Bukan buku bajakan atau hasil cetak ulang ilegal.</p></div>
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontak-layanan" data-builder-section>
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__head">
+<div class="section-header">
+        <span class="section-label">Layanan</span>
+        <h2 class="section-title">Tiga Hal Selain Pesanan Buku</h2>
+        <p>Semua jalur di bawah dipegang orang yang sama dengan yang membalas chat pesanan Anda.</p>
+      </div>
+        </div>
+        <div class="bv-stage__body">
+      <div class="bentuk-grid">
+        <article class="bentuk-card">
+          <h3>Klub Baca</h3>
+          <p>Daftar peserta, tanya jadwal, atau minta judul pekan depan diumumkan lebih cepat.</p>
+          <div class="section-footer"><a href="klub.html" class="btn btn-outline btn-sm">Buka Halaman Klub</a></div>
+        </article>
+        <article class="bentuk-card">
+          <h3>Paket Kado</h3>
+          <p>Susun tema dan anggaran lebih dulu, atau kirim foto kartu yang sudah kamu tulis sendiri.</p>
+          <div class="section-footer"><a href="kado.html" class="btn btn-outline btn-sm">Susun Paket</a></div>
+        </article>
+        <article class="bentuk-card">
+          <h3>Penulis &amp; Penerbit</h3>
+          <p>Pengajuan titip jual dibaca tim kurasi, bukan CS. Contoh fisik wajib datang sebelum keputusan.</p>
+          <div class="section-footer"><a href="penulis.html" class="btn btn-outline btn-sm">Baca Ketentuan</a></div>
+        </article>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontak-jalur" data-builder-section>
+    <div class="container"><div class="bv-stage">
+        <div class="bv-stage__head">
+<div class="section-header">
+        <span class="section-label">Jalur Cepat</span>
+        <h2 class="section-title">Keperluan Apa, Lewat Mana</h2>
+        <p>Waktu balas di bawah adalah rata-rata yang kami usahakan, bukan janji otomatis.</p>
+      </div>
+        </div>
+        <div class="bv-stage__body">
+      <div class="saring-tabel-wadah">
+        <table class="saring-tabel">
+          <thead>
+            <tr><th scope="col">Keperluan</th><th scope="col">Jalur tercepat</th><th scope="col">Biasanya dibalas</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cek stok judul tertentu</td>
+              <td>WhatsApp, sebutkan judul atau ISBN</td>
+              <td>Pada jam kerja, di bawah 2 jam</td>
+            </tr>
+            <tr>
+              <td>Status pesanan dan resi</td>
+              <td>WhatsApp, sertakan nomor pesanan</td>
+              <td>1 x 24 jam kerja</td>
+            </tr>
+            <tr>
+              <td>Buku datang cacat</td>
+              <td>WhatsApp dengan foto kerusakannya</td>
+              <td>1 x 24 jam kerja, retur 7 hari</td>
+            </tr>
+            <tr>
+              <td>Pengajuan titip jual</td>
+              <td>Formulir di halaman Untuk Penulis</td>
+              <td>Maksimal 7 hari kerja setelah contoh fisik sampai</td>
+            </tr>
+            <tr>
+              <td>Kerja sama jumlah besar</td>
+              <td>Email, lampirkan daftar judul dan jumlahnya</td>
+              <td>2–3 hari kerja</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./" class="logo"><img src="assets/icons/favicon.png" alt="BookVerse" class="logo-img"></a>
+          <p>Temukan buku yang kamu cari, dan yang belum kamu tahu kamu butuhkan.</p>
+        </div>
+        <div class="footer-links"><h4>Kategori</h4><ul><li><a href="catalog.html?cat=fiksi">Fiksi</a></li><li><a href="catalog.html?cat=nonfiksi">Non-Fiksi</a></li><li><a href="catalog.html?cat=anak">Anak-Anak</a></li><li><a href="catalog.html?cat=akademik">Akademik</a></li><li><a href="catalog.html?cat=komik">Komik</a></li></ul></div>
+        <div class="footer-links"><h4>Bantuan</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="contact.html">Cara Belanja</a></li><li><a href="contact.html">Pengiriman</a></li><li><a href="contact.html">Return</a></li></ul></div>
+        <div class="footer-contact"><h4>Kontak</h4><p>📱 WA: 0838-3237-5981</p><p>📸 @bookversestore</p><p>📧 cs@bookverse.id</p><p>📍 Jl. Pangeran Diponegoro No. 78, Jakarta Pusat</p></div>
+        <div class="footer-payment"><h4>Metode Pembayaran</h4><div class="payment-icons"><span>BCA</span><span>Mandiri</span><span>BNI</span><span>QRIS</span><span>Visa</span><span>Gopay</span><span>OVO</span><span>Dana</span></div></div>
+      </div>
+      <div class="footer-bottom"><p>© 2024 BookVerse Store. Dibuat oleh <a href="#">Yuki Mizu</a>.</p></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="id" data-app="waiter">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title data-site-title="{posName} — Pramusaji">Mizu POS — Pramusaji</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <style>
+    /* ============================================
+       Area Pramusaji (V9) — satu halaman, satu kolom.
+       Dipakai di HP yang dibawa jalan antar meja, jadi target sentuh
+       besar dan daftar dipecah per antrean (filter dikerjakan server).
+       Token warna memakai keluarga POS yang sama seperti halaman kasir;
+       tema gelap dihidupkan pos-theme.js lewat atribut data-theme di <html>.
+       ============================================ */
+    :root {
+      --wt-bg: #F4F2EC;
+      --wt-surface: #FFFFFF;
+      --wt-surface-2: #FAF8F4;
+      --wt-text: #20211F;
+      --wt-text-2: #4B4E48;
+      --wt-muted: #73766F;
+      --wt-border: #E4E6E1;
+      --wt-border-soft: #EDEBE4;
+      --wt-primary: #0F7A55;
+      --wt-primary-dark: #0B5A41;
+      --wt-primary-soft: #E3F1E9;
+      --wt-accent: #B8860B;
+      --wt-accent-soft: #F7ECD0;
+      --wt-danger: #B42318;
+
+      --wt-ready-fg: var(--mizu-status-ready-fg, #0D9488);
+      --wt-ready-bg: var(--mizu-status-ready-bg, #DDF5F2);
+      --wt-ready-bd: var(--mizu-status-ready-bd, #B6E6E0);
+      --wt-served-fg: var(--mizu-status-served-fg, #A84B6B);
+      --wt-served-bg: var(--mizu-status-served-bg, #F7E9EF);
+      --wt-served-bd: var(--mizu-status-served-bd, #E9CCD8);
+
+      --wt-shadow: 0 1px 2px rgba(30, 33, 28, 0.05), 0 6px 18px rgba(30, 33, 28, 0.07);
+      --wt-shadow-lg: 0 18px 44px rgba(10, 61, 46, 0.16);
+      --wt-radius: 16px;
+      --wt-focus: 0 0 0 3.5px rgba(15, 138, 95, 0.18);
+      --wt-ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+      --wt-dur: 0.2s;
+
+      /* Dipakai layar auth-guard.js (memeriksa sesi / akses ditolak). */
+      --pos-bg: var(--wt-bg);
+      --pos-surface: var(--wt-surface);
+      --pos-border: var(--wt-border);
+      --pos-text: var(--wt-text);
+      --pos-muted: var(--wt-muted);
+      --pos-primary: var(--wt-primary);
+    }
+
+    @media screen {
+      :root[data-theme="gelap"] {
+        color-scheme: dark;
+        --wt-bg: #101311;
+        --wt-surface: #1A1F1B;
+        --wt-surface-2: #212721;
+        --wt-text: #ECE9DF;
+        --wt-text-2: #C7C4B8;
+        --wt-muted: #9AA096;
+        --wt-border: #2E352E;
+        --wt-border-soft: #262C26;
+        --wt-primary: #1E9B6C;
+        --wt-primary-dark: #17785A;
+        --wt-primary-soft: rgba(30, 155, 108, 0.18);
+        --wt-accent: #D9A62A;
+        --wt-accent-soft: rgba(217, 166, 42, 0.16);
+        --wt-danger: #E8776D;
+
+        --wt-ready-fg: #5FD3C4;  --wt-ready-bg: rgba(95, 211, 196, 0.14);  --wt-ready-bd: rgba(95, 211, 196, 0.3);
+        --wt-served-fg: #F0A8C0; --wt-served-bg: rgba(240, 168, 192, 0.14); --wt-served-bd: rgba(240, 168, 192, 0.3);
+
+        --wt-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.32);
+        --wt-shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
+        --wt-focus: 0 0 0 3.5px rgba(30, 155, 108, 0.34);
+
+        --pos-bg: var(--wt-bg);
+        --pos-surface: var(--wt-surface);
+        --pos-border: var(--wt-border);
+        --pos-text: var(--wt-text);
+        --pos-muted: var(--wt-muted);
+        --pos-primary: var(--wt-primary);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--wt-bg);
+      color: var(--wt-text);
+      font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background var(--wt-dur) var(--wt-ease), color var(--wt-dur) var(--wt-ease);
+    }
+    body::before {
+      /* Bentuk ambient lembut — pengganti dinding polos, tanpa biaya blur
+         karena halaman ini dipakai di HP yang kinerjanya terbatas. */
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(620px 320px at 88% -10%, rgba(15, 138, 95, 0.12), transparent 62%),
+        radial-gradient(560px 360px at -12% 106%, rgba(184, 130, 11, 0.11), transparent 62%);
+    }
+    :root[data-theme="gelap"] body::before {
+      background:
+        radial-gradient(620px 320px at 88% -10%, rgba(30, 155, 108, 0.18), transparent 62%),
+        radial-gradient(560px 360px at -12% 106%, rgba(217, 166, 42, 0.12), transparent 62%);
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    [hidden] { display: none !important; }
+    h1, h2, h3, p { margin: 0; }
+
+    .wt-app {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+      margin: 0 auto;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 0 14px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    /* ===== Topbar ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 -14px;
+      padding: 12px 16px;
+      background: color-mix(in srgb, var(--wt-bg) 84%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--wt-border-soft);
+    }
+    .wt-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .wt-logo { width: 34px; height: 34px; flex: 0 0 auto; color: var(--wt-primary); }
+    .wt-brand-name { font-family: 'Lora', Georgia, serif; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+    .wt-brand-role { display: block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--wt-muted); }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .wt-conn { display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--wt-muted); white-space: nowrap; }
+    .wt-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wt-danger); transition: background var(--wt-dur); }
+    .wt-dot.on { background: var(--wt-primary); box-shadow: 0 0 8px color-mix(in srgb, var(--wt-primary) 60%, transparent); }
+    .wt-user { text-align: right; line-height: 1.15; min-width: 0; }
+    .wt-user-name { display: block; font-size: 0.76rem; font-weight: 700; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wt-user-role { display: block; font-size: 0.62rem; color: var(--wt-muted); }
+    .wt-icon-btn {
+      width: 36px; height: 36px; flex: 0 0 auto;
+      display: grid; place-items: center; padding: 0;
+      border: 1px solid var(--wt-border); border-radius: 11px;
+      background: var(--wt-surface); color: var(--wt-text-2);
+      cursor: pointer; transition: color var(--wt-dur), border-color var(--wt-dur), transform var(--wt-dur);
+    }
+    .wt-icon-btn:hover { color: var(--wt-primary); border-color: var(--wt-primary); }
+    .wt-icon-btn:active { transform: translateY(1px); }
+    .wt-icon-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Tombol tema disuntik pos-theme.js ke .topbar-right; digayakan di sini
+       karena halaman pramusaji tidak memuat kasir.css. */
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.72rem; font-weight: 600; color: var(--wt-text-2);
+      padding: 6px 11px; border: 1px solid var(--wt-border);
+      border-radius: 999px; background: var(--wt-surface);
+      cursor: pointer; white-space: nowrap;
+      transition: color var(--wt-dur), border-color var(--wt-dur), background var(--wt-dur), transform var(--wt-dur);
+    }
+    .theme-toggle:hover { color: var(--wt-primary-dark); border-color: var(--wt-primary); background: var(--wt-primary-soft); }
+    .theme-toggle:active { transform: translateY(1px); }
+    .theme-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 420px) { .theme-toggle .tt-text { display: none; } }
+
+    /* ===== Antrean / tab ===== */
+    .wt-tabs {
+      display: flex;
+      gap: 6px;
+      margin: 14px 0 10px;
+      padding: 4px;
+      background: var(--wt-surface-2);
+      border: 1px solid var(--wt-border-soft);
+      border-radius: 999px;
+    }
+    .wt-tab {
+      flex: 1 1 0;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 6px;
+      border: 0; border-radius: 999px;
+      background: transparent; color: var(--wt-muted);
+      font-size: 0.78rem; font-weight: 600;
+      cursor: pointer;
+      transition: background var(--wt-dur) var(--wt-ease), color var(--wt-dur) var(--wt-ease);
+    }
+    .wt-tab.active { background: var(--wt-primary); color: #fff; box-shadow: var(--wt-shadow); }
+    .wt-tab-count {
+      min-width: 20px; padding: 0 6px; border-radius: 999px;
+      background: color-mix(in srgb, currentColor 16%, transparent);
+      font-size: 0.68rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    }
+    .wt-tab.active .wt-tab-count { background: rgba(255, 255, 255, 0.24); }
+
+    .wt-toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .wt-search {
+      flex: 1 1 auto; display: flex; align-items: center; gap: 8px;
+      padding: 0 12px; height: 42px;
+      background: var(--wt-surface); border: 1px solid var(--wt-border);
+      border-radius: 12px; color: var(--wt-muted);
+      transition: border-color var(--wt-dur), box-shadow var(--wt-dur);
+    }
+    .wt-search:focus-within { border-color: var(--wt-primary); box-shadow: var(--wt-focus); }
+    .wt-search svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .wt-search input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; outline: none; font-size: 0.86rem; }
+    .wt-search input::placeholder { color: var(--wt-muted); }
+
+    .wt-note { font-size: 0.74rem; color: var(--wt-muted); margin: 0 0 12px; }
+    .wt-banner {
+      margin: 0 0 12px; padding: 10px 12px;
+      border: 1px solid var(--wt-border); border-left: 3px solid var(--wt-accent);
+      border-radius: 12px; background: var(--wt-accent-soft);
+      color: var(--wt-text-2); font-size: 0.78rem;
+    }
+
+    /* ===== Kartu ===== */
+    .wt-list { display: flex; flex-direction: column; gap: 12px; }
+    .wt-card {
+      position: relative;
+      overflow: hidden;
+      padding: 14px 15px 15px;
+      background: var(--wt-surface);
+      border: 1px solid var(--wt-border);
+      border-radius: var(--wt-radius);
+      box-shadow: var(--wt-shadow);
+      animation: wt-card-in 0.34s var(--wt-ease) both;
+      transition: transform var(--wt-dur) var(--wt-ease), box-shadow var(--wt-dur) var(--wt-ease), border-color var(--wt-dur);
+    }
+    .wt-card::before {
+      content: '';
+      position: absolute; inset: 0 auto 0 0; width: 3px;
+      background: var(--wt-accent-bar, var(--wt-primary));
+    }
+    .wt-card.is-ready { --wt-accent-bar: var(--wt-ready-fg); }
+    .wt-card.is-bill { --wt-accent-bar: var(--wt-served-fg); }
+    .wt-card:active { transform: scale(0.995); }
+    .wt-card.is-busy { opacity: 0.62; }
+    .wt-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .wt-table { font-family: 'Lora', Georgia, serif; font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+    .wt-code { margin-top: 3px; font-size: 0.68rem; color: var(--wt-muted); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+    .wt-badge {
+      flex: 0 0 auto; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+      border: 1px solid var(--wt-badge-bd, var(--wt-border));
+      color: var(--wt-badge-fg, var(--wt-text-2));
+      background: var(--wt-badge-bg, var(--wt-surface-2));
+    }
+    .wt-badge.b-ready { --wt-badge-fg: var(--wt-ready-fg); --wt-badge-bg: var(--wt-ready-bg); --wt-badge-bd: var(--wt-ready-bd); }
+    .wt-badge.b-served { --wt-badge-fg: var(--wt-served-fg); --wt-badge-bg: var(--wt-served-bg); --wt-badge-bd: var(--wt-served-bd); }
+    .wt-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 11px; font-size: 0.78rem; color: var(--wt-text-2); }
+    .wt-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .wt-meta strong { font-weight: 700; color: var(--wt-text); font-variant-numeric: tabular-nums; }
+    .wt-note-text {
+      margin-top: 10px; padding: 8px 10px;
+      border-radius: 10px; background: var(--wt-surface-2);
+      border: 1px dashed var(--wt-border);
+      font-size: 0.76rem; color: var(--wt-text-2);
+    }
+    .wt-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 13px; }
+    .wt-time { font-size: 0.72rem; color: var(--wt-muted); }
+
+    .wt-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 10px 16px;
+      border: 1px solid transparent; border-radius: 12px;
+      background: var(--wt-primary); color: #fff;
+      font-size: 0.84rem; font-weight: 700; letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background var(--wt-dur) var(--wt-ease), transform var(--wt-dur), box-shadow var(--wt-dur), opacity var(--wt-dur);
+    }
+    .wt-btn:hover { background: var(--wt-primary-dark); box-shadow: 0 6px 16px rgba(15, 122, 85, 0.24); }
+    .wt-btn:active { transform: translateY(1px); }
+    .wt-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .wt-btn[disabled] { opacity: 0.55; cursor: progress; box-shadow: none; }
+    .wt-btn.wt-btn-ghost {
+      background: transparent; color: var(--wt-text-2);
+      border-color: var(--wt-border);
+    }
+    .wt-btn.wt-btn-ghost:hover { color: var(--wt-primary); border-color: var(--wt-primary); background: var(--wt-primary-soft); box-shadow: none; }
+    .wt-btn-block { width: 100%; }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .theme-toggle:focus-visible, .wt-tab:focus-visible {
+      outline: none; box-shadow: var(--wt-focus);
+    }
+
+    .wt-empty {
+      padding: 30px 18px; text-align: center;
+      border: 1px dashed var(--wt-border); border-radius: var(--wt-radius);
+      color: var(--wt-muted); font-size: 0.82rem; background: color-mix(in srgb, var(--wt-surface) 60%, transparent);
+    }
+    .wt-empty svg { width: 30px; height: 30px; margin-bottom: 8px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; opacity: 0.7; }
+
+    .wt-skeleton { height: 116px; border-radius: var(--wt-radius); border: 1px solid var(--wt-border-soft); background: var(--wt-surface-2); }
+
+    /* ===== Panel catat pesanan ===== */
+    .wt-panel { display: none; }
+    .wt-panel.active { display: block; animation: wt-panel-in 0.26s var(--wt-ease) both; }
+    .wt-chips { display: flex; gap: 7px; overflow-x: auto; padding: 2px 0 12px; scrollbar-width: none; }
+    .wt-chips::-webkit-scrollbar { display: none; }
+    .wt-chip {
+      flex: 0 0 auto; padding: 7px 13px; border-radius: 999px;
+      border: 1px solid var(--wt-border); background: var(--wt-surface);
+      color: var(--wt-text-2); font-size: 0.76rem; font-weight: 600; cursor: pointer;
+      transition: background var(--wt-dur), color var(--wt-dur), border-color var(--wt-dur);
+    }
+    .wt-chip.active { background: var(--wt-text); color: var(--wt-bg); border-color: var(--wt-text); }
+
+    .wt-products { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 480px) { .wt-products { grid-template-columns: 1fr 1fr; } }
+    .wt-item {
+      display: flex; align-items: center; gap: 11px;
+      padding: 10px; text-align: left;
+      border: 1px solid var(--wt-border); border-radius: 14px;
+      background: var(--wt-surface); box-shadow: var(--wt-shadow);
+      cursor: pointer;
+      transition: transform var(--wt-dur) var(--wt-ease), border-color var(--wt-dur), box-shadow var(--wt-dur);
+    }
+    .wt-item:hover { border-color: var(--wt-primary); box-shadow: 0 8px 20px rgba(15, 122, 85, 0.13); }
+    .wt-item:active { transform: scale(0.985); }
+    .wt-item[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .wt-item-thumb {
+      width: 46px; height: 46px; flex: 0 0 auto; border-radius: 12px;
+      object-fit: cover; background: var(--wt-surface-2);
+      border: 1px solid var(--wt-border-soft);
+    }
+    .wt-item-ph { display: grid; place-items: center; color: var(--wt-muted); font-family: 'Lora', Georgia, serif; font-size: 1.05rem; }
+    .wt-item-body { min-width: 0; flex: 1 1 auto; }
+    .wt-item-name { display: block; font-size: 0.84rem; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wt-item-price { display: block; margin-top: 2px; font-size: 0.75rem; color: var(--wt-primary-dark); font-weight: 700; font-variant-numeric: tabular-nums; }
+    :root[data-theme="gelap"] .wt-item-price { color: #6FD694; }
+    .wt-item-add {
+      flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center;
+      border-radius: 10px; background: var(--wt-primary-soft); color: var(--wt-primary-dark);
+      font-size: 1.1rem; font-weight: 700; line-height: 1;
+    }
+    :root[data-theme="gelap"] .wt-item-add { color: #6FD694; }
+
+    /* Bilang keranjang melayang di bawah (hanya saat ada item) */
+    .wt-cartbar {
+      position: sticky; bottom: 12px; z-index: 25;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      width: 100%; margin-top: 16px; padding: 12px 16px;
+      border: 1px solid var(--wt-primary); border-radius: 14px;
+      background: var(--wt-primary); color: #fff;
+      box-shadow: var(--wt-shadow-lg); cursor: pointer;
+      font-size: 0.84rem; font-weight: 700;
+    }
+    .wt-cartbar small { display: block; font-weight: 500; font-size: 0.68rem; opacity: 0.85; }
+    .wt-cartbar-count {
+      min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      display: grid; place-items: center; font-size: 0.76rem; font-variant-numeric: tabular-nums;
+    }
+
+    /* ===== Dialog keranjang ===== */
+    dialog.wt-dialog {
+      width: min(560px, calc(100vw - 24px));
+      max-height: min(86vh, 760px);
+      padding: 0;
+      border: 1px solid var(--wt-border); border-radius: 18px;
+      background: var(--wt-surface); color: var(--wt-text);
+      box-shadow: var(--wt-shadow-lg);
+    }
+    dialog.wt-dialog::backdrop { background: rgba(16, 19, 17, 0.55); backdrop-filter: blur(3px); }
+    .wt-dialog-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 15px 16px; border-bottom: 1px solid var(--wt-border-soft);
+    }
+    .wt-dialog-title { font-family: 'Lora', Georgia, serif; font-size: 1.05rem; font-weight: 700; }
+    .wt-dialog-body { padding: 14px 16px; overflow-y: auto; }
+    .wt-dialog-foot { display: flex; gap: 9px; padding: 13px 16px calc(13px + env(safe-area-inset-bottom)); border-top: 1px solid var(--wt-border-soft); background: var(--wt-surface-2); }
+    .wt-line { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--wt-border-soft); }
+    .wt-line:last-of-type { border-bottom: 0; }
+    .wt-line-name { flex: 1 1 auto; min-width: 0; font-size: 0.82rem; }
+    .wt-line-name small { display: block; color: var(--wt-muted); font-size: 0.68rem; }
+    .wt-line-total { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .wt-qty { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--wt-border); border-radius: 10px; overflow: hidden; background: var(--wt-surface-2); }
+    .wt-qty button { width: 30px; height: 30px; border: 0; background: transparent; color: var(--wt-text-2); font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .wt-qty button:hover { color: var(--wt-primary); background: var(--wt-primary-soft); }
+    .wt-qty output { min-width: 26px; text-align: center; font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .wt-sum { display: flex; justify-content: space-between; margin-top: 4px; font-size: 0.78rem; color: var(--wt-text-2); }
+    .wt-sum.total { margin-top: 8px; padding-top: 9px; border-top: 1px solid var(--wt-border); font-size: 0.92rem; font-weight: 700; color: var(--wt-text); }
+
+    .wt-field { display: block; margin-bottom: 12px; }
+    .wt-field-label { display: block; margin-bottom: 5px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--wt-muted); }
+    .wt-field input, .wt-field select, .wt-field textarea {
+      width: 100%; padding: 10px 12px;
+      border: 1px solid var(--wt-border); border-radius: 12px;
+      background: var(--wt-surface); color: var(--wt-text);
+      font-size: 0.86rem;
+    }
+    .wt-field textarea { min-height: 62px; resize: vertical; }
+    .wt-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 460px) { .wt-grid.two { grid-template-columns: 1fr 1fr; } }
+    .wt-err {
+      margin: 0 0 12px; padding: 9px 11px;
+      border: 1px solid color-mix(in srgb, var(--wt-danger) 40%, transparent);
+      border-radius: 11px; background: color-mix(in srgb, var(--wt-danger) 10%, transparent);
+      color: var(--wt-danger); font-size: 0.78rem;
+    }
+    .wt-seg { display: flex; gap: 6px; }
+    .wt-seg button {
+      flex: 1 1 0; padding: 9px 6px; border-radius: 11px;
+      border: 1px solid var(--wt-border); background: var(--wt-surface);
+      color: var(--wt-text-2); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      transition: border-color var(--wt-dur), color var(--wt-dur), background var(--wt-dur);
+    }
+    .wt-seg button.active { border-color: var(--wt-primary); color: var(--wt-primary-dark); background: var(--wt-primary-soft); }
+    :root[data-theme="gelap"] .wt-seg button.active { color: #6FD694; }
+
+    /* ===== Toast ===== */
+    .wt-toast-region {
+      position: fixed; z-index: 60;
+      left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; gap: 8px;
+      width: min(560px, calc(100vw - 28px));
+      pointer-events: none;
+    }
+    /* Naik satu tingkat saat bar keranjang tampak, supaya notifikasi
+       tidak menutupi tombol "Lihat Keranjang". */
+    .wt-toast-region.di-atas-keranjang { bottom: calc(88px + env(safe-area-inset-bottom)); }
+    .wt-toast {
+      display: flex; align-items: center; gap: 9px;
+      padding: 11px 14px; border-radius: 13px;
+      background: var(--wt-text); color: var(--wt-bg);
+      box-shadow: var(--wt-shadow-lg);
+      font-size: 0.8rem; font-weight: 600;
+      animation: wt-toast-in 0.28s var(--wt-ease) both;
+    }
+    .wt-toast.out { animation: wt-toast-out 0.24s var(--wt-ease) both; }
+    .wt-toast.err { background: var(--wt-danger); color: #fff; }
+    .wt-toast svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    @keyframes wt-card-in { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes wt-panel-in { from { opacity: 0; transform: translateY(6px); } }
+    @keyframes wt-toast-in { from { opacity: 0; transform: translateY(14px); } }
+    @keyframes wt-toast-out { to { opacity: 0; transform: translateY(14px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+  <script>
+    // Konfigurasi halaman internal untuk auth-guard.js. Pemeriksaan ini
+    // hanya untuk UX; otorisasi sebenarnya ditegakkan di backend.
+    window.MIZU_PAGE = { roles: ['admin', 'waiter'], home: '/waiter/index.html' };
+  </script>
+  <script src="../assets/js/auth-guard.js"></script>
+  <script src="../assets/js/pos-theme.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <link rel="stylesheet" href="../assets/css/gaya.css" />
+  <script src="../assets/js/gaya-init.js"></script>
+</head>
+<body>
+  <div class="wt-app">
+    <header class="topbar">
+      <div class="wt-brand">
+        <svg class="wt-logo" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+          <line x1="6" y1="2" x2="6" y2="4"></line>
+          <line x1="10" y1="2" x2="10" y2="4"></line>
+          <line x1="14" y1="2" x2="14" y2="4"></line>
+        </svg>
+        <span>
+          <span class="wt-brand-name" data-site="posName">Mizu POS</span>
+          <span data-site-text="staff.layarPramusaji.areaPramusaji" class="wt-brand-role">Area Pramusaji</span>
+        </span>
+      </div>
+      <div class="topbar-right">
+        <span class="wt-conn" title="Status koneksi realtime">
+          <span class="wt-dot" id="wt-dot"></span>
+          <span id="wt-conn-text">Menyambungkan…</span>
+        </span>
+        <span class="wt-user">
+          <span class="wt-user-name" id="user-name">—</span>
+          <span class="wt-user-role" id="user-role">—</span>
+        </span>
+        <button class="wt-icon-btn" id="btn-logout" type="button" aria-label="Keluar dari sesi" title="Keluar" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="wt-banner" id="wt-banner" role="alert" hidden></div>
+
+    <nav class="wt-tabs" aria-label="Bagian kerja pramusaji">
+      <button class="wt-tab active" type="button" data-tab="bill" aria-selected="true" role="tab">
+        <span data-site-text="staff.layarPramusaji.konfirmasiTagihan">Konfirmasi Tagihan</span> <span class="wt-tab-count" id="wt-tab-bill">0</span>
+      </button>
+      <button class="wt-tab" type="button" data-tab="ready" aria-selected="false" role="tab">
+        <span data-site-text="staff.layarPramusaji.pesananDariDapur">Pesanan dari Dapur</span> <span class="wt-tab-count" id="wt-tab-ready">0</span>
+      </button>
+      <button data-site-text="staff.layarPramusaji.catatPesanan" class="wt-tab" type="button" data-tab="order" aria-selected="false" role="tab">Catat Pesanan</button>
+    </nav>
+
+    <main>
+      <!-- ===== Panel konfirmasi pengiriman tagihan =====
+           Sumber data: GET /api/orders?bill=unconfirmed — tagihan yang diminta
+           tamu dan belum dikonfirmasi pramusaji. Pramusaji tidak bisa meminta
+           tagihan dari sini; permintaan selalu berasal dari tamu. -->
+      <section class="wt-panel active" id="wt-panel-bill" role="tabpanel" aria-label="Konfirmasi pengiriman tagihan">
+        <div class="wt-toolbar">
+          <label class="wt-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+            <input id="wt-bill-search" type="search" autocomplete="off" placeholder="Cari kode order atau nomor meja…" aria-label="Cari permintaan tagihan" />
+          </label>
+          <button class="wt-icon-btn" id="wt-bill-refresh" type="button" aria-label="Muat ulang antrean" title="Muat ulang">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.74-6.26L21 8"></path><path d="M21 3v5h-5M21 12A9 9 0 0 1 5.26 18.26L3 16"></path><path d="M8 16H3v5"></path></svg>
+          </button>
+        </div>
+        <p data-site-text="staff.layarPramusaji.tamuYangMemintaTagihan" class="wt-note">Tamu yang meminta tagihan dari halaman statusnya muncul di sini. Setelah dikonfirmasi, ambil cetakan tagihan di kasir lalu bawa ke meja.</p>
+        <div class="wt-list" id="wt-bill-list" aria-live="polite"></div>
+      </section>
+
+      <!-- ===== Panel pesanan dari dapur ===== -->
+      <section class="wt-panel" id="wt-panel-ready" role="tabpanel" aria-label="Pesanan dari dapur">
+        <div class="wt-toolbar">
+          <label class="wt-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+            <input id="wt-ready-search" type="search" autocomplete="off" placeholder="Cari kode order atau nomor meja…" aria-label="Cari pesanan siap" />
+          </label>
+          <button class="wt-icon-btn" id="wt-ready-refresh" type="button" aria-label="Muat ulang antrean" title="Muat ulang">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.74-6.26L21 8"></path><path d="M21 3v5h-5M21 12A9 9 0 0 1 5.26 18.26L3 16"></path><path d="M8 16H3v5"></path></svg>
+          </button>
+        </div>
+        <p data-site-text="staff.layarPramusaji.dapurMenandaiPesananSiap" class="wt-note">Dapur menandai pesanan siap. Ambil pesanannya, antar ke meja, lalu tandai di sini.</p>
+        <div class="wt-list" id="wt-ready-list" aria-live="polite"></div>
+      </section>
+
+      <!-- ===== Panel catat pesanan ===== -->
+      <section class="wt-panel" id="wt-panel-order" role="tabpanel" aria-label="Catat pesanan">
+        <div class="wt-toolbar">
+          <label class="wt-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+            <input id="wt-menu-search" type="search" autocomplete="off" placeholder="Cari nama menu…" aria-label="Cari menu" />
+          </label>
+          <button class="wt-icon-btn" id="wt-menu-refresh" type="button" aria-label="Muat ulang daftar menu" title="Muat ulang menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.74-6.26L21 8"></path><path d="M21 3v5h-5M21 12A9 9 0 0 1 5.26 18.26L3 16"></path><path d="M8 16H3v5"></path></svg>
+          </button>
+        </div>
+        <div class="wt-chips" id="wt-chips" aria-label="Filter kategori"></div>
+        <p data-site-text="staff.layarPramusaji.hargaDihitungUlangOleh" class="wt-note">Harga dihitung ulang oleh server saat pesanan dikirim.</p>
+        <div class="wt-products" id="wt-products" aria-live="polite"></div>
+        <button class="wt-cartbar" id="wt-cartbar" type="button" hidden>
+          <span id="wt-cartbar-label">Keranjang<small>Klik untuk melengkapi data tamu</small></span>
+          <span class="wt-cartbar-count" id="wt-cartbar-count">0</span>
+        </button>
+      </section>
+
+      <!-- Blok rupa — hanya terisi pada rupa statis (harmoni/profesional),
+           dihitung dari antrean nyata oleh assets/js/gaya-blok.js. -->
+      <section class="gb-section">
+        <div id="gaya-blok"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="wt-dialog" id="wt-cart-dialog" aria-labelledby="wt-cart-title">
+    <div class="wt-dialog-head">
+      <h2 data-site-text="staff.layarPramusaji.keranjangMeja" class="wt-dialog-title" id="wt-cart-title">Keranjang Meja</h2>
+      <button class="wt-icon-btn wt-cart-close" type="button" id="wt-cart-close" aria-label="Tutup keranjang">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div class="wt-dialog-body">
+      <div id="wt-cart-lines"></div>
+      <div class="wt-sum"><span data-site-text="staff.layarPramusaji.subtotal2">Subtotal</span><span id="wt-cart-subtotal">Rp0</span></div>
+      <div class="wt-sum"><span data-site-text="staff.layarPramusaji.biayaLayanan">Biaya layanan</span><span id="wt-cart-fee">Rp0</span></div>
+      <div class="wt-sum total"><span data-site-text="staff.layarPramusaji.perkiraanTotal">Perkiraan total</span><span id="wt-cart-total">Rp0</span></div>
+
+      <div class="wt-grid two" style="margin-top: 16px">
+        <label class="wt-field">
+          <span data-site-text="staff.layarPramusaji.meja2" class="wt-field-label">Meja</span>
+          <select id="wt-table" aria-label="Pilih nomor meja"></select>
+        </label>
+        <label class="wt-field">
+          <span data-site-text="staff.layarPramusaji.tipePesanan" class="wt-field-label">Tipe pesanan</span>
+          <select id="wt-type" aria-label="Tipe pesanan">
+            <option value="dine_in">Dine-in (di meja)</option>
+            <option value="takeaway">Bawa pulang</option>
+          </select>
+        </label>
+      </div>
+      <label class="wt-field">
+        <span data-site-text="staff.layarPramusaji.namaTamu" class="wt-field-label">Nama tamu</span>
+        <input id="wt-guest-name" type="text" maxlength="80" autocomplete="off" placeholder="Nama yang dipanggil saat pesanan tiba" />
+      </label>
+      <label class="wt-field">
+        <span data-site-text="staff.layarPramusaji.nomorWhatsappTamu" class="wt-field-label">Nomor WhatsApp tamu</span>
+        <input id="wt-guest-phone" type="tel" inputmode="numeric" autocomplete="off" placeholder="08xxxxxxxxxx" />
+      </label>
+      <div class="wt-field">
+        <span data-site-text="staff.layarPramusaji.metodePembayaran" class="wt-field-label">Metode pembayaran</span>
+        <div class="wt-seg" id="wt-pay" role="group" aria-label="Metode pembayaran">
+          <button data-site-text="staff.layarPramusaji.tunaiDiKasir" type="button" class="active" data-pay="cash">Tunai di kasir</button>
+          <button data-site-text="staff.layarPramusaji.qrisOlehTamu" type="button" data-pay="qris">QRIS oleh tamu</button>
+        </div>
+      </div>
+      <label class="wt-field">
+        <span data-site-text="staff.layarPramusaji.catatanOpsional" class="wt-field-label">Catatan (opsional)</span>
+        <textarea id="wt-note" maxlength="200" placeholder="Mis. tanpa sambal, es teh jangan manis"></textarea>
+      </label>
+        <p class="wt-err" id="wt-cart-error" hidden role="alert"></p>
+    </div>
+    <div class="wt-dialog-foot">
+      <button data-site-text="staff.layarPramusaji.tutup" class="wt-btn wt-btn-ghost wt-cart-close" type="button" style="flex: 0 0 auto">Tutup</button>
+      <button class="wt-btn" type="button" id="wt-submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+        <span id="wt-submit-label">Kirim ke Kasir &amp; Dapur</span>
+      </button>
+    </div>
+  </dialog>
+
+  <div class="wt-toast-region" id="wt-toasts" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/gaya-blok.js"></script>
+  <script src="../assets/js/waiter.js"></script>
+</body>
+</html>

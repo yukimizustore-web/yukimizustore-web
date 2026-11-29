@@ -1,0 +1,3 @@
+# Folder untuk model database (V2+).
+# Setiap entity (user, product, order, dst.) akan punya file model sendiri
+# yang membungkus query SQLite agar controller tetap rapi.

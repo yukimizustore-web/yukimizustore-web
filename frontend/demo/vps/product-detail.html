@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detail paket TunnelByte: spesifikasi server, included sumber daya, dan estimasi harga bulanan. Ngobrol dulu lewat WhatsApp.">
+  <title>Detail Paket — TunnelByte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐧</text></svg>">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="./" class="logo">
+        <span class="logo-icon">🐧</span>
+        <span class="logo-text">TunnelByte</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="./" class="nav-link">Beranda</a></li>
+        <li><a href="products.html" class="nav-link active">Paket</a></li>
+        <li><a href="about.html" class="nav-link">Tentang</a></li>
+        <li><a href="testimonials.html" class="nav-link">Pengguna</a></li>
+        <li><a href="contact.html" class="nav-link">Kontak</a></li>
+        <li><a href="https://wa.me/6283832375981?text=Halo%20TunnelByte%2C%20saya%20mau%20tanya%20paket..." target="_blank" class="btn btn-sm btn-primary">Chat WA</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-header">
+    <div class="container">
+      <p class="breadcrumb"><a href="./">Beranda</a> / <a href="products.html">Paket</a> / <span id="breadcrumbName">Detail Paket</span></p>
+    </div>
+  </main>
+
+  <section class="section product-detail">
+    <div class="container">
+      <div class="detail-grid">
+        <div class="detail-gallery fade-in">
+          <div class="detail-main-img">
+            <img id="detailImage" src="" alt="" loading="eager">
+          </div>
+        </div>
+        <div class="detail-info fade-in">
+          <span class="detail-cat" id="detailCat">Kategori</span>
+          <h1 id="detailName">Nama Paket</h1>
+          <div class="detail-price-row">
+            <p class="detail-price" id="detailPrice">Rp0</p>
+            <span class="badge" id="detailBadge">Aktif</span>
+          </div>
+          <p class="detail-desc" id="detailDesc">Deskripsi paket.</p>
+
+          <div class="detail-specs">
+            <h3>Spesifikasi</h3>
+            <ul id="detailSpecs">
+              <!-- Diisi lewat JavaScript -->
+            </ul>
+          </div>
+
+          <div class="detail-actions">
+            <a id="waLink" href="#" target="_blank" class="btn btn-primary btn-lg">Tanya via WhatsApp</a>
+            <a href="contact.html" class="btn btn-outline btn-lg">Minta Setup</a>
+          </div>
+          <p class="detail-note">*Harga menyesuaikan region dan sumber daya. Chat dulu buat ngobrol kebutuhan kamu.</p>
+        </div>
+      </div>
+
+      <div class="related-section" style="margin-top: 64px;">
+        <h2 class="section-title">Paket Terkait</h2>
+        <div class="product-grid" id="relatedGrid">
+          <!-- Diisi lewat JavaScript -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2024 TunnelByte. Dibuat oleh <a href="#">Yuki Mizu</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

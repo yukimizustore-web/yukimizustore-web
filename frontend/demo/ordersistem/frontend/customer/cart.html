@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id" data-app="customer">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../assets/js/customer-theme.js"></script>
+  <title data-site-title="Pesanan Kamu — {name}" data-site-text="cart.pageTitle">Pesanan Kamu — Mizu Café</title>
+  <meta name="description" content="Periksa pesananmu sebelum lanjut ke checkout." data-site-text="cart.pageDescription">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/customer.css">
+  <link rel="stylesheet" href="../assets/css/customer-premium.css">
+  <script src="../assets/js/site.js"></script>
+  <link rel="stylesheet" href="../assets/css/gaya.css" />
+  <script src="../assets/js/gaya-init.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar" aria-label="Navigasi utama" data-site-text-aria-label="nav.mainLabel">
+    <div class="container">
+      <a href="index.html" class="navbar-brand" data-site="brand">Mizu <em>Café</em></a>
+      <ul class="navbar-nav">
+        <li><a href="menu.html"><span class="nav-link-text" data-site-text="nav.menuLink">Menu</span></a></li>
+        <li><a href="cart.html" class="cart-btn active" aria-label="Keranjang belanja" data-site-text-aria-label="nav.cartLabel">
+          <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container container--narrow">
+      <!-- Back link -->
+      <a href="menu.html" class="back-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span data-site-text="cart.backLink">Lanjut Pilih Menu</span>
+      </a>
+
+      <!-- Header -->
+      <header class="page-header">
+        <p class="section-eyebrow" data-site-text="cart.eyebrow">Keranjang</p>
+        <h1 data-site-text="cart.title">Pesanan Kamu</h1>
+        <p id="cart-count" class="page-header-meta"></p>
+      </header>
+
+      <!-- Empty state -->
+      <div id="cart-empty" class="empty-cart" hidden>
+        <div class="empty-cart-icon" aria-hidden="true">🛒</div>
+        <h2 data-site-text="cart.emptyTitle">Pesananmu masih kosong.</h2>
+        <p data-site-text="cart.emptyText">Pilih sesuatu dari menu, siapa tahu ada yang bikin kamu berubah pikiran.</p>
+        <a href="menu.html" class="btn btn-primary" data-site-text="cart.emptyButton">Lihat Menu</a>
+      </div>
+
+      <!-- Cart layout: items + summary -->
+      <div id="cart-layout" class="cart-layout" hidden>
+        <!-- Daftar item -->
+        <div class="cart-items" id="cart-items">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+
+        <!-- Ringkasan -->
+        <aside class="summary-card" id="cart-summary" aria-label="Ringkasan pesanan" data-site-text-aria-label="cart.summaryLabel">
+          <h2 class="summary-title" data-site-text="cart.summaryTitle">Ringkasan Pesanan</h2>
+          <div class="summary-row">
+            <span data-site-text="cart.subtotal">Subtotal</span>
+            <span data-summary="subtotal">Rp0</span>
+          </div>
+          <div class="summary-row">
+            <span data-site-text="cart.fee">Biaya layanan</span>
+            <span data-summary="fee">Rp0</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span data-site-text="cart.total">Total</span>
+            <span data-summary="total">Rp0</span>
+          </div>
+          <a href="checkout.html" class="btn btn-primary btn-lg btn-block" data-site-text="cart.checkoutButton">Lanjut ke Checkout</a>
+          <p class="summary-note" data-site-text="cart.note">Pembayaran dilakukan setelah pesanan dikonfirmasi.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Remove confirmation dialog -->
+  <dialog id="remove-dialog" class="modal" aria-labelledby="remove-dialog-title">
+    <div class="modal-body">
+      <h2 id="remove-dialog-title" data-site-text="cart.removeDialogTitle">Hapus menu ini dari pesanan?</h2>
+      <p><strong data-remove-name></strong> <span data-site-text="cart.removeDialogSuffix">akan dikeluarkan dari keranjang.</span></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" data-action="cancel" data-site-text="cart.cancel">Batal</button>
+        <button class="btn btn-danger" data-action="confirm" data-site-text="cart.confirm">Hapus</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand" data-site="name">Mizu Café</span>
+        <p data-site-text="footer.copyright">&copy; 2026 Mizu Café</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="../assets/js/customer-motion.js"></script>
+</body>
+</html>
